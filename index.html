@@ -527,6 +527,54 @@ button.rv-row:not(.on) .rv-m,button.rv-row:not(.on) .rv-r{opacity:.4}
 .fold .rv-list{border:0;border-radius:0;border-top:.5px solid var(--sep)}
 .fold-b{display:grid;gap:10px;padding:2px 16px 16px}
 .rv .hint{padding:0 4px;font-size:15px;line-height:1.4;color:var(--label-2)}
+.slide-old{position:fixed;inset:0;overflow:hidden;z-index:1;pointer-events:none}
+.ai-tip{display:flex;align-items:center;gap:10px;width:100%;margin:-12px 0 22px;padding:10px 16px;font-size:15px;line-height:1.35;color:var(--tint);text-align:left}
+.ai-tip span{flex:1}.ai-tip svg:first-child{width:15px;height:15px}.ai-tip svg:last-child{width:8px;opacity:.6}
+.nbtn.round{width:44px;height:44px}
+.home-l{padding-left:4px}
+.mp-sub.ed{display:block;text-align:left;width:100%;padding:0}
+.mp-sub.ed svg{display:inline-block;vertical-align:-1px;margin-left:3px;color:var(--label-3)}
+.mp-sub.ed:active{opacity:.5}
+:root{--sis:#D43B7D;--sis-soft:rgba(212,59,125,.12)}
+@media (prefers-color-scheme:dark){:root{--sis:#FF7EB0;--sis-soft:rgba(255,126,176,.2)}}
+.t-e{color:var(--tint)}.t-s{color:var(--sis)}
+.sh .r b{font-weight:500}
+.seg.who{width:100%}
+.seg.who button{height:34px;font-size:15px;color:var(--label-2)}
+.seg.who button.elder.on{background:var(--tint);color:#fff;box-shadow:none}
+.seg.who button.sister.on{background:#D43B7D;color:#fff;box-shadow:none}
+.prow{position:relative;display:grid;grid-template-columns:60px minmax(0,1fr) 32px;gap:14px;padding:14px 8px 14px 16px;align-items:start}
+.group > * + .prow::before,.people > .prow + .row::before{content:"";position:absolute;top:0;right:0;left:90px;border-top:.5px solid var(--sep)}
+.pp{width:60px;height:60px;border-radius:50%;overflow:hidden;background:var(--av);color:var(--av-ink);display:grid;place-items:center;box-shadow:0 0 0 2px var(--cell),0 0 0 4px var(--ring,transparent);margin-top:3px}
+.pp img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.is-e{--ring:var(--tint)}.is-s{--ring:var(--sis)}.is-u{--ring:var(--orange)}
+.pf{display:grid;gap:2px;min-width:0}
+.pf input{width:100%;min-width:0;border:0;background:transparent;border-radius:8px;padding:3px 6px;margin-left:-6px;text-overflow:ellipsis}
+.pf input:focus{outline:none;background:var(--fill)}
+.pf input::placeholder{color:var(--label-3)}
+.pf .pn{font-size:17px;font-weight:600}.pf .pm{font-size:16px;color:var(--label-2)}
+.pf .seg{margin-top:7px}
+.is-u .seg.who{box-shadow:0 0 0 1.5px var(--orange)}
+.px{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--label-3)}
+.px:active{background:var(--fill)}
+.note.tight{margin:0 0 10px}
+.sf.warn{color:var(--orange-ink)}
+.miss .group{box-shadow:0 0 0 1.5px var(--orange)}
+.datebox{position:relative;display:inline-flex;align-items:center;height:34px;padding:0 12px;border-radius:9px;background:var(--fill);font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.datebox.none{color:var(--tint);background:var(--tint-soft)}
+.datebox input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;-webkit-appearance:none;appearance:none}
+.datebox:focus-within{box-shadow:0 0 0 2px var(--tint)}
+.cellwrap.sub{display:grid;gap:7px;padding:0 16px 13px}
+.group > * + .cellwrap.sub::before{display:none}
+.seg.pick4 button{font-size:14px;padding:0 2px;font-variant-numeric:tabular-nums}
+.group.set{--inset:58px}
+.set .set-ic{width:30px;height:30px;border-radius:8px;color:#fff}
+.set-ic.c-blue{background:var(--tint)}.set-ic.c-gray{background:#8A8F99}
+.set .set-ic svg{width:18px;height:18px}
+.set .r-title{white-space:normal}
+.set .row{min-height:52px}
+@media (prefers-color-scheme:dark){.seg button.on:not(.elder):not(.sister):not([class*="c-"]){background:#636366}}
+@media (max-width:374px){.set .seg{width:148px!important}.set .seg button{padding:0 2px}.set .row{gap:10px}}
 /* titles carry the weight, everything else stays quiet */
 .large h1,.mp-h1{font-weight:700;letter-spacing:-.022em}
 .h-txt b,.dc-name{font-weight:600}
@@ -645,7 +693,16 @@ const I = {
   up:'<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4-4 4 4"/></svg>',
   down:'<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>',
   doc:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6M9 13.5l3-3 3 3"/></svg>',
-  gear:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M10.3 3.3h3.4l.5 2.4 1.7.8 2.1-1.3 2.4 2.4-1.3 2.1.8 1.7 2.4.5v3.4l-2.4.5-.8 1.7 1.3 2.1-2.4 2.4-2.1-1.3-1.7.8-.5 2.4h-3.4l-.5-2.4-1.7-.8-2.1 1.3-2.4-2.4 1.3-2.1-.8-1.7-2.4-.5v-3.4l2.4-.5.8-1.7-1.3-2.1 2.4-2.4 2.1 1.3 1.7-.8z"/><circle cx="12" cy="12" r="3.2"/></svg>',
+  gear:'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.13 5.25L10.38 2.54L13.62 2.54L13.87 5.25A7 7 0 0 1 15.45 5.91L17.54 4.16L19.84 6.46L18.09 8.55A7 7 0 0 1 18.75 10.13L21.46 10.38L21.46 13.62L18.75 13.87A7 7 0 0 1 18.09 15.45L19.84 17.54L17.54 19.84L15.45 18.09A7 7 0 0 1 13.87 18.75L13.62 21.46L10.38 21.46L10.13 18.75A7 7 0 0 1 8.55 18.09L6.46 19.84L4.16 17.54L5.91 15.45A7 7 0 0 1 5.25 13.87L2.54 13.62L2.54 10.38L5.25 10.13A7 7 0 0 1 5.91 8.55L4.16 6.46L6.46 4.16L8.55 5.91A7 7 0 0 1 10.13 5.25Z"/><circle cx="12" cy="12" r="2.9"/></svg>',
+  camera:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.2"/></svg>',
+  pencil:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/></svg>',
+  clock:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  target:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg>',
+  tagi:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.5L4 9.7l5.6-.7z"/></svg>',
+  book:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.7 4 5v13c3-.3 6 0 8 1.5 2-1.5 5-1.8 8-1.5V5c-3-.3-6 0-8 1.5zM12 6.5v13"/></svg>',
+  save:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19.5h14"/></svg>',
+  open:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V6.5h5.5l2 2.5H20v9z"/></svg>',
+  ask:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 1 1 3.3 2.1c-.8.4-1.1.9-1.1 1.7M12 16.4v.1"/></svg>',
   cards:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="4.500" width="17" height="15" rx="3"/><circle cx="9" cy="10.500" r="2"/><path d="M5.900 16c.500-1.600 1.700-2.300 3.100-2.300s2.600.700 3.100 2.300M15 10h2.500M15 13.500h2.500"/></svg>',
   chart:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16"/><path d="M5.5 15l4.5-5 3.5 3 5.5-7"/></svg>',
   mic:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
@@ -763,10 +820,12 @@ function flush(key, doc, field){
   const dot = field.indexOf(".");
   const patch = dot > 0 ? {[field.slice(0,dot)]: {[field.slice(dot+1)]: v}} : {[field]: v};
   if (col === "missionaries" && /^(goal|due|log\.)/.test(field)){
-    patch.seen = todayISO(); patch.ci = {[todayISO()]:{v:1}};
     const m = findM(id);
     if (field === "goal" && v.trim() && m && !m.goalStart) patch.goalStart = todayISO();
+    if (field === "goal" && !v.trim()) patch.goalStart = "";
   }
+  if (col === "missionaries" && field === "planText"){ const m = findM(id); if (m && v !== (m.planText || "")) patch.ci = {[todayISO()]:{p: v.trim() || rateArr(m).some(Boolean) ? 1 : null}}; }
+  if (col === "missionaries" && field === "name"){ const m = findM(id), g = m && !m.title && guessTitle(v); if (g) patch.title = g; }
   upd(col, id, patch).then(() => { if (drafts[key] === v) delete drafts[key]; }, () => {});
 }
 const val = (doc, field, stored) => { const k = doc + "|" + field; return k in drafts ? drafts[k] : (stored ?? ""); };
@@ -825,13 +884,30 @@ function dueInfo(s){
   return {cls:"", label: "Due " + parseD(s).toLocaleDateString("en-US",{weekday:"short", month:"short", day:"numeric"})};
 }
 const count = (n, one, many) => `${n} ${n === 1 ? one : many || one + "s"}`, nMis = n => count(n, "missionary", "missionaries");
-const seenToday = m => m.seen === todayISO();
+const seenToday = m => touched(m, todayISO());
+/* a check-in exists only while something is filled in. Undo everything and it is not a check-in */
+function touched(m, d){
+  const c = obj(ciOf(m)[d]), h = Array.isArray(m.history) ? m.history : [];
+  return !!(c.mood || c.g || c.p || c.rec || c.sum || Object.values(obj(c.f)).some(Boolean) || (Array.isArray(c.cx) && c.cx.length) || String(logOf(m)[d] || "").trim()
+    || (m.goalStart === d && String(m.goal || "").trim()) || h.some(x => x.end === d || x.start === d) || focusAll(m).some(f => f.added === d));
+}
 const helpLog = m => Array.isArray(m.helpLog) ? m.helpLog.filter(parseD) : [];
 
 /* ---------- pieces ---------- */
 const tagHtml = m => { const t = tagOf(m); return t ? `<span class="tag">${m.title ? `<span class="tt">${esc(m.title)}</span>` : ""}${esc(t)}</span>` : `<span class="tag empty">Add name</span>`; };
 const PERSON = '<svg viewBox="0 0 24 24" width="52%" height="52%" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M12 14c-4.6 0-7.6 2.5-7.6 5.4 0 .9.6 1.4 1.4 1.4h12.4c.8 0 1.4-.5 1.4-1.4C19.600 16.500 16.600 14 12 14z"/></svg>';
 const photoHtml = (m, cls, el = "div") => { const u = safeImg(m.photo); return u ? `<img class="${cls}" src="${esc(u)}" alt="">` : `<${el} class="${cls} ph" aria-hidden="true">${(m.name || "").trim() ? (cls === "av-xs" ? esc((tagOf(m) || "?")[0].toUpperCase()) : initials(m)) : PERSON}</${el}>`; };
+const dateBox = (attrs, value, ph = "Choose") => `<span class="datebox${value ? "" : " none"}"><span data-ph="${ph}">${esc(value ? fmtDay2(value) : ph)}</span><input type="date" ${attrs} value="${esc(value)}"></span>`;
+const fmtDay2 = v => { const d = parseD(v); return d ? d.toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric", ...(d.getFullYear() !== new Date().getFullYear() ? {year:"numeric"} : {})}) : ""; };
+/* start date is the tutor's choice; Wednesdays are one tap away */
+function dateRows(M){
+  const t = todayISO(), wd = parseD(t).getDay(), last = addDays(t, -((wd + 4) % 7)), weds = [-7, 0, 7, 14].map(n => addDays(last, n)), W = [3,5,6,9];
+  const w = M.arrival && M.departure ? daysBetween(M.arrival, M.departure) / 7 : M.weeks;
+  return `<div class="row"><span class="r-main"><span class="r-title">Start date</span></span>${dateBox(`data-m="arrival" data-key="i-arr" aria-label="Start date"`, M.arrival)}</div>
+    <div class="cellwrap sub"><span class="r-sub">Wednesdays</span><div class="seg pick4" role="group" aria-label="Start on a Wednesday">${weds.map(d => `<button class="${M.arrival === d ? "on" : ""}" data-act="arr" data-d="${d}" aria-pressed="${M.arrival === d}">${esc(fmtD(d))}</button>`).join("")}</div></div>
+    <div class="row"><span class="r-main"><span class="r-title">Weeks</span></span><span class="seg pick4" style="width:190px" role="group" aria-label="Weeks here">${W.map(n => `<button class="${w === n ? "on" : ""}" data-act="dep" data-w="${n}" aria-pressed="${w === n}">${n}</button>`).join("")}</span></div>
+    <div class="row"><span class="r-main"><span class="r-title">Departs</span></span>${dateBox(`data-m="departure" data-key="i-dep" aria-label="Departure date"`, M.departure, M.weeks && !M.arrival ? "Pick the start" : "Choose")}</div>`;
+}
 const fieldAttrs = (doc, field) => `data-doc="${doc}" data-field="${field}" data-key="${doc}|${field}"`;
 const dots = (arr, f) => arr.length ? `<span class="dots${f ? " f" : ""}" aria-hidden="true">${arr.map(v => `<i class="c${v}"></i>`).join("")}</span>` : "";
 function ring(frac, size = 34, stroke = 4.5, key = ""){
@@ -876,11 +952,12 @@ function homeView(){
   const list = S.districts.filter(d => !d.archived).sort((a,b) => String(b.arrival||"").localeCompare(String(a.arrival||"")) || (b.createdAt||0)-(a.createdAt||0));
   const past = S.districts.filter(d => d.archived).sort((a,b) => String(b.departure||"").localeCompare(String(a.departure||"")));
   const today = new Date().toLocaleDateString("en-US",{weekday:"long", month:"long", day:"numeric"});
-  const nav = navbar({title:"Districts", right: S.canWrite ? `<button class="nbtn icon" data-act="settings" aria-label="Settings">${I.gear}</button>${S.districts.length ? `<button class="nbtn icon" data-act="new-district" aria-label="New district">${I.plus}</button>` : ""}` : ""});
+  const nav = navbar({title:"Districts", left: S.canWrite && S.districts.length ? `<button class="nbtn icon round" data-act="new-district" aria-label="New district">${I.plus}</button>` : "", right: S.canWrite ? `<button class="nbtn icon round" data-act="settings" aria-label="Settings">${I.gear}</button>` : ""});
   const syncTxt = "", dev = obj(S.device), hasD = S.districts.length > 0;
   const tip = !DN.standalone() && DN.phone && !dev.noInstall ? `<div class="banner col"><span><b>Add this app to your home screen first.</b> ${DN.installPrompt ? "" : DN.ios ? "In Safari, tap Share, then Add to Home Screen. Open it from there: what you save here in Safari won't move over." : "Open your browser's menu, then tap Add to Home screen."}</span><span class="b-act">${DN.installPrompt ? `<button class="btn fill pillbtn" data-act="install">Install</button>` : ""}<button class="link" data-act="no-install">Not now</button></span></div>`
     : hasD && S.active.some(m => ciDates(m).length > 1) && (!parseD(dev.backup) || daysBetween(dev.backup, t) >= 7) && dev.later !== t ? `<div class="banner"><span>${parseD(dev.backup) ? "Last backup: " + esc(fmtD(dev.backup)) : "Your notebook only lives on this phone."}</span><span class="b-act"><button class="btn fill pillbtn" data-act="backup">Back up</button><button class="link" data-act="backup-later">Later</button></span></div>` : "";
-  const head = `<div class="mp-head"><div class="h-k">${esc(today)}</div><h1 class="mp-h1">Districts</h1></div>${tip}`;
+  const loose = Object.keys(S.recs).filter(id => waiting(id) && findM(id));
+  const head = `<div class="mp-head"><div class="h-k">${esc(today)}</div><h1 class="mp-h1">Districts</h1></div>${loose.length ? `<div class="banner"><span><b>${esc(fullTag(findM(loose[0])))}</b>'s check-in isn't saved yet.</span><button class="btn fill pillbtn" data-act="open-m" data-id="${loose[0]}">Open</button></div>` : ""}${tip}`;
   if (!S.districts.length) return nav + `<div class="content">${head}
     <div class="group"><div class="empty">
       <div class="empty-ic">${I.doc}</div>
@@ -910,7 +987,6 @@ function homeView(){
       <button class="row" data-act="toggle-archived"><span class="r-main"><span class="r-title">${past.length} past district${past.length > 1 ? "s" : ""}</span></span><span class="chev" style="transform:rotate(${S.showArchived ? 90 : 0}deg);transition:transform .2s">${I.chev}</span></button>
       ${S.showArchived ? past.map(d => `<button class="row" data-act="open-d" data-id="${d.id}"><span class="r-main"><span class="r-title">${esc(d.name || "Untitled district")}</span><span class="r-sub">${esc([d.language, d.arrival && d.departure ? fmtD(d.arrival) + " – " + fmtD(d.departure) + ", " + parseD(d.departure).getFullYear() : ""].filter(Boolean).join(" · "))}</span></span><span class="chev">${I.chev}</span></button>`).join("") : ""}
     </div>` : ""}
-    ${S.canWrite ? `<div class="group"><button class="row" data-act="settings"><span class="set-ic">${I.gear}</span><span class="r-main"><span class="r-title">Settings</span><span class="r-sub">AI, backup, plan standards, help</span></span><span class="chev">${I.chev}</span></button></div>` : ""}
   </div>`;
 }
 
@@ -995,14 +1071,14 @@ function todayRows(m, doc, t){
   const rows = [];
   const mood = moodOn(m, t);
   rows.push({key:"feel", done:!!mood, title: mood ? "Feeling" : "How are they feeling?", ph:!mood,
-    right: mood ? `<span class="tl-v c${mood}">${MOODS[mood-1][1]}</span>` : "",
+    right: "",
     body:`<div class="seg big" role="group" aria-label="How they're feeling">${MOODS.map(([v,l,c]) => `<button class="${mood === v ? "on c-" + c : ""}" data-act="mood" data-id="${m.id}" data-v="${v}" aria-pressed="${mood === v}"${ro()}>${l}</button>`).join("")}</div>
       ${mood === 1 && !m.needsHelp && S.canWrite ? `<button class="chip sm t" data-act="help" data-id="${m.id}" style="justify-self:start">${I.plusS} Add to extra tutoring</button>` : ""}`});
 
   const goalTxt = val(doc, "goal", m.goal), hasGoal = goalTxt.trim().length > 0, dueV = val(doc, "due", m.due), di = dueInfo(dueV), gs = goalStatOn(m, t);
   const dueChips = `${[["Tomorrow",1],["3 days",3],["1 week",7]].map(([l,n]) => `<button class="chip sm t" data-act="due" data-id="${m.id}" data-n="${n}">${l}</button>`).join("")}<button class="chip sm t" data-act="due-other" data-id="${m.id}">Date…</button>`;
   const dueLine = S.dueOpen === m.id || !dueV
-    ? `<div class="line"><span class="lbl">Due</span>${S.dueOpen === m.id ? `<input type="date" class="date" ${fieldAttrs(doc,"due")} value="${esc(dueV)}" aria-label="Due date"${ro()}>` : ""}${dueChips}</div>`
+    ? `<div class="line"><span class="lbl">Due</span>${S.dueOpen === m.id ? dateBox(`${fieldAttrs(doc,"due")} aria-label="Due date"${ro()}`, dueV) : ""}${dueChips}</div>`
     : `<div class="line"><span class="lbl">Due</span><button class="pill pbtn ${di && di.cls ? di.cls : ""}" data-act="due-other" data-id="${m.id}">${esc(di ? di.label.replace(/^Due (.)/, (x, c) => c.toUpperCase()) : "")}</button></div>`;
   rows.push({key:"goal", done: hasGoal && (!!gs || m.goalStart === t),
     title: hasGoal ? esc(goalTxt) : "Set their goal", ph:!hasGoal,
@@ -1048,11 +1124,11 @@ function lastTime(m, t){
   if (rem) bits.push(esc(rem.text)); else if (c.sum) bits.push(esc(c.sum));
   if (cx.length) bits.push(`<span class="lt-cx">Review: ${cx.map(x => esc(x.better)).join("; ")}</span>`);
   if (!bits.length && goalStatOn(m, d)) bits.push(goalStatOn(m, d) === 1 ? "Behind on their goal." : "Goal on track.");
-  return `<button class="lastc" data-act="day" data-d="${d}"><span class="lt-m"><span class="h-k">Last time · ${esc(fmtDay(d))}${mood ? ` · <span class="tl-v c${mood}">${MOODS[mood-1][1]}</span>` : ""}</span>${bits.map(b => `<span class="lt-b">${b}</span>`).join("")}</span><span class="chev">${I.chev}</span></button>`;
+  return `<button class="lastc" data-act="day" data-d="${d}"><span class="lt-m"><span class="h-k">Last time · ${esc(fmtDay(d))}</span>${bits.map(b => `<span class="lt-b">${b}</span>`).join("")}</span><span class="chev">${I.chev}</span></button>`;
 }
 function notesCards(m, t){
   const rows = [], ct = obj(ciOf(m)[t]), key = m.id + "_" + t, open = S.conv[key] !== undefined;
-  if (ct.sum || ct.rec) rows.push(open ? `<div class="row"><span class="r-main"><span class="r-title">Today's conversation</span>${ct.sum ? `<span class="r-sub wrap">${esc(ct.sum)}</span>` : ""}${cxList(ct.cx, "Corrections")}<span class="conv-t">${esc(S.conv[key] || "Not saved.")}</span></span></div>`
+  if (ct.sum || ct.rec) rows.push(open ? `<div class="row"><span class="r-main"><span class="r-title">Today's conversation</span>${ct.sum ? `<span class="r-sub wrap">${esc(ct.sum)}</span>` : ""}${cxList(ct.cx, "Corrections")}<span class="conv-t">${esc(S.conv[key] || "Not saved.")}</span>${S.canWrite ? `<button class="link quiet" style="justify-self:start;padding:6px 0" data-act="conv-del" data-id="${m.id}">Delete this conversation</button>` : ""}</span></div>`
     : `<button class="row" data-act="conv" data-id="${m.id}" data-d="${t}"><span class="r-main"><span class="r-title">Today's conversation</span><span class="r-sub">${esc(ct.sum || "Saved as text")}</span></span><span class="chev">${I.chev}</span></button>`);
   const hist = Array.isArray(m.history) ? m.history : [], pts = hist.filter(rated).map(scoreOf).concat(rated(m) && (m.goal || "").trim() ? [scoreOf(m)] : []), tr = trendOf(pts);
   const bits = [hist.length ? `${hist.filter(h => h.outcome === "done").length} of ${hist.length} goals done` : "", tr.text ? "Planning " + tr.text.toLowerCase() : ""].filter(Boolean).join(" · ");
@@ -1150,7 +1226,7 @@ function nextTarget(m, skip = []){
   const ms = misOf(findD(m.districtId)), i = ms.findIndex(x => x.id === m.id);
   if (!isToday()) return ms[i+1] || null;
   const open = x => x.id !== m.id && !skip.includes(x.id) && !seenToday(x);
-  return ms.slice(i+1).find(open) || ms.slice(0, i).find(open) || null;
+  return ms.slice(i+1).find(open) || ms.slice(0, i).find(x => open(x) && !(S.trail || []).includes(x.id)) || null;
 }
 const waiting = id => ["review","retry","thinking"].includes((S.recs[id] || {}).state);
 function missionaryView(){
@@ -1170,7 +1246,7 @@ function missionaryView(){
   <div class="content" data-swipe="1">
     <div class="mp-head">
       <div class="mp-tr"><h1 class="mp-h1">${esc(fullTag(m))}</h1>${focus ? "" : `<button class="cal${S.weekOpen || day !== t ? " on" : ""}" data-act="week-toggle" aria-label="Pick a day" aria-expanded="${!!(S.weekOpen || day !== t)}">${I.cal}</button>`}</div>
-      ${focus ? "" : `<div class="mp-sub">${esc([m.name, m.mission].filter(Boolean).join(" · "))}</div>`}
+      ${focus ? "" : `<button class="mp-sub ed" data-act="edit-m" data-id="${m.id}" aria-label="Edit ${esc(fullTag(m))}">${esc([m.name, m.mission].filter(Boolean).join(" · ") || "Add details")} ${I.pencil}</button>`}
       ${m.needsHelp && !focus ? (() => { const hl = helpLog(m), on = hl.includes(t); return `<div class="act-chips"><span class="pill orange">Extra tutoring · ${count(hl.length, "session")}</span>${S.canWrite ? `<button class="chip sm ${on ? "on" : "t"}" data-act="help-log" data-id="${m.id}">${on ? I.check + " Logged today" : I.plusS + " Log today"}</button>` : ""}${m.helpNote ? `<span class="act-n">${esc(m.helpNote)}</span>` : ""}</div>`; })() : ""}
       ${focus ? "" : day === t ? `<div class="segs" aria-hidden="true">${Array.from({length:rowsN}, (_,i) => `<i class="${i < rowsDone ? "on" : ""}${i < rowsDone && S.segs && S.segs.id === m.id && i >= S.segs.n ? " new" : ""}"></i>`).join("")}</div>
       <div class="mp-prog">${rowsDone} of ${rowsN} done · ${esc(dayLbl)}</div>` : `<div class="mp-prog">Viewing ${esc(dayLbl)} · <button class="link" style="padding:0;font-size:15px" data-act="day" data-d="${t}">Back to today</button></div>`}
@@ -1178,7 +1254,7 @@ function missionaryView(){
     ${S.weekOpen || day !== t ? weekStrip(x => loggedOn(m, x), true) : ""}
     ${day === t ? checkinHtml(m, doc, t) : dayLogHtml(m, day)}
   </div>
-  <div class="mp-bar">${rst === "listening" && day === t ? `<button class="mp-next rec" data-act="to-rec"><i class="rdot"></i><b>Recording</b><span class="num" data-rectime>${fmtTime(Date.now() - recOf(m.id).startedAt)}</span></button>`
+  <div class="mp-bar">${rst === "listening" && !recOf(m.id).ready ? "" : rst === "listening" && day === t ? `<button class="mp-next rec" data-act="to-rec"><i class="rdot"></i><b>Recording</b><span class="num" data-rectime>${fmtTime(Date.now() - recOf(m.id).startedAt)}</span></button>`
     : rst === "thinking" && day === t ? `<div class="mp-next wait" role="status"><i class="spin"></i><b>Writing the summary</b></div>`
     : rst === "review" && day === t ? `<button class="mp-next save" data-act="rec-apply" data-id="${m.id}">${I.check}<b>Save check-in</b></button>`
     : `${back ? `<button class="mp-prev" data-act="prev" aria-label="Back to ${esc(fullTag(back))}" title="Back to ${esc(fullTag(back))}">${I.back}${orbHtml(back, "av-xs")}</button>` : ""}<button class="mp-next" data-act="next" data-id="${m.id}">${next ? `<span>Next</span>${orbHtml(next, "av-xs")}<b>${esc(fullTag(next))}</b>` : `<b>${day === t ? "Finish check-in" : "Back to district"}</b>`}${I.fwd}</button>`}</div>`;
@@ -1189,7 +1265,7 @@ const viewDay = () => { const t = todayISO(); return S.day && S.day <= t ? S.day
 const isToday = () => viewDay() === todayISO();
 function loggedOn(m, d){
   const c = obj(ciOf(m)[d]);
-  return Object.keys(c).some(k => c[k] != null) || !!String(logOf(m)[d] || "").trim() || (d === todayISO() && seenToday(m));
+  return d === todayISO() ? touched(m, d) : Object.keys(c).some(k => c[k] != null) || !!String(logOf(m)[d] || "").trim();
 }
 function weekStrip(has, compact){
   const t = todayISO(), sel = viewDay(), sd = parseD(sel), mon = new Date(sd);
@@ -1248,12 +1324,12 @@ function recorderHtml(m){
   if (r.state === "idle") return `<section class="hero">
     <button class="h-orb" data-act="rec-start" data-id="${m.id}" aria-label="Record the check-in">${I.mic}</button>
     <div class="h-txt"><span class="h-k">${esc(wk)} check-in</span><b>${obj(ciOf(m)[todayISO()]).rec ? "Record more" : "Record conversation"}</b><span class="h-s">${DN.ai.key() && DN.recorder ? "Any language. AI takes notes." : S.dict ? "Your words become text" : "Use the mic on your keyboard"}</span></div>
-  </section>`;
+  </section>${DN.ai.key() ? "" : `<button class="ai-tip" data-act="ai-setup">${I.spark}<span>Turn on AI to fill in the goal, plan and next time</span>${I.fwd}</button>`}`;
   if (r.state === "listening") return `<section class="hero live" aria-live="polite">
     <div class="h-row"><button class="h-orb rec" data-act="rec-stop" data-id="${m.id}" aria-label="Stop recording">${I.stop}</button>
-      <div class="h-txt"><span class="h-k">Recording</span><b>${r.live ? "Listening in " + esc(recLangOf(findD(m.districtId)).name) : "Listening"}</b><span class="h-s num" id="rec-time">${fmtTime(Date.now() - r.startedAt)}</span></div></div>
-    ${r.live ? `<div class="rec-live" id="rec-live">${esc(r.text)}<span class="partial">${esc(r.partial ? " " + r.partial : (!r.text ? "Start talking…" : ""))}</span></div>` : `<div class="bars" id="rec-bars" aria-hidden="true">${"<i></i>".repeat(32)}</div>`}
-    <div class="h-hint">Tap the button when you're done.</div>
+      <div class="h-txt">${r.ready ? `<span class="h-k">Recording</span><b>${r.live ? "Listening in " + esc(recLangOf(findD(m.districtId)).name) : "Listening"}</b><span class="h-s num" id="rec-time">${fmtTime(Date.now() - r.startedAt)}</span>` : `<span class="h-k">One moment</span><b>Allow the microphone</b><span class="h-s">If your phone asks</span>`}</div></div>
+    ${!r.ready ? "" : r.live ? `<div class="rec-live" id="rec-live">${esc(r.text)}<span class="partial">${esc(r.partial ? " " + r.partial : (!r.text ? "Start talking…" : ""))}</span></div>` : `<div class="bars" id="rec-bars" aria-hidden="true">${"<i></i>".repeat(32)}</div>`}
+    ${r.ready ? `<div class="h-hint">Tap the button when you're done.</div>` : ""}
   </section>`;
   if (r.state === "typing") return `<section class="hero live">
     <div class="h-row"><span class="h-orb small" aria-hidden="true">${I.mic}</span><div class="h-txt"><b>Conversation</b><span class="h-s">Tap the mic on your keyboard and talk</span></div><button class="link" data-act="rec-cancel" data-id="${m.id}">Cancel</button></div>
@@ -1265,7 +1341,7 @@ function recorderHtml(m){
     <div class="note" style="margin:0">${esc(r.error)}</div>
     <div class="duo"><button class="btn gray" data-act="rec-cancel" data-id="${m.id}">Discard</button><button class="btn fill" data-act="rec-retry" data-id="${m.id}">Try again</button></div>
   </section>`;
-  if (r.state === "thinking") return `<section class="hero"><span class="h-orb think" aria-hidden="true">${I.spark}</span><div class="h-txt"><span class="h-k">One moment</span><b>${r.step === "hear" ? "Writing down what was said" : "Picking out what matters"}</b><span class="h-s">${r.step === "hear" ? "In the languages you spoke" : "Goal, plan and next steps"}</span></div></section>`;
+  if (r.state === "thinking") return `<section class="hero"><span class="h-orb think" aria-hidden="true">${I.spark}</span><div class="h-txt"><span class="h-k">One moment</span><b>${r.step === "hear" ? "Writing down what was said" : "Picking out what matters"}</b><span class="h-s">${r.step === "hear" ? "In the languages you spoke" : "Goal, plan and next steps"}</span></div><button class="link" data-act="rec-wait" data-id="${m.id}">Cancel</button></section>`;
   const groups = [...new Set([m.id].concat(r.changes.map(c => c.mid || m.id)))];
   return `<section class="rv">
     <div class="rv-h"><span class="h-k">${r.noAI || r.error ? "Conversation" : "Check-in summary"}</span><button class="link" data-act="rec-cancel" data-id="${m.id}">Discard</button></div>
@@ -1287,7 +1363,6 @@ function reviewRows(owner, gid, mine){
   const v = t => `<span class="rv-v">${esc(t)}</span>`, s2 = t => `<span class="rv-s">${esc(t)}</span>`;
   if (one("sum")) row([one("sum")], "Summary", v(one("sum").c.data));
   const short = (x, label, val, cls) => row([x], "", `<span class="rv-v">${label}</span>`, `<span class="tl-v ${cls}">${val}</span>`);
-  if (one("mood")) short(one("mood"), "Feeling", esc(one("mood").c.val), "c" + one("mood").c.data);
   if (one("finish")) short(one("finish"), "Last goal", one("finish").c.data === "done" ? "Completed" : "Not finished", one("finish").c.data === "done" ? "c3" : "c2");
   const g = one("goal"), du = one("due"), gs = one("gstat");
   if (g || du) row([g, du].filter(Boolean), g ? esc(g.c.label) : "Due date", (g ? v(g.c.data) : "") + (du ? (g ? s2(dueInfo(du.c.data).label) : v(du.c.val)) : ""));
@@ -1299,12 +1374,15 @@ function reviewRows(owner, gid, mine){
   if (one("help")) short(one("help"), "Extra tutoring", "Add", "ct");
   const main = rows.splice(0), fold = (key, label, xs, draw) => { if (!xs.length) return ""; const k = key + gid; xs.forEach(draw);
     return `<details class="fold" data-fold="${k}"${S.folds[k] ? " open" : ""}><summary><span>${label}</span><i>${xs.filter(x => x.c.on).length}</i>${I.fwd}</summary><div class="rv-list">${rows.splice(0).join("")}</div></details>`; };
+  const fe = fold("fe", "Feeling", of("mood"), x => short(x, "Feeling", esc(x.c.val), "c" + x.c.data));
   const cx = fold("cx", "Corrections", of("cx"), x => row([x], x.c.data.said ? `Instead of “${esc(x.c.data.said)}”` : "Correction", v(x.c.data.better) + (x.c.data.tip ? s2(x.c.data.tip) : "")));
   const fo = fold("fo", "Working on", of("focus"), x => row([x], x.c.data.id ? "Already practicing" : "New", v(x.c.data.label), x.c.data.st ? FSTAT[x.c.data.st-1][1] : ""));
-  return (main.length ? `<div class="rv-list">${main.join("")}</div>` : "") + cx + fo;
+  return (main.length ? `<div class="rv-list">${main.join("")}</div>` : "") + fe + cx + fo;
 }
 let recTimer = null, wakeLock = null;
-function recTick(){ const r = S.recMid && S.recs[S.recMid]; const el = document.getElementById("rec-time"); if (r && r.state === "listening" && el) el.textContent = fmtTime(Date.now() - r.startedAt); const b = document.querySelector("[data-rectime]"); if (b && el) b.textContent = el.textContent; }
+function recTick(){
+  { const r = S.recMid && S.recs[S.recMid], api = S.recApi; if (r && r.state === "listening" && r.ready){ if (api && api.health) api.health(); if (!recOn()){ recEnded("lost"); return; } } }
+  const r = S.recMid && S.recs[S.recMid]; const el = document.getElementById("rec-time"); if (r && r.state === "listening" && el) el.textContent = fmtTime(Date.now() - r.startedAt); const b = document.querySelector("[data-rectime]"); if (b && el) b.textContent = el.textContent; }
 function recLive(){
   const r = S.recMid && S.recs[S.recMid], el = document.getElementById("rec-live"); if (!r || !el) return;
   el.textContent = r.text; const p = document.createElement("span"); p.className = "partial"; p.textContent = r.partial ? " " + r.partial : (!r.text ? "Start talking…" : ""); el.appendChild(p);
@@ -1324,38 +1402,51 @@ function startRec(m){
   if (recOn()) return;
   const api = S.recApi = recApi();
   if (!api){ r.state = "typing"; render(); setTimeout(() => { const el = $("#rec-ta"); if (el) el.focus(); }, 50); return; }
-  S.recMid = m.id; S.levels = []; r.state = "listening"; r.live = api !== DN.recorder; r.startedAt = Date.now(); r.partial = "";
+  S.recMid = m.id; S.levels = []; r.state = "listening"; r.ready = false; r.live = api !== DN.recorder; r.startedAt = Date.now(); r.partial = "";
   const lang = recLangOf(findD(m.districtId)).code;
-  const p = api.start(lang ? {language:lang} : undefined);   // must run straight from the tap
+  const p = api.start({language:lang || undefined, id:m.id});   // must run straight from the tap
   p.catch(err => {
     const code = err && err.code;
-    if (code === "stopped") return;
-    if (code === "not_granted" || code === "unavailable"){ S.dictApi = null; S.dict = false; DN.recorder = null; r.state = "typing"; toast("Microphone isn't allowed here. Use your keyboard's mic instead."); }
+    clearInterval(recTimer);
+    if (code === "stopped"){ if (r.state === "listening"){ r.state = "idle"; render(); } return; }
+    if (code === "not_granted"){ r.state = "typing"; toast("The microphone is blocked. Allow it in your phone's settings, or type a note."); }
+    else if (code === "unavailable"){ if (api === S.dictApi){ S.dictApi = null; S.dict = false; } r.state = "typing"; toast("The microphone isn't available. Use your keyboard's mic instead."); }
     else { r.state = r.text.trim() ? "typing" : "idle"; toast(code === "dismissed" ? "Recording was cancelled." : "Recording couldn't start. Try again."); }
     render();
   });
-  try { navigator.wakeLock && navigator.wakeLock.request("screen").then(w => { wakeLock = w; }, () => {}); } catch(e){}
+  keepAwake();
   clearInterval(recTimer); recTimer = setInterval(recTick, 1000);
-  render(); if (!r.live) setTimeout(bars, 60);
+  render();
 }
-async function stopRec(){ try { if (S.recApi) await S.recApi.stop(); } catch(e){} }
+function keepAwake(){ try { navigator.wakeLock && !document.hidden && navigator.wakeLock.request("screen").then(w => { if (wakeLock) wakeLock.release().catch(() => {}); wakeLock = w; if (!S.recMid || (S.recs[S.recMid] || {}).state !== "listening"){ w.release().catch(() => {}); wakeLock = null; } }, () => {}); } catch(e){} }
+/* the microphone is really on now (the permission question is answered) */
+function recReady(){
+  const r = S.recMid && S.recs[S.recMid]; if (!r || r.state !== "listening" || r.ready) return;
+  r.ready = true; r.startedAt = Date.now(); render(); if (!r.live) setTimeout(bars, 60);
+}
+function stopRec(){
+  const r = S.recMid && S.recs[S.recMid];
+  try { if (S.recApi) Promise.resolve(S.recApi.stop()).catch(() => {}); } catch(e){}
+  setTimeout(() => { if (r && r.state === "listening" && S.recs[S.recMid] === r) recEnded("lost"); }, 3000);   // whatever happens, the button always works
+}
 function recEnded(reason){
   clearInterval(recTimer); try { wakeLock && wakeLock.release(); } catch(e){} wakeLock = null;
   const mid = S.recMid, r = mid && S.recs[mid]; if (!r || r.state !== "listening") return;
-  r.partial = "";
+  r.partial = ""; const lost = reason !== "stopped";
+  if (lost && (!r.live || r.text.trim())) toast("Your phone stopped the recording. Everything until then is kept.");
   if (!r.live){ r.audio = DN.recorder && DN.recorder.take(); if (r.audio) hearIt(mid); else { r.state = "idle"; toast("Nothing was recorded. Try again."); render(); } return; }
   if (r.text.trim()) summarize(mid);
-  else { r.state = "idle"; if (reason && reason !== "stopped" && reason !== "viewer_stopped") toast(reason === "hidden" ? "Recording stopped when the screen turned off." : "Nothing was heard. Try again."); render(); }
+  else { r.state = "idle"; if (lost) toast("Nothing was heard. Try again."); render(); }
 }
 
 async function hearIt(mid){
   const r = recOf(mid), m = findM(mid); if (!m || !r.audio) return;
   r.state = "thinking"; r.step = "hear"; r.error = ""; render();
-  const d = findD(m.districtId), mine = () => S.recs[mid] === r && r.state === "thinking";
+  const d = findD(m.districtId), job = r.job = {}, mine = () => S.recs[mid] === r && r.job === job && r.state === "thinking";
   try {
     const text = await DN.ai.hear(r.audio, d && d.language);
     if (!mine()) return;
-    r.audio = null;
+    r.audio = null; DN.kept.clear(mid);
     if (!text){ r.state = "idle"; toast("Nobody was heard. Try again, closer to the phone."); render(); return; }
     r.text = (r.text ? r.text + "\n" : "") + text; summarize(mid);
   } catch(e){
@@ -1370,6 +1461,7 @@ async function hearIt(mid){
 }
 async function summarize(mid){
   const r = recOf(mid), m = findM(mid); if (!m) return;
+  const job = r.job = {}, mine = () => S.recs[mid] === r && r.job === job && r.state === "thinking";
   r.state = "thinking"; r.step = "read"; r.error = ""; r.noAI = false; r.result = null; r.changes = []; render();
   const sample = await getSample();
   if (!sample){ r.state = "review"; r.noAI = true; render(); return; }
@@ -1402,17 +1494,18 @@ Rules:
 - "main" is about context.missionary. Add an entry to "others" only for another district missionary who clearly took part (usually the companion), with only what was said about them.
 - previousGoalOutcome: only when they clearly say whether they finished the CURRENT goal. Otherwise null.
 - goalStatus: progress on the current goal when it continues and was not finished.
-- newGoal: only when a new or changed goal is set. Resolve relative dates ("sábado", "by Saturday", "this week") from today's date.
+- newGoal: when a goal is set or changed, even casually ("let's work on...", "I want to..."). due: resolve relative dates and lengths of time ("sábado", "by Saturday", "this week", "for three days", "por duas semanas") from today's date. Always fill due when any date or length of time was said.
 - plan: steps are the concrete actions mentioned (what, when, how often). Grades: 1 missing, 2 partly, 3 clearly there; null when there is no evidence. tip: only advice the tutor actually gave about the plan; don't repeat it as a step.
 - The tutor reads this in ten seconds between two missionaries. Keep only what changes what the tutor or missionary does next. Skip greetings, small talk and anything already obvious from another field.
 - plan.steps: at most 3, the ones that matter most.
 - corrections: language mistakes the tutor corrected, or clear mistakes the missionary made in ${(d && d.language) || "the language they are learning"}. Keep them short. At most 4: the ones that repeat or block understanding.
 - noteForNextTime: for accountability. Name what the missionary committed to do so the tutor can ask about it, and add whether to encourage or push if it was clear. One sentence, at most 16 words.
 - focus: at most 2 skills they clearly struggle with or practice. Reuse a label from focusAreas or suggestedFocusAreas when it fits.
+- The missionary may see this screen: never mention in summary, plan or noteForNextTime that they are struggling, sad or doing badly. Use "feeling" for that.
 - Leave out anything not discussed. Never invent details.`;
   try {
     const res = await sample.json(prompt, {people:[m].concat(mates)});
-    if (recOf(mid).state !== "thinking") return;
+    if (!mine()) return;
     const main = res && typeof res === "object" ? (res.main && typeof res.main === "object" ? res.main : res) : {};
     r.result = main;
     r.changes = proposeChanges(m, main);
@@ -1425,7 +1518,7 @@ Rules:
       r.changes.push(...ch);
     });
   } catch(e){
-    if (recOf(mid).state !== "thinking") return;
+    if (!mine()) return;
     r.error = e && e.code === "bad_key" ? "Google didn't accept your AI key. Check it in Settings. You can still save the conversation."
       : e && e.code === "offline" ? "You're offline, so nothing was filled in. Save the conversation, or tap “Read it again” when you're connected."
       : e && e.code === "rate_limited" ? "You've reached Google's free limit for now. Save the conversation, or tap “Read it again” later."
@@ -1532,26 +1625,27 @@ function modalHtml(){
       </div></div>
       <div class="section" style="margin:20px 0 0"><div class="group"><button class="row action" data-act="open-file"><span>Open a Shared District</span></button><button class="row action" data-act="blank"><span>Start a Blank District</span></button></div></div>`);
     if (M.step === "working") return sheet("", {title:"Reading Roster"}, `<div class="working"><div class="spin"></div><div>${esc(M.msg || "Working…")}</div></div>`);
-    const n = M.people.length;
-    return sheet("wide", {title: n ? `${n} Missionar${n === 1 ? "y" : "ies"}` : "New District", right:`<button class="nbtn" data-act="create"${M.saving ? " disabled" : ""}><b>${M.saving ? "Saving…" : "Create"}</b></button>`}, `
+    const n = M.people.length, nE = M.people.filter(p => p.title === "Elder").length, nS = M.people.filter(p => p.title === "Sister").length, nU = n - nE - nS;
+    return sheet("wide", {title:"New District", right:`<button class="nbtn" data-act="create"${M.saving ? " disabled" : ""}><b>${M.saving ? "Saving…" : "Create"}</b></button>`}, `
       ${M.note ? `<div class="note">${esc(M.note)}</div>` : ""}
       <div class="section"><div class="group">
         <label class="row"><span class="r-title" style="flex:none">Name</span><input class="inp" data-m="name" data-key="i-name" value="${esc(M.name)}" placeholder="District 14B"></label>
-        <label class="row"><span class="r-title" style="flex:none">Language</span><input class="inp" data-m="language" data-key="i-lang" value="${esc(M.language)}" placeholder="English"></label>
-        <label class="row"><span class="r-main"><span class="r-title">Arrived</span></span><input type="date" class="date" data-m="arrival" data-key="i-arr" value="${esc(M.arrival)}"></label>
-        <label class="row"><span class="r-main"><span class="r-title">Departs</span></span><input type="date" class="date" data-m="departure" data-key="i-dep" value="${esc(M.departure)}"></label>
-        <div class="row"><span class="chips">${[3,5,6,9].map(w => `<button class="chip sm t" data-act="dep" data-w="${w}">${w} weeks</button>`).join("")}</span></div>
+        <label class="row"><span class="r-title" style="flex:none">Language</span><input class="inp" data-m="language" data-key="i-lang" value="${esc(M.language)}" placeholder="Portuguese"></label>
       </div></div>
-      ${n ? `<div class="sh"><span>Check the names</span><span class="r">Tap a photo to replace it</span></div><div class="revgrid">${M.people.map((p,i) => `<div class="rev">
-        <button class="rp" data-act="r-photo" data-i="${i}" aria-label="Change photo">${safeImg(p.photo) ? `<img src="${esc(p.photo)}" alt="">` : "Add<br>photo"}</button>
-        <div class="rf">
-          <select data-r="${i}" data-rf="title" data-key="r${i}t" aria-label="Title">${["Elder","Sister",""].map(t => `<option value="${t}" ${p.title === t ? "selected" : ""}>${t || "No title"}</option>`).join("")}</select>
-          <input data-r="${i}" data-rf="name" data-key="r${i}n" value="${esc(p.name)}" placeholder="Full name" aria-label="Full name">
-          <input data-r="${i}" data-rf="mission" data-key="r${i}m" value="${esc(p.mission)}" placeholder="Mission" aria-label="Mission">
-        </div>
-        <button class="x" data-act="r-del" data-i="${i}" aria-label="Remove">${I.x}</button>
-      </div>`).join("")}</div>` : ""}
-      <div class="section" style="margin:16px 0 0"><div class="group"><button class="row action" data-act="r-add">${I.plusC}<span>Add Missionary</span></button></div></div>`);
+      <div class="section${M.miss === "date" ? " miss" : ""}" id="sec-dates"><div class="group">${dateRows(M)}</div>${M.miss === "date" ? `<div class="sf warn">Choose the day this district started.</div>` : ""}</div>
+      <div class="section" id="sec-people"><div class="sh"><span>${n ? nMis(n) : "Missionaries"}</span><span class="r">${[nE ? `<b class="t-e">${count(nE, "Elder")}</b>` : "", nS ? `<b class="t-s">${count(nS, "Sister")}</b>` : ""].filter(Boolean).join(" · ")}</span></div>
+        ${nU ? `<div class="note tight">${nU === 1 ? "1 name could be either." : nU + " names could be either."} Tap Elder or Sister.</div>` : ""}
+        <div class="group people">${M.people.map((p,i) => `<div class="prow ${p.title === "Elder" ? "is-e" : p.title === "Sister" ? "is-s" : "is-u"}">
+          <button class="pp" data-act="r-photo" data-i="${i}" aria-label="Change photo">${safeImg(p.photo) ? `<img src="${esc(p.photo)}" alt="">` : I.camera}</button>
+          <div class="pf">
+            <input class="pn" data-r="${i}" data-rf="name" data-key="r${i}n" value="${esc(p.name)}" placeholder="Full name" aria-label="Full name" autocapitalize="words">
+            <input class="pm" data-r="${i}" data-rf="mission" data-key="r${i}m" value="${esc(p.mission)}" placeholder="Mission" aria-label="Mission" autocapitalize="words">
+            ${titlePick(p.title, `data-act="r-title" data-i="${i}"`)}
+          </div>
+          <button class="px" data-act="r-del" data-i="${i}" aria-label="Remove ${esc(p.name || "this missionary")}">${I.x}</button>
+        </div>`).join("")}
+        <button class="row action" data-act="r-add">${I.plusC}<span>Add Missionary</span></button></div>
+        ${n ? `<div class="sf">Tap a photo, name or mission to fix it.</div>` : ""}</div>`);
   }
 
   if (M.type === "focus"){
@@ -1572,14 +1666,15 @@ function modalHtml(){
       <div class="sf">Saved ${esc(p.at ? new Date(p.at).toLocaleString("en-US", {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}) : "on an unknown date")}. ${had ? "Check-ins, notes and past goals from both are kept. Where the two disagree, the newest edit wins." : "Nothing already on this phone changes."}</div></div>`);
   }
 
-  if (M.type === "edit-d") return sheet("", {title:"Edit District", right:`<button class="nbtn" data-act="save-d"><b>Done</b></button>`}, `
+  if (M.type === "edit-d") return sheet("", {title:"Edit District", left:"", right:`<button class="nbtn" data-act="save-d"><b>Done</b></button>`}, `
     <div class="section"><div class="group">
       <label class="row"><span class="r-title" style="flex:none">Name</span><input class="inp" data-m="name" data-key="e-name" value="${esc(M.name)}"></label>
       <label class="row"><span class="r-title" style="flex:none">Language</span><input class="inp" data-m="language" data-key="e-lang" value="${esc(M.language)}" placeholder="English"></label>
-      <label class="row"><span class="r-main"><span class="r-title">Arrived</span></span><input type="date" class="date" data-m="arrival" data-key="e-arr" value="${esc(M.arrival)}"></label>
-      <label class="row"><span class="r-main"><span class="r-title">Departs</span></span><input type="date" class="date" data-m="departure" data-key="e-dep" value="${esc(M.departure)}"></label>
-
     </div></div>
+    <div class="section"><div class="group">${dateRows(M)}</div></div>
+    ${(() => { const ms = misOf(findD(M.id)); return `<div class="section"><div class="sh"><span>Missionaries</span><span class="r">${ms.length || ""}</span></div><div class="group av-inset">${ms.map(m => `<button class="row" data-act="edit-m" data-id="${m.id}">${photoHtml(m,"av")}<span class="r-main"><span class="r-title">${m.title ? `<span class="${m.title === "Sister" ? "t-s" : "t-e"}">${esc(m.title)}</span> ` : ""}${esc(tagOf(m) || "New missionary")}</span><span class="r-sub">${esc([m.name, m.mission].filter(Boolean).join(" · ") || "Tap to add details")}</span></span><span class="chev">${I.chev}</span></button>`).join("")}
+      <button class="row action" data-act="add-m" data-id="${M.id}">${I.plusC}<span>Add Missionary</span></button></div></div>`; })()}
+
     ${S.dict && !(DN.ai.key() && DN.recorder) && langOf(findD(M.id)) ? (() => { const L = langOf(findD(M.id)), cur = recLangOf(findD(M.id)).code;
       return `<div class="section"><div class="group"><div class="row"><span class="r-main"><span class="r-title">Recordings</span></span><span class="seg" style="width:200px" role="group" aria-label="Recording language">${[["en-US","English"],[L.code, L.name]].map(([c,l]) => `<button class="${cur === c ? "on" : ""}" data-act="rec-lang" data-id="${M.id}" data-c="${c}" aria-pressed="${cur === c}">${l}</button>`).join("")}</span></div></div><div class="sf">The language you speak most in check-ins. Phones can only listen for one at a time. Turn on AI in Settings to mix languages.</div></div>`; })() : ""}
     <div class="section"><div class="group"><button class="row action" data-act="share-d" data-id="${M.id}"><span>Share with Another Teacher</span></button></div>
@@ -1591,10 +1686,10 @@ function modalHtml(){
   if (M.type === "edit-m"){
     const m = findM(M.id); if (!m) return "";
     const doc = "missionaries/" + m.id;
-    return sheet("", {title:"Edit Missionary", left:"", right:doneBtn}, `
+    return sheet("", {title:"Edit Missionary", left:M.back ? `<button class="nbtn" data-act="edit-d" data-id="${m.districtId}">${I.back}<span>District</span></button>` : "", right:doneBtn}, `
       <div style="display:grid;justify-items:center;gap:8px;margin-bottom:22px"><button class="mphoto" style="width:96px;height:96px" data-act="m-photo" data-id="${m.id}" aria-label="Change photo">${photoHtml(m,"")}</button><button class="link" data-act="m-photo" data-id="${m.id}">Change Photo</button></div>
       <div class="section"><div class="group">
-        <label class="row"><span class="r-main"><span class="r-title">Title</span></span><select class="pick" ${fieldAttrs(doc,"title")}>${["Elder","Sister",""].map(t => `<option value="${t}" ${val(doc,"title",m.title) === t ? "selected" : ""}>${t || "None"}</option>`).join("")}</select></label>
+        <div class="row">${titlePick(m.title, `data-act="m-title" data-id="${m.id}"`)}</div>
         <label class="row"><span class="r-title" style="flex:none">Name tag</span><input class="inp" ${fieldAttrs(doc,"tag")} value="${esc(val(doc,"tag",m.tag))}" placeholder="${esc(surname(m.name) || "Surname")}"></label>
         <label class="row stack"><span class="r-sub">Full name</span><input class="inp left" id="m-name" ${fieldAttrs(doc,"name")} value="${esc(val(doc,"name",m.name))}" placeholder="First Last"></label>
         <label class="row stack"><span class="r-sub">Mission</span><input class="inp left" ${fieldAttrs(doc,"mission")} value="${esc(val(doc,"mission",m.mission))}" placeholder="Brazil Recife"></label>
@@ -1654,24 +1749,22 @@ function modalHtml(){
       <p><b>6. Extra tutoring</b> and overdue goals show in To do on the home screen.</p>
       <p><b>7. After six weeks,</b> move the district to Past. Everything stays saved.</p>
       <p><b>8. Your data stays on this phone.</b> Back it up in Settings. To work with another teacher, tap the share icon on a district and send them the file.</p></div>`);
-    const nCur = S.districts.filter(d => !d.archived).length, nPast = S.districts.length - nCur;
-    const navRow = (p, title, sub) => `<button class="row" data-act="s-pane" data-p="${p}"><span class="r-main"><span class="r-title">${title}</span>${sub ? `<span class="r-sub">${esc(sub)}</span>` : ""}</span><span class="chev">${I.chev}</span></button>`;
+    const ic = (k, c) => `<span class="set-ic ${c}">${I[k]}</span>`;
+    const navRow = (p, k, c, title, sub, right = "") => `<button class="row" data-act="s-pane" data-p="${p}">${ic(k, c)}<span class="r-main"><span class="r-title">${title}</span>${sub ? `<span class="r-sub">${esc(sub)}</span>` : ""}</span>${right ? `<span class="r-acc">${right}</span>` : ""}<span class="chev">${I.chev}</span></button>`;
     return sheet("", {title:"Settings", left:"", right:done}, `
-      <div class="section"><div class="sh"><span>Class</span></div><div class="group">
-        <div class="row"><span class="r-main"><span class="r-title">Class length</span></span>
-          <span class="seg" style="width:200px" role="group" aria-label="Class length">${[30,45,60,90].map(n => `<button class="${M.classMin === n ? "on" : ""}" data-act="s-class" data-n="${n}" aria-pressed="${M.classMin === n}">${n}</button>`).join("")}</span></div>
-      </div><div class="sf">Minutes with the whole district. Used to suggest how long to spend with each missionary.</div></div>
-      <div class="section"><div class="sh"><span>Check-ins</span></div><div class="group">
-        ${navRow("stds", "Plan standards", M.stds.map(s => s.label).join(" · "))}
-        ${navRow("mem", "Memorization list", M.items.length + " items")}
-        ${navRow("ai", "AI assistant", DN.ai.key() ? "On" : "Off")}
-        ${navRow("focus", "Focus suggestions", M.focus.reduce((a, g) => a + g.items.length, 0) + " suggestions")}
-      </div></div>
-      <div class="section"><div class="group">${navRow("help", "How check-ins work", "")}</div></div>
-      <div class="section"><div class="sh"><span>On this phone</span></div><div class="group">
-        <button class="row action" data-act="backup"><span class="r-main"><span>Back Up Everything</span></span><span class="r-acc">${parseD(obj(S.device).backup) ? esc(fmtD(S.device.backup)) : "Never"}</span></button>
-        <button class="row action" data-act="open-file"><span>Open a Backup or Shared District</span></button>
-      </div><div class="sf">${nCur} current and ${nPast} past ${nCur + nPast === 1 ? "district" : "districts"}, saved only on this phone. If the phone is lost or the app is deleted, a backup is the only way to get them back.</div></div>`);
+      <div class="section"><div class="group set">${navRow("ai", "spark", "c-blue", "AI assistant", "Fills in check-ins as you talk", DN.ai.key() ? "On" : "Off")}</div></div>
+      <div class="section"><div class="sh"><span>Check-ins</span></div><div class="group set">
+        <div class="row wrapx">${ic("clock", "c-gray")}<span class="r-main"><span class="r-title">Class length</span></span>
+          <span class="seg" style="width:176px" role="group" aria-label="Class length in minutes">${[30,45,60,90].map(n => `<button class="${M.classMin === n ? "on" : ""}" data-act="s-class" data-n="${n}" aria-pressed="${M.classMin === n}">${n}</button>`).join("")}</span></div>
+        ${navRow("stds", "target", "c-gray", "Plan standards", "")}
+        ${navRow("focus", "tagi", "c-gray", "Focus suggestions", "", M.focus.reduce((a, g) => a + g.items.length, 0))}
+        ${navRow("mem", "book", "c-gray", "Memorization list", "", M.items.length)}
+      </div><div class="sf">Class length is in minutes. It sets the time suggested for each missionary.</div></div>
+      <div class="section"><div class="sh"><span>Your data</span></div><div class="group set">
+        <button class="row" data-act="backup">${ic("save", "c-gray")}<span class="r-main"><span class="r-title">Back up everything</span></span><span class="r-acc">${parseD(obj(S.device).backup) ? esc(fmtD(S.device.backup)) : "Never"}</span></button>
+        <button class="row" data-act="open-file">${ic("open", "c-gray")}<span class="r-main"><span class="r-title">Open a backup or shared district</span></span></button>
+      </div><div class="sf">Everything is saved only on this phone. A backup is the only way to get it back if the phone is lost.</div></div>
+      <div class="section" style="margin:0"><div class="group set">${navRow("help", "ask", "c-gray", "How check-ins work", "")}</div></div>`);
   }
 
   if (M.type === "learn"){
@@ -1698,10 +1791,11 @@ function render(){
   if (pressing){ heldRender = true; return; }
   const wait = (S.holdUntil || 0) - Date.now();
   if (wait > 0){ if (!holdT) holdT = setTimeout(() => { holdT = null; render(); }, wait + 10); return; }
-  if (pending) return; pending = true; queueMicrotask(() => { pending = false; doRender(); });
+  if (pending) return; pending = true; queueMicrotask(() => { pending = false; try { doRender(); S.broke = 0; } catch(e){ console.error(e); S.holdUntil = 0; if (!S.broke){ S.broke = 1; S.modal = null; S.openKey = null; render(); } else if (S.broke === 1){ S.broke = 2; S.route = {view:"home"}; render(); } } });
 }
 document.addEventListener("pointerdown", () => { pressing = true; }, true);
 const releaseNow = () => { pressing = false; if (heldRender){ heldRender = false; render(); } };
+let pressT = null; document.addEventListener("pointerdown", () => { clearTimeout(pressT); pressT = setTimeout(() => { if (pressing) releaseNow(); }, 1500); }, true);   // a system question can swallow the finger lifting
 const release = () => setTimeout(() => { if (pressing) releaseNow(); }, 350);
 document.addEventListener("pointerup", release, true);
 document.addEventListener("pointercancel", release, true);
@@ -1726,15 +1820,15 @@ function dropSheet(calm){
 }
 /* the phone's back button or back swipe goes up one level instead of closing the app */
 let hLevel = 0, hSkip = false, hT = null;
-const depthNow = () => ({home:0, district:1, m:2}[S.route.view] || 0) + (S.route.view === "m" && S.mtab === "progress" ? 1 : 0) + (S.modal ? 1 : 0) + (S.modal && S.modal.pane && S.modal.pane !== "main" ? 1 : 0);
+const depthNow = () => ({home:0, district:1, m:2}[S.route.view] || 0) + (S.route.view === "m" && S.mtab === "progress" ? 1 : 0) + (S.modal ? 1 : 0) + (S.modal && (S.modal.back || (S.modal.pane && S.modal.pane !== "main")) ? 1 : 0);
 function syncHist(){
   if (hSkip || S.mode === "loading") return;
   const n = depthNow();
-  while (hLevel < n) history.pushState({n:++hLevel}, "");
+  while (hLevel < n){ try { history.pushState({n:hLevel + 1}, ""); } catch(e){ return; } hLevel++; }
   if (hLevel > n){ hSkip = true; const k = n - hLevel; hLevel = n; history.go(k); clearTimeout(hT); hT = setTimeout(() => { if (hSkip){ hSkip = false; syncHist(); } }, 600); }
 }
 function stepBack(){
-  if (S.modal){ if (S.modal.pane && S.modal.pane !== "main"){ S.modal.pane = "main"; render(); } else closeTop(); return; }
+  if (S.modal){ if (S.modal.pane && S.modal.pane !== "main"){ S.modal.pane = "main"; render(); } else if (S.modal.back){ const b = document.querySelector('.sheet [data-act="edit-d"]'); if (b) b.click(); else closeTop(); } else closeTop(); return; }
   if (S.route.view === "m"){
     if (S.mtab === "progress"){ setTab("checkin"); return; }
     const m = findM(S.route.id); go(m && findD(m.districtId) ? {view:"district", id:m.districtId} : {view:"home"});
@@ -1765,6 +1859,8 @@ function doRender(){
   const recNow = S.route.view === "m" ? S.route.id + recOf(S.route.id).state : "";
   if (!S.modal && overlay.firstChild) dropSheet(calm);
   S.prevDone = S.doneSet || new Set(); S.curDone = new Set(); S.animated = false;
+  const slide = !calm && (S.navDir === "next" || S.navDir === "prev") && S.viewKey ? (S.navDir === "next" ? 1 : -1) : 0, oldC = slide && app.querySelector(".content"), oldTop = oldC ? oldC.getBoundingClientRect() : null;
+  const orbsWas = slide ? new Map([...app.querySelectorAll(".orb")].map(o => [o.dataset.id, o.getBoundingClientRect()])) : null;
   if (S.mode === "loading") app.innerHTML = `<div class="loading"><div class="spin"></div>Opening your notebook…</div>`;
   else app.innerHTML = S.route.view === "district" ? districtView() : S.route.view === "m" ? missionaryView() : homeView();
   overlay.innerHTML = modalHtml();
@@ -1774,9 +1870,16 @@ function doRender(){
   if (S.navDir && !calm){
     const x = {fwd:28, back:-28, next:18, prev:-18}[S.navDir] || 0, ease = EASE;
     const c = app.querySelector(".content"), o = app.querySelector(".orbs");
+    if (slide && oldC && c){
+      const g = document.createElement("div"), opt = {duration:420, easing:"cubic-bezier(.32,.72,0,1)", fill:"both"}, w = innerWidth;
+      g.className = "slide-old"; g.inert = true; oldC.querySelectorAll("*").forEach(el => ["data-act","data-key","id","data-doc"].forEach(k => el.removeAttribute(k)));
+      oldC.style.cssText = `position:absolute;left:${oldTop.left}px;top:${oldTop.top}px;width:${oldTop.width}px;margin:0`; g.appendChild(oldC); document.body.appendChild(g);
+      oldC.animate([{transform:"none", opacity:1}, {transform:`translateX(${-slide * w}px)`, opacity:.4}], opt); setTimeout(() => g.remove(), 440);
+      const a = c.animate([{transform:`translateX(${slide * w}px)`, opacity:.4}, {transform:"none", opacity:1}], opt); a.onfinish = () => a.cancel(); setTimeout(() => a.cancel(), 460);
+    } else
     if (c) c.animate([{opacity:0, transform:`translateX(${x}px)`}, {opacity:1, transform:"none"}], {duration:320, easing:ease});
     if (o && (S.navDir === "fwd" || S.navDir === "back")) o.animate([{opacity:0}, {opacity:1}], {duration:280, easing:ease});
-    S.holdUntil = Date.now() + 330;
+    S.holdUntil = Date.now() + (slide ? 450 : 330);
   } else if (S.animated && !calm) S.holdUntil = Date.now() + 300;
   if (before){
     const openEl = S.animated && app.querySelector(".tl.anim"), r = openEl && openEl.getBoundingClientRect(), limit = innerHeight - 96;
@@ -1798,7 +1901,7 @@ function doRender(){
   for (const [k,l,t] of scrolls){ const el = document.querySelector(`[data-scroll="${k}"]`); if (el){ el.scrollLeft = l; el.scrollTop = t; } }
   document.querySelectorAll("textarea.auto").forEach(grow);
   navScroll();
-  if (S.centerOrbs){ const o = document.querySelector(".orbs"), sel = o && o.querySelector(".orb.sel"); if (sel){ o.scrollLeft = sel.offsetLeft - (o.clientWidth - sel.offsetWidth) / 2; S.centerOrbs = false; } }
+  if (S.centerOrbs){ const o = document.querySelector(".orbs"), sel = o && o.querySelector(".orb.sel"); if (sel){ o.scrollLeft = sel.offsetLeft - (o.clientWidth - sel.offsetWidth) / 2; S.centerOrbs = false; if (orbsWas && orbsWas.size) app.querySelectorAll(".orb").forEach(x => { const a = orbsWas.get(x.dataset.id), b = x.getBoundingClientRect(); if (a && (Math.abs(a.left - b.left) > 1 || Math.abs(a.width - b.width) > 1)) x.animate([{transform:`translate(${a.left + a.width/2 - b.left - b.width/2}px,0) scale(${a.width / b.width})`}, {transform:"none"}], {duration:420, easing:"cubic-bezier(.32,.72,0,1)"}); }); } }
   if (key){
     const el = document.querySelector(`[data-key="${CSS.escape(key)}"]`);
     if (el){ el.focus({preventScroll:true}); try { if (ss != null) el.setSelectionRange(ss, se); } catch(e){} }
@@ -1817,7 +1920,7 @@ function toast(msg, undo){
 
 /* ---------- navigation ---------- */
 let archUnsub = null, archFor = null;
-const recBusy = () => { const r = S.recMid && S.recs[S.recMid]; return !!r && r.state === "listening"; };
+const recBusy = () => { const r = S.recMid && S.recs[S.recMid]; return !!r && r.state === "listening" && !!r.ready && recOn(); };
 /* while the microphone is on, nothing leaves the missionary being recorded */
 function stayPut(){
   toast("Still recording. Stop it first.");
@@ -1826,6 +1929,7 @@ function stayPut(){
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) h.animate([{transform:"none"},{transform:"translateX(-7px)"},{transform:"translateX(6px)"},{transform:"translateX(-3px)"},{transform:"none"}], {duration:320, easing:"ease-out"});
 }
 function go(route){
+  if (S.recMid && !recBusy() && (S.recs[S.recMid] || {}).state === "listening" && !(route.view === "m" && route.id === S.recMid)) stopRec();   // still waiting for permission
   if (recBusy() && !(route.view === "m" && route.id === S.recMid)){ stayPut(); return; }
   if (route.view !== "m") S.trail = [];
   else if (S.route.view === "m" && S.route.id !== route.id && !S.returning) S.trail = (S.trail || []).concat(S.route.id).slice(-30);
@@ -1849,7 +1953,9 @@ function go(route){
   }
   render();
 }
+function saveD(){ const M = S.modal; if (M && M.type === "edit-d" && findD(M.id)) upd("districts", M.id, {name:M.name.trim() || "Untitled district", language:M.language.trim(), arrival:M.arrival, departure:M.departure}); }
 function closeTop(){
+  saveD();   // closing never loses an edit
   if (S.modal && S.modal.type === "settings"){ const b = document.querySelector('[data-act="s-save"]'); if (b){ b.click(); return; } }
   if (S.modal){ if (S.modal.type === "import" && S.modal.step === "working") S.modal.cancelled = true; S.modal = null; }
   render();
@@ -1938,6 +2044,18 @@ function toLines(items){
     L.items.sort((a,b) => a.x - b.x).forEach(it => { if (prev && it.x - (prev.x + prev.w) > it.h * 0.15) s += " "; s += it.str; prev = it; });
     return s.replace(/\s+/g, " ").trim(); }).filter(Boolean);
 }
+/* first names -> Elder or Sister. Works offline; unsure names are left for the tutor */
+const HER = new Set("abigail abril ada adele adriana agnes aileen aimee alana alayna alejandra alessandra alexa alexandra alexis alice alicia alina aline alison allison alyson alyssa amanda amber amelia amparo amy ana anabel anahi andrea angela angelica angelina angie anita ann anna annabelle anne annie april araceli ariana arianna ashley ashlyn aspyn aubrey audrey aurora autumn ava barbara beatriz becky belen bella beth bethany betty bianca bonnie brenda briana brianna bridget brielle brinley britney brittany brooke brooklyn brynlee brynn cambria cambrie camila camille candace capri carla carly carmen carol carolina caroline carolyn cassandra cassidy catalina catherine cecilia celeste celia charlotte chelsea chelsey cheryl chloe christina christine cindy claire clara clarissa claudia colleen constance consuelo courtney cristina crystal cynthia daisy daniela danielle daphne debora deborah delaney diana diane dolores donna dorothy edith eileen elaine eleanor elena eliana elisa elisabeth elise eliza elizabeth ella ellen ellie eloa eloise elsa emi emilia emily emma emmalee erica erika erin esmeralda esperanza estefania esther estrella eunice eva eve evelin evelyn everly faith fatima fern fernanda fiona florence frances francesca gabriela gabrielle gail genesis genevieve georgia giselle giulia gladys gloria grace graciela greta guadalupe gwen gwyneth hailey haley hana hannah haylee hazel heather heidi helen helena holly hope hye iara ines ingrid irene iris isabel isabela isabella isabelle isadora itzel ivy jacqueline jade jamila jane janelle janessa janet janice jasmine jazmin jeanette jenessa jenna jennifer jenny jessica jill joan joanna jocelyn jodi josefina josephine joy joyce juana judith julia juliana julianna julie juliet june kailey kaitlyn karen karina karla kassidy kate katelyn katherine kathleen kathryn katie katrina kayla kaylee kaylin kaylynn kelly kelsey kendra kenzie kesia kiana kiera kimberly kinley kristen kristin kristina kristy krystal kylie lacey larissa laura lauren leah leilani lena leticia lexi lia liliana lillian lily linda lindsay lindsey ling lisa livia liz lois lola lorena losa louise lourdes lucia luciana lucy luisa luiza luna lupe luz lydia lyndsey mackenzie macy madeline madelyn madison maggie makayla makenna malia mallory mandy manuela marcela margaret margarita maria mariah mariana marie mariela marilyn marina marisa marisol marissa marjorie marlee marlene marta martha mary maya mckenna mckenzie megan mei melanie mele melinda melissa mercedes meredith mia micaela michaela michelle mikaela mikayla mila milagros min-ji mindy miranda miriam molly monica monique montserrat nadia nancy naomi natalia natalie natasha nathalie nayeli nicole nina noelia noelle noemi nora norma oaklee olivia paige paisley paityn pamela paola patricia paula pauline penelope perla phoebe pilar piper preslee priscila priscilla rachel rafaela raissa raquel raylene rebecca rebekah regina renata renee rita roberta rocio rosa rosario rose rosemary roxana ruby rute ruth sabrina sadie saige sakura sally salote samantha sandra sandy sara sarah savannah scarlett sela selena serena sharon shaylee sheila shelbi shelby shirley sierra silvia simone sina socorro sofia sonia soo-yeon sophia sophie stacy stella stephanie sue suelen summer susan susana suzanne sydney sylvia tabitha taina tamara tammy tania tara tatiana tayla teresa tessa thais theresa tiffany tina tracy trinidad trinity valentina valeria valerie vanessa veronica victoria violet virginia vitoria vivian viviana wendy whitley whitney willow ximena yanira yasmim yasmin yesenia yolanda yuki yuliana yvonne zoe zoey".split(" ")), HIM = new Set("aaron abel abraham adam adan adrian aidan alan albert alberto alejandro alessandro alexander alfonso alfred alfredo allan allen alvaro alvin ammon anders anderson andre andres andrew angelo anthony antonio armando arthur arturo asher austin axel barrett beau beck beckett ben benjamin bennett benson bernardo bjorn bode boden braden bradley brady bradyn brandon braxton brayden brendan brennan brent brett brian bridger brigg brigham britton brock brody brooks bruce bruno bryan bryant bryce bryson byron cade caden caio caleb calvin camden cannon carl carlos carson carter caua cesar chad chance chandler charles chase chris christian christopher clark clayton cody cohen colby cole colin collin colton conner connor cooper corban corbin crew cristian cristobal cru curtis dallin daniel dante darren davi david dawson dax daxton dean decker dennis derek devin diego dillon diogo dominic donald douglas drake duncan dustin dylan easton eddie edgar edison eduardo edward edwin eli elias elijah elliott emanuel emiliano emilio emmanuel enrique enzo eric erick erik ernesto esteban ethan ether evan everett ezekiel ezequiel ezra fabian fabio federico felipe felix fernando filipe finn francisco frank franklin frederick gabriel gage garrett garth gary gavin geoff george geraldo gerardo gideon gilberto giovanni gonzalo gordon grady grant grayson gregory griffin guilherme gunnar gunner gustavo harrison harry hector heitor helaman henrique henry hernan hiram hiroshi holden hudson hugo hunter hyrum ian ignacio igor isaac isaiah ismael israel ivan jace jack jackson jacob jaime jake james jared jaron jason javier jax jaxon jaxson jaxton jefferson jeffrey jeremiah jeremy jerome jesse jesus jett joao joaquin joel john johnny jonah jonas jonathan jorge jose joseph joshua josiah josue juan jude julian julio jun-ho justin kade kaden kaique kaleb karson karsten kaua keaton keith kellen kenji kenneth kenyon kevin kimball koa kolby kolton korbin kyle kyler lamar lance landen landon larry lars lawrence layton leandro lehi leo leonardo levi liam lincoln lorenzo louis luan luca lucas luciano luis luke mack maddox malachi manuel marcelo marco marcos marcus mario mark marshall martin mason mateo mateus matheus matias matthew mauricio maverick max maximus maxwell mcoy melvin micah michael miguel miles mitchell moises moroni moses nash nate nathan nathaniel neil nephi nicholas nicolas nikolas nils noah nolan octavio oliver omar omni orlando orson oscar otavio owen pablo parley patrick paul paulo paxton pedro peter philip phillip porter preston quentin quincy rafael ralph ramon randy raul raymond renan rhett rhys ricardo richard ridge robert roberto rodrigo roger roman ronald ross roy ruan ruben russell ryan ryder samuel santiago saul scott sean sebastian semisi sergio seth seung shane shawn simon sione soren stephen steven stewart stuart sven takumi talmage tanner tate teancum tevita thabo thiago thomas timothy titus tobias todd tomas trace travis trent trevor trey tristan tristen troy truman tucker tui turner ty tyce tyler tyrell tyson ulisses valentin vicente victor viliami vincent vinicius vitor walker walter warren wayne wesley weston will william wilson wyatt xavier yago zachary zack zander zane zeniff".split(" ")), EITHER = new Set("addison alex ali alma andy angel ariel ash aspen avery bailey billie blair blake boston brighton bryn cameron campbell casey charlie corey dakota dallas dana dani darcy denver devon dominique drew eden elliot emerson finley frankie gael harley harper hayden hinckley ira jaden jamie jan jayden jean jess jessie jody jordan jules justice kai keegan kendall kennedy kerry kim kit lane lee leigh leslie logan london loren lou madisyn marion mckay mckell mckinley micky morgan nikita noel oakley parker pat payton peyton phoenix quinn ray reagan reese remy rene riley robin rory rowan rylan sage salem sam sammy sasha sawyer shannon shiloh sidney skylar skyler spencer stacey sterling tatum taylor teagan terry toni tony tori".split(" "));
+function guessTitle(name){
+  let n = String(name || "").trim(); if (n.includes(",")) n = n.split(",")[1] || "";
+  const ws = n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/\s+/).filter(w => w.length > 1);
+  if (!ws.length) return "";
+  const known = w => HER.has(w) ? "Sister" : HIM.has(w) ? "Elder" : "";
+  const by = known(ws[0]) || (ws.length > 2 ? known(ws[1]) : ""); if (by) return by;
+  if (EITHER.has(ws[0])) return "";
+  return /(a|elle|ette|lyn|lynn|leigh|ine|isse)$/.test(ws[0]) ? "Sister" : /(o|os|son|ton|ael|iel|us|den|ard|aldo|berto)$/.test(ws[0]) ? "Elder" : "";
+}
+const titlePick = (cur, attrs) => `<span class="seg who" role="group" aria-label="Elder or Sister">${["Elder","Sister"].map(t => `<button class="${t.toLowerCase()}${cur === t ? " on" : ""}" ${attrs} data-v="${t}" aria-pressed="${cur === t}">${t}</button>`).join("")}</span>`;
 const TITLE_RE = /^(elder|élder|sister|hermana|irmã|irma|soeur|sœur|schwester|sorella|anziano)\b\.?\s*/i;
 const normTitle = t => /^(elder|élder|anziano)$/i.test(t) ? "Elder" : "Sister";
 function guessFields(lines){
@@ -2005,7 +2123,7 @@ async function runImport(file){
     const res = await parseRoster(file, say);
     if (!live()) return;
     district = guessDistrict(res.header); language = guessLanguage(res.header);
-    people = res.people.map(p => ({photo:p.photo, ...guessFields(p.lines), lines:p.lines}));
+    people = res.people.map(p => { const f = guessFields(p.lines); return {photo:p.photo, ...f, title:f.title || guessTitle(f.name), lines:p.lines}; });
     if (!people.length && res.scans.length) note = "This roster has no readable text or separate photos, so it's probably a scan. Add the missionaries below, or ask for the original PDF.";
     if (!people.length && !note) note = "No missionary photos were found in this file. Add missionaries below, or try a different roster file.";
   } catch(e){
@@ -2014,13 +2132,19 @@ async function runImport(file){
     render(); return;
   }
   if (!live()) return;
-  S.modal = {type:"import", step:"review", name:district, language, arrival:todayISO(), departure:"", people, note};
+  S.modal = {type:"import", step:"review", name:district, language, arrival:"", departure:"", people, note};
   render();
 }
-function blankDistrict(){ S.modal = {type:"import", step:"review", name:"", language:"", arrival:todayISO(), departure:"", people:[], note:""}; S.enter = true; render(); }
+function setArrival(M, d){ const w = M.weeks || (M.arrival && M.departure ? daysBetween(M.arrival, M.departure) / 7 : 0); M.arrival = d; if (d && M.miss === "date") M.miss = ""; if (w && d) M.departure = addDays(d, Math.round(w * 7)); }
+function blankDistrict(){ S.modal = {type:"import", step:"review", name:"", language:"", arrival:"", departure:"", people:[], note:""}; S.enter = true; render(); }
 
 async function createDistrict(){
   const M = S.modal; if (!M || M.saving) return;
+  M.people = M.people.filter(p => (p.name || "").trim() || p.photo);
+  const u = M.people.findIndex(p => !p.title), miss = !M.arrival ? "date" : u >= 0 ? "title" : "";
+  if (miss && M.asked !== miss){   // point at what's missing once; a second tap creates it anyway
+    M.asked = M.miss = miss; render(); toast(miss === "date" ? "Choose the start date" : "Tap Elder or Sister for the names in orange");
+    setTimeout(() => { const el = miss === "date" ? $("#sec-dates") : document.querySelector(".prow.is-u"); if (el) el.scrollIntoView({block:"center", behavior:"smooth"}); }, 60); return; }
   M.saving = true; render();
   const did = newId(), now = Date.now();
   try {
@@ -2067,10 +2191,13 @@ function onClick(e){
     case "new-district": S.modal = {type:"import", step:"pick"}; S.enter = true; render(); break;
     case "pick-pdf": $("#f-pdf").click(); break;
     case "blank": blankDistrict(); break;
-    case "dep": { const M = S.modal; M.departure = addDays(M.arrival || today, Number(t.dataset.w) * 7); render(); break; }
+    case "dep": { const M = S.modal; M.weeks = Number(t.dataset.w); if (M.arrival) M.departure = addDays(M.arrival, M.weeks * 7); render(); break; }
+    case "arr": { const M = S.modal; setArrival(M, t.dataset.d); render(); break; }
+    case "r-title": { const x = S.modal.people[Number(t.dataset.i)]; if (x){ x.title = t.dataset.v; render(); } break; }
+    case "m-title": upd("missionaries", id, {title:t.dataset.v}); break;
     case "r-photo": photoTarget = {kind:"r", i:Number(t.dataset.i)}; $("#f-photo").click(); break;
     case "r-del": S.modal.people.splice(Number(t.dataset.i), 1); render(); break;
-    case "r-add": S.modal.people.push({title:"Elder", name:"", tag:"", mission:"", photo:""}); render();
+    case "r-add": S.modal.people.push({title:"", name:"", tag:"", mission:"", photo:""}); render();
       setTimeout(() => { const els = document.querySelectorAll('[data-rf="name"]'); const el = els[els.length-1]; if (el){ el.focus(); el.scrollIntoView({block:"center"}); } }, 0); break;
     case "create": createDistrict(); break;
 
@@ -2078,25 +2205,27 @@ function onClick(e){
       const todo = ms.filter(x => !seenToday(x)); const m = todo.length ? todo.reduce((a, b) => last(b) < last(a) ? b : a) : ms[0];
       if (m) go({view:"m", id:m.id}); break; }
     case "next": { const m = findM(id); if (!m) break;
-      flushAll(); S.mark = null;
-      if (S.canWrite && isToday() && !seenToday(m)){ S.mark = {id, prev:{seen:m.seen || "", ci:{[today]:{v:null}}}}; upd("missionaries", id, {seen:today, ci:{[today]:{v:1}}}); }
+      flushAll();
       const nx = nextTarget(m);
-      if (nx) go({view:"m", id:nx.id}); else { go({view:"district", id:m.districtId}); if (isToday()){ if (S.mark) S.undo = S.mark; toast("Check-in finished", !!S.mark); } }
+      if (nx) go({view:"m", id:nx.id}); else { go({view:"district", id:m.districtId}); if (isToday()) toast("Check-in finished"); }
       break; }
     case "prev": { const tr = S.trail || [], to = tr[tr.length-1]; if (!findM(to) || recBusy()){ if (recBusy()) stayPut(); break; }
-      if (S.mark && S.mark.id === to) upd("missionaries", to, S.mark.prev);   // Next was a slip: they aren't checked in after all
-      S.mark = null; S.trail = tr.slice(0, -1); S.returning = true; go({view:"m", id:to}); break; }
+      S.trail = tr.slice(0, -1); S.returning = true; go({view:"m", id:to}); break; }
     case "to-rec": { const h = document.querySelector(".hero"); if (h) h.scrollIntoView({block:"center", behavior:"smooth"}); break; }
     case "day": if (recBusy()){ stayPut(); break; } S.day = t.dataset.d === today ? null : t.dataset.d; render(); break;
     case "week": { if (recBusy()){ stayPut(); break; } const d = addDays(viewDay(), Number(t.dataset.n)); S.day = d >= today ? null : d; render(); break; }
     case "rec-start": { const m = findM(id); if (m) startRec(m); break; }
     case "rec-stop": stopRec(); break;
-    case "rec-cancel": { if (S.recMid === id && recOn()){ S.recs[id].state = "idle"; stopRec(); } const was = S.recs[id]; S.recs[id] = {state:"idle", text:"", partial:"", changes:[], result:null, error:""}; render(); if (was && (was.text || was.audio)){ S.undo = {recId:id, rec:was}; toast("Recording discarded", true); } break; }
+    case "rec-cancel": { if (S.recMid === id && recOn()){ S.recs[id].state = "idle"; stopRec(); } const was = S.recs[id]; S.recs[id] = {state:"idle", text:"", partial:"", changes:[], result:null, error:""}; render(); DN.kept.clear(id); if (was && (was.text || was.audio)){ S.undo = {recId:id, rec:was}; toast("Recording discarded", true); } break; }
     case "rec-sum": summarize(id); break;
+    case "rec-wait": { const r = recOf(id); if (r.state !== "thinking") break; r.job = null;   // stop waiting, lose nothing
+      if (r.audio){ r.state = "retry"; r.error = "Stopped. Your recording is still here."; } else { r.state = "review"; r.result = null; r.changes = []; r.error = "The conversation is written down below, but AI hasn't read it."; } render(); break; }
     case "rec-retry": hearIt(id); break;
     case "rec-tog": { const r = recOf(id), cs = t.dataset.i.split(",").map(i => r.changes[Number(i)]).filter(Boolean), on = cs.some(c => c.on); cs.forEach(c => { c.on = !on; }); render(); break; }
     case "rec-apply": applyRec(id); break;
     case "conv": { const cid = id + "_" + t.dataset.d; Store.get("checkins", cid).then(d => { S.conv[cid] = d && d.transcript || ""; render(); }, () => { S.conv[cid] = ""; render(); }); break; }
+    case "conv-del": { const m = findM(id), cid = id + "_" + today; if (!m) break; const c = obj(ciOf(m)[today]), prev = {ci:{[today]:{rec:c.rec ?? null, sum:c.sum ?? null, cx:c.cx ?? null}}};
+      Store.get("checkins", cid).then(o => { if (o) delete o.id; S.undo = {many:[], id, prev, talk:o ? () => put("checkins", cid, o) : null}; delete S.conv[cid]; del("checkins", cid); upd("missionaries", id, {ci:{[today]:{rec:null, sum:null, cx:null}}}); toast("Conversation deleted", true); }); break; }
     case "edit-goal": S.editGoal = id; render(); setTimeout(() => { const el = document.querySelector('.tl .goal-ta'); if (el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 60); break;
     case "rec-lang": upd("districts", id, {recLang: t.dataset.c === "en-US" ? "" : t.dataset.c}); break;
     case "archive-now": { const d = findD(id); if (!d) break; misOf(d).forEach(m => upd("missionaries", m.id, {active:false})); upd("districts", d.id, {archived:true}); if (S.route.view !== "home") go({view:"home"}); toast(`${d.name} moved to past districts`); break; }
@@ -2116,9 +2245,9 @@ function onClick(e){
     case "focus-del": { const m = findM(id), f = t.dataset.f, was = m && clone(obj(m.focus)[f]); if (was){ S.undo = {id, prev:{focus:{[f]: was}}}; upd("missionaries", id, {focus:{[f]: null}}); toast("Focus area removed", true); } break; }
     case "due-other": S.dueOpen = id; render(); setTimeout(() => { const el = document.querySelector('input.date[data-field="due"]'); if (el){ el.focus(); try { el.showPicker(); } catch(err){} } }, 60); break;
     case "due": { S.dueOpen = null; const doc = "missionaries/" + id; delete drafts[doc + "|due"]; upd("missionaries", id, {due:addDays(today, Number(t.dataset.n)), seen:today}); break; }
-    case "no-plan": { const m = findM(id); if (!m) break; if (m.hasPlan !== false) S.openKey = "auto"; upd("missionaries", id, {hasPlan: m.hasPlan === false ? null : false, seen:today}); break; }
+    case "no-plan": { const m = findM(id); if (!m) break; if (m.hasPlan !== false) S.openKey = "auto"; upd("missionaries", id, {hasPlan: m.hasPlan === false ? null : false, seen:today, ci:{[today]:{p: m.hasPlan === false ? null : 1}}}); break; }
     case "rate": { const m = findM(id); if (!m) break; const r = rateArr(m), i = Number(t.dataset.i), v = Number(t.dataset.v); r[i] = r[i] === v ? 0 : v; if (r.every(x => x > 0)) S.openKey = "auto";
-      upd("missionaries", id, {rate:r, hasPlan:true, seen:today}); break; }
+      const any = r.some(Boolean) || !!String(val("missionaries/" + id, "planText", m.planText)).trim(); upd("missionaries", id, {rate:r, hasPlan: any ? true : null, seen:today, ci:{[today]:{p: r.some(Boolean) ? 1 : null}}}); break; }
     case "finish": { const m = findM(id); if (!m) break; S.openKey = "goal"; S.editGoal = null; const doc = "missionaries/" + id;
       const text = val(doc, "goal", m.goal).trim(); if (!text) break;
       const due = val(doc, "due", m.due);
@@ -2130,18 +2259,18 @@ function onClick(e){
       upd("missionaries", id, {history:prevHist.concat(entry), goal:"", due:"", goalStart:"", hasPlan:null, rate:[0,0,0], planText:"", seen:today, ci:{[today]:{v:1}}});
       toast(t.dataset.o === "done" ? "Goal completed" : "Goal saved as not completed", true);
       break; }
-    case "undo": { const u = S.undo; if (u){ if (u.rec) S.recs[u.recId] = u.rec; if (u.many) u.many.forEach(x => x.talk && x.talk()); if (u.many) u.many.forEach(x => put("missionaries", x.id, x.full)); else if (u.full) put("missionaries", u.id, u.full); else if (u.id) upd("missionaries", u.id, u.prev); S.undo = null; S.openKey = "auto"; render(); } const tt = $(".toast"); if (tt) tt.remove(); break; }
+    case "undo": { const u = S.undo; if (u){ if (u.rec) S.recs[u.recId] = u.rec; if (u.many) u.many.forEach(x => x.talk && x.talk()); if (u.talk) u.talk(); if (u.many && u.many.length) u.many.forEach(x => put("missionaries", x.id, x.full)); else if (u.full) put("missionaries", u.id, u.full); else if (u.id) upd("missionaries", u.id, u.prev); S.undo = null; S.openKey = "auto"; render(); } const tt = $(".toast"); if (tt) tt.remove(); break; }
     case "help": { const m = findM(id); if (!m) break; upd("missionaries", id, {needsHelp:!m.needsHelp}); break; }
     case "help-log": { const m = findM(id); if (!m) break; const log = helpLog(m);
       upd("missionaries", id, {helpLog: log.includes(today) ? log.filter(x => x !== today) : log.concat(today).sort()}); break; }
     case "toggle": { const m = findM(id), g = t.dataset.g; if (!m) break; upd("missionaries", id, {done:{[g]: isDone(m,g) ? null : today}}); break; }
     case "m-photo": photoTarget = {kind:"m", id}; $("#f-photo").click(); break;
-    case "edit-m": S.modal = {type:"edit-m", id}; S.enter = true; render(); break;
+    case "edit-m": { const bk = !!(S.modal && S.modal.type === "edit-d"); if (bk) saveD(); S.modal = {type:"edit-m", id, back:bk}; S.enter = !bk; render(); break; }
     case "m-remove": { const M = S.modal; if (!M.confirmDel){ M.confirmDel = true; render(); break; }
       const m = findM(id); flushAll(); del("missionaries", id); S.modal = null;
       go(m ? {view:"district", id:m.districtId} : {view:"home"}); toast("Missionary removed"); break; }
-    case "add-m": { const d = findD(id); if (!d) break; const nid = newId(), ms = misOf(d);
-      put("missionaries", nid, {...newMissionary(d.id, ms.length ? Math.max(...ms.map(m => m.order || 0)) + 1 : 0, {title:"Elder"}), active:!d.archived})
+    case "add-m": { saveD(); const d = findD(id); if (!d) break; const nid = newId(), ms = misOf(d);
+      put("missionaries", nid, {...newMissionary(d.id, ms.length ? Math.max(...ms.map(m => m.order || 0)) + 1 : 0, {}), active:!d.archived})
         .then(() => { go({view:"m", id:nid}); S.modal = {type:"edit-m", id:nid}; S.enter = true; render(); setTimeout(() => { const el = $("#m-name"); if (el) el.focus(); }, 80); }, () => {});
       break; }
 
@@ -2153,8 +2282,8 @@ function onClick(e){
     case "learn-again": S.modal.queue.push(S.modal.queue.shift()); S.modal.revealed = false; render(); break;
     case "learn-restart": S.modal.queue = S.modal.ids.slice().sort(() => Math.random() - .5); S.modal.revealed = false; render(); break;
 
-    case "edit-d": { const d = findD(id); if (!d) break; S.modal = {type:"edit-d", id, name:d.name || "", language:d.language || "", arrival:d.arrival || "", departure:d.departure || "", recLang:d.recLang || "", archived:!!d.archived}; S.enter = true; render(); break; }
-    case "save-d": { const M = S.modal; upd("districts", M.id, {name:M.name.trim() || "Untitled district", language:M.language.trim(), arrival:M.arrival, departure:M.departure}); S.modal = null; render(); break; }
+    case "edit-d": { const d = findD(id); if (!d) break; S.modal = {type:"edit-d", id, name:d.name || "", language:d.language || "", arrival:d.arrival || "", departure:d.departure || "", recLang:d.recLang || "", archived:!!d.archived}; flushAll(); S.enter = !(t.closest(".sheet")); render(); break; }
+    case "save-d": saveD(); S.modal = null; render(); break;
     case "archive-d": { const M = S.modal, d = findD(M.id); if (!d) break; const to = !d.archived;
       misOf(d).forEach(m => upd("missionaries", m.id, {active:!to}));
       upd("districts", d.id, {archived:to}); S.modal = null; go({view:"home"}); toast(to ? "Moved to past districts" : "Moved to current districts"); break; }
@@ -2209,10 +2338,15 @@ document.addEventListener("input", e => {
   if (ds.gi != null && S.modal && S.modal.items){ const g = S.modal.items[Number(ds.gi)]; if (g) g[ds.gf] = el.value; return; }
   if (ds.fg != null && S.modal){ (S.modal.fsDraft || (S.modal.fsDraft = {}))[ds.fg] = el.value; return; }
   if (ds.si != null && S.modal && S.modal.stds){ const s = S.modal.stds[Number(ds.si)]; if (s) s[ds.sf] = el.value; return; }
+  if (el.type === "date" && el.parentNode.classList.contains("datebox")){ const b = el.parentNode, x = b.firstChild; b.classList.toggle("none", !el.value); x.textContent = el.value ? fmtDay2(el.value) : x.dataset.ph; }
+  if (ds.m === "arrival" && S.modal){ if (parseD(el.value) || !el.value) setArrival(S.modal, el.value); return; }
+  if (ds.m === "departure" && S.modal){ S.modal.departure = el.value; S.modal.weeks = null; return; }
   if (ds.m && S.modal){ S.modal[ds.m] = el.value; if (el.classList.contains("auto")) grow(el); return; }
 });
 document.addEventListener("focusin", e => { if (!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; const tl = e.target.closest(".tl[data-k]"); if (tl) S.openKey = tl.dataset.k; });
-document.addEventListener("focusout", e => { const ds = e.target.dataset || {}; if (ds.doc && ds.field) flush(ds.doc + "|" + ds.field, ds.doc, ds.field); });
+document.addEventListener("click", e => { if (e.target.type === "date" && !DN.phone && e.target.showPicker) try { e.target.showPicker(); } catch(x){} });
+document.addEventListener("focusout", e => { const ds = e.target.dataset || {}; if (S.modal && (ds.m === "arrival" || ds.m === "departure")) render();
+  if (S.modal && S.modal.people && ds.rf === "name"){ const x = S.modal.people[Number(ds.r)]; if (x && !x.title){ x.title = guessTitle(x.name); if (x.title) render(); } } if (ds.doc && ds.field) flush(ds.doc + "|" + ds.field, ds.doc, ds.field); });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && S.modal){ e.preventDefault(); closeTop(); return; }
   if (!S.modal && S.route.view === "m" && S.mtab !== "progress" && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "") && (e.key === "ArrowRight" || e.key === "ArrowLeft")){
@@ -2273,20 +2407,21 @@ document.addEventListener("touchend", dropEnd, {passive:true}); document.addEven
   { const D = clone(Store.data), arr = c => Object.entries(D[c]).map(([id, v]) => ({...v, id}));   // everything is here before the first paint
     S.districts = arr("districts"); S.active = arr("missionaries").filter(m => m.active === true); S.device = D.config.device || null; }
   try { Object.entries(JSON.parse(localStorage.getItem(PENDING) || "{}")).forEach(([id, r]) => { if (findM(id)) S.recs[id] = Object.assign({partial:""}, r, {state:"review", error: r.result ? r.error : r.error || (r.noAI ? "" : "The app closed before this was read. Tap “Read it again with AI”, or save it as it is.")}); }); } catch(e){}
+  (await DN.kept.all()).forEach(({id, blob}) => { if (findM(id) && !(S.recs[id] && S.recs[id].text)) S.recs[id] = {state:"retry", text:"", partial:"", changes:[], result:null, audio:blob, error:"The app closed during this recording. Everything until then is kept."}; else if (!findM(id)) DN.kept.clear(id); });
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   S.mode = "ready"; history.replaceState({n:0}, "");
   addEventListener("dn-install", render);
-  if (DN.recorder) DN.recorder.onState(({state, reason}) => { if (state === "idle") recEnded(reason); });
+  if (DN.recorder) DN.recorder.onState(({state, reason}) => { if (S.recApi !== DN.recorder) return; if (state === "listening") recReady(); if (state === "idle") recEnded(reason); });
   { const d = DN.dictation;
     if (d){
       S.dictApi = d; S.dict = true;
       d.onPartial(({text}) => { const r = S.recMid && S.recs[S.recMid]; if (r && r.state === "listening"){ r.partial = text || ""; recLive(); } });
       d.onFinal(({text}) => { const r = S.recMid && S.recs[S.recMid]; if (r && r.state === "listening"){ r.text = (r.text ? r.text + text : String(text || "").replace(/^\s+/, "")); r.partial = ""; recLive(); } });
-      d.onState(({state, reason}) => { if (state === "idle" && S.recApi === d) recEnded(reason); });
+      d.onState(({state, reason}) => { if (S.recApi !== d) return; if (state === "listening") recReady(); if (state === "idle") recEnded(reason); });
     }
   }
   Store.watchDoc("config", "device", d => { S.device = d; render(); });
-  document.addEventListener("visibilitychange", () => { if (document.hidden) flushAll(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) flushAll(); else if (S.recMid && (S.recs[S.recMid] || {}).state === "listening"){ keepAwake(); setTimeout(recTick, 1200); } });
   Store.watch("districts", null, list => {
     S.districts = list;
     const r = S.route, d = r.view === "district" ? findD(r.id) : r.view === "m" ? findD((findM(r.id) || {}).districtId) : null;

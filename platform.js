@@ -33,6 +33,14 @@ DN.idb = {
     } catch(e){ localStorage.setItem(LS, JSON.stringify(data)); }
   }
 };
+/* a recording in progress is saved every few seconds, so a crash or a closed app never loses it */
+const kv = async (mode, f) => { const d = await db(); return new Promise((res, rej) => { const t = d.transaction("kv", mode), q = f(t.objectStore("kv")); t.oncomplete = () => res(q && q.result); t.onerror = t.onabort = () => rej(t.error); }); };
+DN.kept = {
+  async save(id, blob){ try { const buf = await blob.arrayBuffer(); await kv("readwrite", o => o.put({buf, type:blob.type, at:Date.now()}, "rec:" + id)); } catch(e){} },
+  async clear(id){ try { await kv("readwrite", o => o.delete("rec:" + id)); } catch(e){} },
+  async all(){ try { const keys = (await kv("readonly", o => o.getAllKeys())).filter(k => String(k).startsWith("rec:")), out = [];
+    for (const k of keys){ const v = await kv("readonly", o => o.get(k)); if (v && v.buf && v.buf.byteLength) out.push({id:k.slice(4), blob:new Blob([v.buf], {type:v.type || ""}), at:v.at}); } return out; } catch(e){ return []; } }
+};
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => {}); } catch(e){}
 
 /* ---------- install ---------- */
@@ -57,7 +65,7 @@ DN.sendFile = async (name, text) => {
 /* ---------- speech to text ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (SR){
-  const P = [], F = [], T = []; let rec = null, on = false, quick = 0;
+  const P = [], F = [], T = []; let rec = null, on = false, quick = 0, heard = 0;
   const say = (state, reason) => T.forEach(h => h({state, reason}));
   const end = reason => { if (!on) return; on = false; const r = rec; rec = null; try { r && r.abort(); } catch(e){} say("idle", reason); };
   DN.dictation = {
@@ -67,12 +75,13 @@ if (SR){
         const fail = code => { if (settled){ end(code === "not_granted" ? code : "upstream_error"); return; } settled = true; on = false; rec = null; rej({code}); };
         on = true; quick = 0; say("starting");
         const begin = () => {
-          const r = rec = new SR(); let t0 = Date.now(), used = 0;
+          const r = rec = new SR(); let t0 = Date.now(), used = 0, begun = false; heard = Date.now();
+          setTimeout(() => { if (settled && on && rec === r && !begun) end("lost"); }, 6000);
           r.lang = language || "en-US"; r.interimResults = true; r.maxAlternatives = 1;
           r.continuous = !/Android/.test(navigator.userAgent);   // Android repeats phrases in continuous mode
-          r.onstart = () => { if (!settled){ settled = true; say("listening"); res(); } };
+          r.onstart = () => { begun = true; if (!settled){ settled = true; say("listening"); res(); } };
           r.onresult = e => {
-            let live = "";
+            heard = Date.now(); let live = "";
             for (let i = used; i < e.results.length; i++){
               const x = e.results[i], s = x[0] ? x[0].transcript : "";
               if (x.isFinal && i === used){ used++; if (s.trim()) F.forEach(h => h({text: (/^\s/.test(s) ? "" : " ") + s})); }
@@ -97,7 +106,7 @@ if (SR){
           r.start();
         };
         try { begin(); } catch(e){ fail("unavailable"); }
-        setTimeout(() => { if (!settled) { try { rec && rec.abort(); } catch(e){} fail("unavailable"); } }, 15000);
+        setTimeout(() => { if (!settled) { try { rec && rec.abort(); } catch(e){} fail("unavailable"); } }, 60000);
       });
     },
     stop(){
@@ -108,6 +117,8 @@ if (SR){
         r.onend = fin; try { r.stop(); } catch(e){ fin(); } setTimeout(fin, 1500);
       });
     },
+    /* iPhones sometimes stop listening without saying so: after a long silence, start a fresh listener */
+    health(){ const r = rec; if (!on || !r || !DN.ios || Date.now() - heard < 25000) return; heard = Date.now(); try { r.stop(); } catch(e){} setTimeout(() => { if (on && rec === r) r.onend(); }, 2000); },
     active: () => on,
     onPartial(h){ P.push(h); }, onFinal(h){ F.push(h); }, onState(h){ T.push(h); }
   };
@@ -115,33 +126,47 @@ if (SR){
 
 /* ---------- recorder (used when AI is on) ---------- */
 if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder && window.OfflineAudioContext){
-  const T = []; let mr = null, stream = null, ctx = null, an = null, buf = null, on = false, blob = null, why = "";
+  const T = []; let cur = null, on = false, blob = null, turn = 0;
   const say = (state, reason) => T.forEach(h => h({state, reason}));
-  const free = () => { try { stream && stream.getTracks().forEach(t => t.stop()); } catch(e){} try { ctx && ctx.close(); } catch(e){} stream = ctx = an = mr = null; };
+  const free = x => { try { x.stream && x.stream.getTracks().forEach(t => { t.onended = t.onmute = t.onunmute = null; t.stop(); }); } catch(e){} try { x.ctx && x.ctx.close().catch(() => {}); } catch(e){} x.an = null; };
+  const whole = x => new Blob(x.parts, {type:(x.mr && x.mr.mimeType) || x.type || ""});
+  /* the only way a recording ends: runs once, keeps whatever was captured */
+  const finish = (x, why) => { if (x.done) return; x.done = true; blob = x.parts.length ? whole(x) : null; if (blob && x.id) DN.kept.save(x.id, blob); free(x); if (cur === x){ cur = null; on = false; say("idle", why); } };
+  const halt = (x, why) => { if (x.done || x.halting) return; x.halting = true; setTimeout(() => finish(x, why), 1500);   // some phones never confirm the stop
+    x.mr.onstop = () => finish(x, why); try { if (x.mr.state === "inactive") finish(x, why); else x.mr.stop(); } catch(e){ finish(x, why); } };
   DN.recorder = {
-    async start(){
-      on = true; blob = null; why = "stopped"; say("starting");
-      try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){}
-      try { stream = await navigator.mediaDevices.getUserMedia({audio:{channelCount:1, echoCancellation:false, noiseSuppression:true, autoGainControl:true}}); }
-      catch(e){ free(); on = false; throw {code: e && (e.name === "NotAllowedError" || e.name === "SecurityError") ? "not_granted" : "unavailable"}; }
-      if (!on){ free(); throw {code:"stopped"}; }
+    async start({id} = {}){
+      const me = ++turn, x = {id, parts:[], got:0, last:0, saved:Date.now(), muted:0}; on = true; blob = null; say("starting");
+      try { x.ctx = new (window.AudioContext || window.webkitAudioContext)(); x.ctx.resume().catch(() => {}); } catch(e){}
+      try { x.stream = await navigator.mediaDevices.getUserMedia({audio:{channelCount:1, echoCancellation:false, noiseSuppression:true, autoGainControl:true}}); }
+      catch(e){ free(x); if (me === turn) on = false; throw {code: e && (e.name === "NotAllowedError" || e.name === "SecurityError") ? "not_granted" : "unavailable"}; }
+      if (!on || me !== turn){ free(x); throw {code:"stopped"}; }
       try {
-        const type = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"].find(t => MediaRecorder.isTypeSupported(t));
-        const parts = [], r = mr = new MediaRecorder(stream, {...(type ? {mimeType:type} : {}), audioBitsPerSecond:48000});
-        r.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
-        r.onstop = () => { blob = parts.length ? new Blob(parts, {type:r.mimeType || type || ""}) : null; on = false; free(); say("idle", why); };
-        stream.getAudioTracks()[0].onended = () => { why = "hidden"; try { r.state !== "inactive" && r.stop(); } catch(e){} };   // a call or another app took the mic: keep what we have
-        r.start(1000);
-      } catch(e){ free(); on = false; throw {code:"unavailable"}; }
-      if (ctx) try { ctx.resume(); an = ctx.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(an.fftSize); ctx.createMediaStreamSource(stream).connect(an); } catch(e){ an = null; }
+        x.type = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"].find(t => MediaRecorder.isTypeSupported(t));
+        const r = x.mr = new MediaRecorder(x.stream, {...(x.type ? {mimeType:x.type} : {}), audioBitsPerSecond:48000}), tr = x.stream.getAudioTracks()[0];
+        r.ondataavailable = e => { if (!e.data || !e.data.size || x.done) return; x.parts.push(e.data); x.got++; x.last = Date.now();
+          if (x.id && Date.now() - x.saved > 8000){ x.saved = Date.now(); DN.kept.save(x.id, whole(x)); } };
+        r.onstop = () => finish(x, "lost"); r.onerror = () => halt(x, "lost");
+        tr.onended = () => halt(x, "lost");   // a call, the lock screen or another app took the microphone: keep what we have
+        tr.onmute = () => { x.muted = Date.now(); }; tr.onunmute = () => { x.muted = 0; };
+        r.start(1000); x.last = Date.now();
+      } catch(e){ free(x); on = false; throw {code:"unavailable"}; }
+      cur = x;
+      if (x.ctx) try { x.an = x.ctx.createAnalyser(); x.an.fftSize = 512; x.buf = new Uint8Array(512); x.ctx.createMediaStreamSource(x.stream).connect(x.an); } catch(e){ x.an = null; }
       say("listening");
     },
-    async stop(){ if (!on) return; if (mr && mr.state !== "inactive") mr.stop(); else { on = false; free(); say("idle", "stopped"); } },
+    async stop(){ if (cur) halt(cur, "stopped"); else if (on){ on = false; turn++; say("idle", "stopped"); } },
+    /* called every second while recording: ends a recording the phone has quietly killed */
+    health(){ const x = cur; if (!x || x.done || x.halting) return; const t = x.stream.getAudioTracks()[0], now = Date.now();
+      if (!t || t.readyState === "ended" || x.mr.state === "inactive" || (x.muted && now - x.muted > 4000) || (x.got > 1 && now - x.last > 10000)) halt(x, "lost"); },
     active: () => on,
     take(){ const b = blob; blob = null; return b; },
-    level(){ if (!an) return 0; an.getByteTimeDomainData(buf); let s = 0; for (const v of buf) s += (v - 128) ** 2; return Math.min(1, Math.sqrt(s / buf.length) / 128 * 5); },
+    level(){ const x = cur; if (!x || !x.an) return 0; x.an.getByteTimeDomainData(x.buf); let s = 0; for (const v of x.buf) s += (v - 128) ** 2; return Math.min(1, Math.sqrt(s / x.buf.length) / 128 * 5); },
     onState(h){ T.push(h); }
   };
+  document.addEventListener("visibilitychange", () => { const x = cur; if (!x || x.done) return;
+    if (document.hidden){ try { x.mr.requestData(); } catch(e){} setTimeout(() => { if (x.id && x.parts.length) DN.kept.save(x.id, whole(x)); }, 60); }
+    else { x.last = Date.now(); if (x.muted) x.muted = Date.now(); } });
 }
 /* any recording -> 16 kHz mono WAV pieces of at most 12 minutes; [] when nobody spoke */
 const RATE = 16000, PIECE = RATE * 720;
@@ -213,7 +238,7 @@ DN.ai = {
   async test(k){ parseJSON(await ask(k, 'Reply with only this JSON: {"ok": true}')); },
   /* what was said, each part in the language it was spoken in */
   async hear(blob, language){
-    let wavs; try { wavs = await toWavs(blob); } catch(e){ throw {code:"bad_audio"}; }
+    let wavs; try { wavs = await Promise.race([toWavs(blob), new Promise((_, no) => setTimeout(no, 45000))]); } catch(e){ throw {code:"bad_audio"}; }
     const out = [];
     for (const w of wavs){
       const prompt = `Write down exactly what is said in this recording of a language tutor and a student.
@@ -222,7 +247,7 @@ DN.ai = {
 - Start a new line when the speaker changes. Do not add names, labels, times or comments.
 - If there is no speech, use an empty string.
 Reply with only this JSON: {"transcript": "..."}`;
-      const j = parseJSON(await ask(this.key(), [{inlineData:{mimeType:"audio/wav", data:await b64(w)}}, {text:prompt}], [...MODELS].reverse(), 240000));
+      const j = parseJSON(await ask(this.key(), [{inlineData:{mimeType:"audio/wav", data:await b64(w)}}, {text:prompt}], [...MODELS].reverse(), 45000 + w.size / 80));
       if (typeof j.transcript === "string" && j.transcript.trim()) out.push(j.transcript.trim());
     }
     return out.join("\n");
