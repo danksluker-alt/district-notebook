@@ -35,11 +35,13 @@ DN.idb = {
 };
 /* a recording in progress is saved every few seconds, so a crash or a closed app never loses it */
 const kv = async (mode, f) => { const d = await db(); return new Promise((res, rej) => { const t = d.transaction("kv", mode), q = f(t.objectStore("kv")); t.oncomplete = () => res(q && q.result); t.onerror = t.onabort = () => rej(t.error); }); };
-DN.kept = {
-  async save(id, blob){ try { const buf = await blob.arrayBuffer(); await kv("readwrite", o => o.put({buf, type:blob.type, at:Date.now()}, "rec:" + id)); } catch(e){} },
-  async clear(id){ try { await kv("readwrite", o => o.delete("rec:" + id)); } catch(e){} },
-  async all(){ try { const keys = (await kv("readonly", o => o.getAllKeys())).filter(k => String(k).startsWith("rec:")), out = [];
-    for (const k of keys){ const v = await kv("readonly", o => o.get(k)); if (v && v.buf && v.buf.byteLength) out.push({id:k.slice(4), blob:new Blob([v.buf], {type:v.type || ""}), at:v.at}); } return out; } catch(e){ return []; } }
+const keysOf = async id => (await kv("readonly", o => o.getAllKeys())).map(String).filter(k => k.startsWith("rec:") && (id == null || k === "rec:" + id || k.startsWith("rec:" + id + "#")));
+DN.kept = {   // a long recording is kept in parts: rec:<id>, rec:<id>#1, rec:<id>#2 …
+  async save(id, blob, n = 0){ try { const buf = await blob.arrayBuffer(); await kv("readwrite", o => o.put({buf, type:blob.type, at:Date.now()}, "rec:" + id + (n ? "#" + n : ""))); } catch(e){} },
+  async clear(id){ try { for (const k of await keysOf(id)) await kv("readwrite", o => o.delete(k)); } catch(e){} },
+  async all(){ try { const by = new Map();
+    for (const k of await keysOf()){ const v = await kv("readonly", o => o.get(k)); if (!v || !v.buf || !v.buf.byteLength) continue; const [id, n] = k.slice(4).split("#"); if (!by.has(id)) by.set(id, []); by.get(id).push([Number(n || 0), new Blob([v.buf], {type:v.type || ""})]); }
+    return [...by].map(([id, x]) => ({id, parts:x.sort((a, b) => a[0] - b[0]).map(y => y[1])})); } catch(e){ return []; } }
 };
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => {}); } catch(e){}
 
@@ -126,50 +128,58 @@ if (SR){
 
 /* ---------- recorder (used when AI is on) ---------- */
 if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder && window.OfflineAudioContext){
-  const T = []; let cur = null, on = false, blob = null, turn = 0;
+  const T = [], PH = []; let cur = null, on = false, tape = null, turn = 0;
   const say = (state, reason) => T.forEach(h => h({state, reason}));
   const free = x => { try { x.stream && x.stream.getTracks().forEach(t => { t.onended = t.onmute = t.onunmute = null; t.stop(); }); } catch(e){} try { x.ctx && x.ctx.close().catch(() => {}); } catch(e){} x.an = null; };
   const whole = x => new Blob(x.parts, {type:(x.mr && x.mr.mimeType) || x.type || ""});
+  /* one part is finished: keep it on the phone and hand it over, so it can be read while the talk goes on */
+  const close = x => { if (!x.parts.length) return; const b = whole(x), i = x.segs.length; x.segs.push(b); x.parts = []; if (x.id) DN.kept.save(x.id, b, i); PH.forEach(h => h({id:x.id, i, blob:b})); };
+  const open = x => { const r = x.mr = new MediaRecorder(x.stream, {...(x.type ? {mimeType:x.type} : {}), audioBitsPerSecond:48000}); x.got = 0; x.last = x.began = Date.now();
+    r.ondataavailable = e => { if (!e.data || !e.data.size || x.done || x.mr !== r) return; x.parts.push(e.data); x.got++; x.last = Date.now();
+      if (x.id && Date.now() - x.saved > 8000){ x.saved = Date.now(); DN.kept.save(x.id, whole(x), x.segs.length); } };
+    r.onstop = () => finish(x, "lost"); r.onerror = () => halt(x, "lost"); r.start(1000); };
+  /* every few minutes a new part starts, so an hour of talking never becomes one file too big for a phone */
+  const roll = x => { if (x.done || x.halting || x.turning) return; x.turning = true; let did = false;
+    const next = () => { if (did) return; did = true; x.turning = false; if (x.done || x.halting) return; close(x); try { open(x); } catch(e){ finish(x, "lost"); } };
+    x.mr.onstop = next; try { x.mr.stop(); } catch(e){ next(); } setTimeout(next, 1500); };
   /* the only way a recording ends: runs once, keeps whatever was captured */
-  const finish = (x, why) => { if (x.done) return; x.done = true; blob = x.parts.length ? whole(x) : null; if (blob && x.id) DN.kept.save(x.id, blob); free(x); if (cur === x){ cur = null; on = false; say("idle", why); } };
+  const finish = (x, why) => { if (x.done) return; x.done = true; close(x); tape = x.segs.length ? x.segs : null; free(x); if (cur === x){ cur = null; on = false; say("idle", why); } };
   const halt = (x, why) => { if (x.done || x.halting) return; x.halting = true; setTimeout(() => finish(x, why), 1500);   // some phones never confirm the stop
     x.mr.onstop = () => finish(x, why); try { if (x.mr.state === "inactive") finish(x, why); else x.mr.stop(); } catch(e){ finish(x, why); } };
   DN.recorder = {
+    partMs: 360000,
     async start({id} = {}){
-      const me = ++turn, x = {id, parts:[], got:0, last:0, saved:Date.now(), muted:0}; on = true; blob = null; say("starting");
+      const me = ++turn, x = {id, segs:[], parts:[], got:0, last:0, saved:Date.now(), muted:0}; on = true; tape = null; say("starting");
       try { x.ctx = new (window.AudioContext || window.webkitAudioContext)(); x.ctx.resume().catch(() => {}); } catch(e){}
       try { x.stream = await navigator.mediaDevices.getUserMedia({audio:{channelCount:1, echoCancellation:false, noiseSuppression:true, autoGainControl:true}}); }
       catch(e){ free(x); if (me === turn) on = false; throw {code: e && (e.name === "NotAllowedError" || e.name === "SecurityError") ? "not_granted" : "unavailable"}; }
       if (!on || me !== turn){ free(x); throw {code:"stopped"}; }
       try {
         x.type = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"].find(t => MediaRecorder.isTypeSupported(t));
-        const r = x.mr = new MediaRecorder(x.stream, {...(x.type ? {mimeType:x.type} : {}), audioBitsPerSecond:48000}), tr = x.stream.getAudioTracks()[0];
-        r.ondataavailable = e => { if (!e.data || !e.data.size || x.done) return; x.parts.push(e.data); x.got++; x.last = Date.now();
-          if (x.id && Date.now() - x.saved > 8000){ x.saved = Date.now(); DN.kept.save(x.id, whole(x)); } };
-        r.onstop = () => finish(x, "lost"); r.onerror = () => halt(x, "lost");
+        const tr = x.stream.getAudioTracks()[0]; if (id) await DN.kept.clear(id); if (!on || me !== turn){ free(x); throw {code:"stopped"}; }
         tr.onended = () => halt(x, "lost");   // a call, the lock screen or another app took the microphone: keep what we have
         tr.onmute = () => { x.muted = Date.now(); }; tr.onunmute = () => { x.muted = 0; };
-        r.start(1000); x.last = Date.now();
-      } catch(e){ free(x); on = false; throw {code:"unavailable"}; }
+        open(x);
+      } catch(e){ free(x); if (e && e.code === "stopped") throw e; on = false; throw {code:"unavailable"}; }
       cur = x;
       if (x.ctx) try { x.an = x.ctx.createAnalyser(); x.an.fftSize = 512; x.buf = new Uint8Array(512); x.ctx.createMediaStreamSource(x.stream).connect(x.an); } catch(e){ x.an = null; }
       say("listening");
     },
     async stop(){ if (cur) halt(cur, "stopped"); else if (on){ on = false; turn++; say("idle", "stopped"); } },
     /* called every second while recording: ends a recording the phone has quietly killed */
-    health(){ const x = cur; if (!x || x.done || x.halting) return; const t = x.stream.getAudioTracks()[0], now = Date.now();
-      if (!t || t.readyState === "ended" || x.mr.state === "inactive" || (x.muted && now - x.muted > 4000) || (x.got > 1 && now - x.last > 10000)) halt(x, "lost"); },
+    health(){ const x = cur; if (!x || x.done || x.halting || x.turning) return; const t = x.stream.getAudioTracks()[0], now = Date.now();
+      if (!t || t.readyState === "ended" || x.mr.state === "inactive" || (x.muted && now - x.muted > 4000) || (x.got > 1 && now - x.last > 10000)) halt(x, "lost"); else if (now - x.began > this.partMs) roll(x); },
     active: () => on,
-    take(){ const b = blob; blob = null; return b; },
+    take(){ const b = tape; tape = null; return b; },
     level(){ const x = cur; if (!x || !x.an) return 0; x.an.getByteTimeDomainData(x.buf); let s = 0; for (const v of x.buf) s += (v - 128) ** 2; return Math.min(1, Math.sqrt(s / x.buf.length) / 128 * 5); },
-    onState(h){ T.push(h); }
+    onState(h){ T.push(h); }, onPart(h){ PH.push(h); }
   };
   document.addEventListener("visibilitychange", () => { const x = cur; if (!x || x.done) return;
-    if (document.hidden){ try { x.mr.requestData(); } catch(e){} setTimeout(() => { if (x.id && x.parts.length) DN.kept.save(x.id, whole(x)); }, 60); }
+    if (document.hidden){ try { x.mr.requestData(); } catch(e){} setTimeout(() => { if (x.id && x.parts.length) DN.kept.save(x.id, whole(x), x.segs.length); }, 60); }
     else { x.last = Date.now(); if (x.muted) x.muted = Date.now(); } });
 }
-/* any recording -> 16 kHz mono WAV pieces of at most 12 minutes; [] when nobody spoke */
-const RATE = 16000, PIECE = RATE * 720;
+/* any recording -> 16 kHz mono WAV pieces of at most 7 minutes (small enough for one request); [] when nobody spoke */
+const RATE = 16000, PIECE = RATE * 420;
 async function toWavs(b){
   const a = await new OfflineAudioContext(1, 1, RATE).decodeAudioData(await b.arrayBuffer()), chans = Array.from({length:a.numberOfChannels}, (_, i) => a.getChannelData(i));
   let loud = 0; const out = [];
@@ -252,7 +262,7 @@ Reply with only this JSON: {"transcript": "..."}`;
     }
     return out.join("\n");
   },
-  async json(prompt, people){ const m = DN.mask(people || []); return deep(parseJSON(await ask(this.key(), m.hide(prompt))), m.show); }
+  async json(prompt, people){ const m = DN.mask(people || []); return deep(parseJSON(await ask(this.key(), m.hide(prompt), MODELS, 60000 + prompt.length)), m.show); }
 };
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

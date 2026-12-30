@@ -211,29 +211,9 @@ button.row:active{background:var(--pressed)}
 .h-txt b{font-size:19px;font-weight:500}
 .h-s{font-size:15px;color:var(--label-2)}
 .h-hint{font-size:13px;color:var(--label-2);text-align:center}
-.tlist{display:grid;margin-bottom:24px}
-.tl{border-radius:20px;transition:background .2s,box-shadow .2s}
-.tl.open{background:var(--cell);border:1px solid var(--sep2);margin:4px 0}
-.tl-row{-webkit-user-select:none;user-select:none;display:flex;align-items:center;gap:16px;width:100%;padding:13px 6px;min-height:64px;text-align:left}
-.tl.open .tl-row{padding:14px 14px 8px}
-.tl-c{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--fill);color:#fff;transition:background .2s}
-.tl-c{box-shadow:inset 0 0 0 1.5px var(--label-3);background:transparent}
-.tl-c.on{background:var(--tint);box-shadow:none}
-.tl-c svg{width:14px;height:14px}
-.tl-m{flex:1;min-width:0;display:grid;gap:3px}
-.tl-t{font-size:18px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tl-t.tph{color:var(--label-2)}
-.tl-s{font-size:14px;color:var(--label-2);display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tl-r{flex:none;font-size:16px;color:var(--label-2);font-variant-numeric:tabular-nums}
 .tl-v{font-weight:500}
 .tl-v.c1{color:var(--red-ink)} .tl-v.c2{color:var(--orange-ink)} .tl-v.c3{color:var(--green-ink)} .tl-v.ct{color:var(--tint)}
-.tl-b{display:grid;gap:12px;padding:4px 14px 16px 60px}
 .tl-q{font-size:14px;color:var(--label-2);margin-bottom:-4px}
-.tl-add{display:flex;align-items:center;gap:16px;padding:12px 6px;color:var(--tint);font-size:18px;min-height:56px}
-.tl-add svg{width:30px;flex:none;color:var(--tint)}
-.tl-add:active,.tl-row:active{opacity:.55}
-.tl .goal-ta{font-size:17px;background:var(--fill-2)}
-.tl .plan{background:var(--fill-2)}
 .mp-bar{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;justify-content:center;gap:10px;pointer-events:none}
 .mp-bar::before{content:"";position:fixed;inset:auto 0 0;height:calc(104px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 42%,transparent);z-index:-1}
 .mp-bar > *{pointer-events:auto}
@@ -258,7 +238,7 @@ button.mp-next:active,.mp-prev:active{transform:scale(.97)}
 .st-c svg{width:100%;height:auto;display:block}
 @keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 40%,transparent)}100%{box-shadow:0 0 0 16px transparent}}
 @keyframes spinpulse{50%{transform:scale(.92)}}
-@media (max-width:420px){.tl-b{padding-left:14px}.mp-h1{font-size:31px}}
+@media (max-width:420px){.mp-h1{font-size:31px}}
 
 .avwrap{position:relative;flex:none;display:flex}
 .badge{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2.5px var(--cell)}
@@ -439,23 +419,17 @@ body.ro .w{display:none!important}
 .segs i.now{background:color-mix(in srgb,var(--tint) 45%,var(--fill))}
 .hero.dist{gap:14px}
 .hero.dist .h-txt b{font-size:18px}
-.tlist + .sh2{margin-top:-10px}
 
 /* motion */
-.tl{transition:background .25s ease,border-color .25s ease,margin .25s ease}
-.tl.anim{animation:tlCard .28s cubic-bezier(.2,.8,.2,1)}
-.tl.anim .tl-b{animation:tlIn .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes tlCard{from{background:transparent;border-color:transparent}}
 @keyframes tlIn{from{opacity:0;transform:translateY(-6px)}}
-.tl-c{transition:background .25s ease,box-shadow .25s ease}
-.tl-c.pop{animation:checkPop .42s cubic-bezier(.3,1.5,.5,1)}
 @keyframes checkPop{0%{transform:scale(.55)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 .segs i{transition:background .45s ease}
 .seg button{transition:background .2s ease,color .2s ease,box-shadow .2s ease,transform .1s ease}
 .seg button:active{transform:scale(.97)}
 .hero{transition:border-color .2s ease}
-.dc,.lastc,.row{transition:background .15s ease,transform .15s ease}
-.dc:active,.lastc:active{transform:scale(.985)}
+.dc,.row{transition:background .15s ease,transform .15s ease}
+.dc:active{transform:scale(.985)}
 /* action items */
 .todo-p{display:flex;gap:5px;flex-wrap:wrap}
 .todo .row{align-items:center}
@@ -481,12 +455,66 @@ a.row{text-decoration:none}
 #ai-key{font-size:16px}
 
 /* polish */
-.care-q{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.care-q p{margin:0;font-size:19px;line-height:1.35;font-weight:500;text-wrap:balance}
-.care-q .link{flex:none}
-.care-l{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--tint-soft)}
-.care-l span{font-size:13px;color:var(--label-2)}
-.care-l b{font-size:16px;font-weight:500;line-height:1.35}
+.cd{display:grid;gap:12px;width:100%;text-align:left;background:var(--cell);border:1px solid var(--sep2);border-radius:22px;padding:16px 18px;margin-bottom:12px;min-width:0}
+.cd > *{min-width:0}
+button.cd{gap:8px}
+.cd-sub{text-align:left;margin-top:-6px}
+.content > .fold{margin-bottom:12px}
+.cd-h{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:26px}
+.cd-h > span:first-child,.cd-l{font-size:14px;font-weight:500;color:var(--label-2)}
+.cd-h .link{padding:4px 0}
+.cd-ok{font-weight:600}
+.cd-goal{font-size:22px;line-height:1.28;font-weight:600;letter-spacing:-.015em;text-align:left;overflow-wrap:anywhere;margin-top:-4px}
+.cd-tap{transition:opacity .15s ease}
+.cd-tap:active{opacity:.55}
+.cd-part{display:grid;gap:8px;text-align:left;padding-top:14px;border-top:.5px solid var(--sep)}
+.cd-none{font-size:17px;color:var(--tint)}
+.cd-tip{display:flex;gap:8px;align-items:baseline;font-size:15px;line-height:1.4;color:var(--label-2)}
+.cd-tip svg{flex:none;width:12px;height:12px;color:var(--tint)}
+.cd-ask{display:grid;gap:10px}
+.cd-ask b{font-size:17px;font-weight:600}
+.cd-fin{justify-self:start}
+.cd-empty{font-size:17px;line-height:1.4;color:var(--label-2)}
+.cd .chip{justify-self:start}
+.cd-done{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--label-2)}
+.cd-done p{margin:0;flex:1;min-width:0}
+.cd-done > span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--fill)}
+.cd-done.done > span{background:var(--green);color:#fff}
+.bl{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.bl li{position:relative;padding-left:18px}
+.bl li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--tint)}
+.bl,.bl1{font-size:17px;line-height:1.38;overflow-wrap:anywhere}
+.bl1{margin:0}
+.cd .goal-ta.plain{font-weight:400}
+.cd-f{display:grid;gap:8px}
+.cd-fi{display:flex;justify-content:space-between;gap:12px;font-size:16px}
+.cd-fi i{font-style:normal;color:var(--label-2);flex:none}
+.cd-fi i.tl-v.c2{color:var(--orange-ink)}.cd-fi i.tl-v.ct{color:var(--tint)}.cd-fi i.tl-v.c3{color:var(--green-ink)}
+.pr-q{margin:-4px 0 0;font-size:20px;line-height:1.32;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.pr{display:grid;gap:10px;padding-top:14px;border-top:.5px solid var(--sep)}
+.pr-r{display:grid;grid-template-columns:82px 1fr;gap:10px;font-size:16px;line-height:1.38}
+.pr-r span{color:var(--label-2)}.pr-r p{margin:0;overflow-wrap:anywhere}
+.cd-more{display:flex;align-items:center;justify-content:space-between;padding:12px 0 0;border-top:.5px solid var(--sep);font-size:15px;color:var(--label-2)}
+.cd-more svg{width:8px;height:13px}
+.byhand{display:flex;justify-content:center;gap:28px;padding:6px 0 18px}
+.byhand .link{padding:8px 0;font-size:15px}
+.rec-big{display:grid;justify-items:center;gap:4px;padding:14px 12px 26px;text-align:center}
+.rec-big b{font-size:22px;font-weight:600;letter-spacing:-.015em;margin-top:12px}
+.rec-big p{margin:0;font-size:16px;line-height:1.4;color:var(--label-2);max-width:300px;text-wrap:balance}
+.rec-big .link{padding:10px}
+.r-orb{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--tint);transition:transform .15s ease}
+.r-orb svg{width:38px;height:38px}
+.r-orb:active{transform:scale(.95)}
+.r-orb.rec{background:var(--red);animation:ring 1.6s ease-out infinite}
+.r-orb.rec svg{width:30px;height:30px}
+.r-orb.think{background:var(--tint-soft);color:var(--tint);animation:spinpulse 1.6s ease-in-out infinite}
+.rec-big .bars{width:240px;margin:6px 0}
+.rec-big .rec-live{width:100%;text-align:left}
+.rec-again{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:50px;border-radius:25px;margin-bottom:16px;background:var(--tint-soft);color:var(--tint);font-size:17px;font-weight:600}
+.rec-again svg{width:19px;height:19px}.rec-again span{display:grid}
+.rec-again:active{opacity:.55}
+.mp-prog .in{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--green);color:#fff;margin-right:8px;position:relative;top:-1px;vertical-align:middle}
+.mp-prog .in svg{width:10px;height:10px}
 .due-b{display:grid;gap:8px}
 .mp-prog.two{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px}
 .nocome{position:relative;flex:none}
@@ -542,8 +570,6 @@ button.rv-row:not(.on) .rv-m,button.rv-row:not(.on) .rv-r{opacity:.4}
 .fold-b{display:grid;gap:10px;padding:2px 16px 16px}
 .rv .hint{padding:0 4px;font-size:15px;line-height:1.4;color:var(--label-2)}
 .slide-old{position:fixed;inset:0;overflow:hidden;z-index:1;pointer-events:none}
-.ai-tip{display:flex;align-items:center;gap:10px;width:100%;margin:-12px 0 22px;padding:10px 16px;font-size:15px;line-height:1.35;color:var(--tint);text-align:left}
-.ai-tip span{flex:1}.ai-tip svg:first-child{width:15px;height:15px}.ai-tip svg:last-child{width:8px;opacity:.6}
 .nbtn.round{width:44px;height:44px}
 .home-l{padding-left:4px}
 .mp-sub.ed{display:block;text-align:left;width:100%;padding:0}
@@ -601,21 +627,14 @@ textarea.inp{display:block;resize:none;overflow:hidden;line-height:1.35}
 .row.stack{flex-direction:column;align-items:stretch;gap:3px}
 .goal-row{gap:6px}
 @media (max-width:345px){.wd-n{width:28px;height:28px;font-size:15px}.wd{padding-inline:0}}
-.tl.open[data-k="plan"] .tl-s{display:none}
-.tl.open .tl-t{display:block;overflow:visible}
 @media (max-width:345px){.av-inset .row{gap:9px;padding-inline:12px}.av-inset .r-title{font-size:16px}.av-inset .r-acc{gap:6px}.av-inset .pill{font-size:11.5px;padding-inline:6px}}
 html,body{overflow-x:clip}
 .banner > span:first-child{flex:1 1 150px;min-width:0}
 .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:18px}
 .filters::-webkit-scrollbar{display:none}
 .filters .chip{flex:none}
-.lastc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--cell);border:1px solid var(--sep2);border-radius:20px;padding:14px 16px;margin:-10px 0 22px}
-.lt-m{flex:1;min-width:0;display:grid;gap:4px}
-.lt-b{font-size:16px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.lt-cx{color:var(--label-2);font-size:15px}
 .mlist{margin-bottom:24px}
 .r-sub.wrap{white-space:normal}
-.tl-s .dots{margin-right:4px}
 .segs i.new{animation:segIn .5s cubic-bezier(.2,.8,.2,1);transform-origin:left}
 @keyframes segIn{from{transform:scaleX(0)}}
 .bars{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 2px}
@@ -665,8 +684,8 @@ const FSTAT = [[1,"Not yet","orange"],[2,"Better","tint"],[3,"Got it","green"]];
 const GRADE = [[1,"No"],[2,"Partly"],[3,"Yes"]];
 const MAX = 9;
 
-const S = {rings:{}, mtab:"checkin", openKey:"auto", weekOpen:false, day:null, recs:{}, conv:{}, recMid:null, dict:false, dictApi:null, mode:"loading", canWrite:true, districts:[], active:[], archivedMis:{}, goals:null, stds:null, focusPresets:null,
-  route:{view:"home"}, mtab:"checkin", planOpen:null, modal:null, showArchived:false, enter:false, undo:null};
+const S = {rings:{}, mtab:"checkin", weekOpen:false, day:null, recs:{}, conv:{}, recMid:null, dict:false, dictApi:null, mode:"loading", canWrite:true, districts:[], active:[], archivedMis:{}, goals:null, stds:null, focusPresets:null,
+  route:{view:"home"}, mtab:"checkin", modal:null, showArchived:false, enter:false, undo:null};
 const drafts = {};
 const $ = s => document.querySelector(s);
 const app = $("#app"), overlay = $("#overlay");
@@ -789,7 +808,7 @@ function readPack(text){
 function mergeM(a, b){
   if (!a) return clone(b); if (!b) return clone(a);
   const newer = (b.uat || 0) > (a.uat || 0) ? b : a, older = newer === a ? b : a, out = {...clone(older), ...clone(newer)};
-  ["done","focus","log","care"].forEach(k => { out[k] = {...obj(clone(older[k])), ...obj(clone(newer[k]))}; });
+  ["done","focus","log","care","prac"].forEach(k => { out[k] = {...obj(clone(older[k])), ...obj(clone(newer[k]))}; });
   const ci = obj(clone(older.ci)); Object.entries(obj(clone(newer.ci))).forEach(([d, v]) => { const o = obj(ci[d]); ci[d] = {...o, ...obj(v), ...(o.f || obj(v).f ? {f:{...obj(o.f), ...obj(obj(v).f)}} : {})}; }); out.ci = ci;
   const arr = x => Array.isArray(x) ? x : [], seen = new Set(); 
   out.history = arr(older.history).concat(arr(newer.history)).filter(h => h && !seen.has(h.id) && seen.add(h.id)).sort((x, y) => String(x.end).localeCompare(String(y.end)));
@@ -873,7 +892,6 @@ function lastMoodBefore(m, t){ const ds = ciDates(m).filter(d => d < t); for (le
 const fStatOn = (m, d, id) => { const v = obj(obj(ciOf(m)[d]).f)[id]; return v === 1 || v === 2 || v === 3 ? v : 0; };
 const focusAll = m => Object.entries(obj(m.focus)).filter(([,f]) => f && typeof f.label === "string" && f.label.trim()).map(([id,f]) => ({id, label:f.label, added:f.added || "", resolved:f.resolved || null})).sort((a,b) => String(a.added).localeCompare(String(b.added)) || a.label.localeCompare(b.label));
 const focusActive = (m, t) => focusAll(m).filter(f => !f.resolved || f.resolved === t);
-const fHistory = (m, id, t) => ciDates(m).filter(d => d < t).map(d => fStatOn(m, d, id)).filter(Boolean).slice(-5);
 const logOf = m => obj(m.log);
 function reminder(m, t){
   const L = logOf(m), ds = Object.keys(L).filter(d => parseD(d) && d < t && typeof L[d] === "string" && L[d].trim()).sort();
@@ -901,11 +919,15 @@ const count = (n, one, many) => `${n} ${n === 1 ? one : many || one + "s"}`, nMi
 const seenToday = m => touched(m, todayISO());
 /* "didn't come" only counts while nothing was filled in that day */
 const absentOn = (m, d) => obj(ciOf(m)[d]).no === true && !loggedOn(m, d);
-const settled = m => seenToday(m) || absentOn(m, todayISO());
+const pracOn = (m, d) => String(obj(m.prac)[d] || "").trim();
+const linesOf = x => String(x || "").split("\n").map(l => l.replace(/^[\s•\-–*]+/, "").trim()).filter(Boolean);
+const oneLine = x => linesOf(x).join(" · ");
+const bullets = (x, cls = "") => { const l = linesOf(x); return l.length > 1 ? `<ul class="bl ${cls}">${l.map(y => `<li>${esc(y)}</li>`).join("")}</ul>` : l.length ? `<p class="bl1 ${cls}">${esc(l[0])}</p>` : ""; };
+const settled = m => (S.recs[m.id] || {}).state === "thinking" || seenToday(m) || absentOn(m, todayISO());
 /* a check-in exists only while something is filled in. Undo everything and it is not a check-in */
 function touched(m, d){
   const c = obj(ciOf(m)[d]), h = Array.isArray(m.history) ? m.history : [];
-  return !!(c.mood || c.g || c.p || c.rec || c.sum || Object.values(obj(c.f)).some(Boolean) || (Array.isArray(c.cx) && c.cx.length) || String(logOf(m)[d] || "").trim() || String(careOf(m)[d] || "").trim()
+  return !!(c.mood || c.g || c.p || c.rec || c.sum || Object.values(obj(c.f)).some(Boolean) || (Array.isArray(c.cx) && c.cx.length) || String(logOf(m)[d] || "").trim() || String(careOf(m)[d] || "").trim() || pracOn(m, d)
     || (m.goalStart === d && String(m.goal || "").trim()) || h.some(x => x.end === d || x.start === d) || focusAll(m).some(f => f.added === d));
 }
 const helpLog = m => Array.isArray(m.helpLog) ? m.helpLog.filter(parseD) : [];
@@ -973,7 +995,7 @@ function homeView(){
   const syncTxt = "", dev = obj(S.device), hasD = S.districts.length > 0;
   const tip = !DN.standalone() && DN.phone && !dev.noInstall ? `<div class="banner col"><span><b>Add this app to your home screen first.</b> ${DN.installPrompt ? "" : DN.ios ? "In Safari, tap Share, then Add to Home Screen. Open it from there: what you save here in Safari won't move over." : "Open your browser's menu, then tap Add to Home screen."}</span><span class="b-act">${DN.installPrompt ? `<button class="btn fill pillbtn" data-act="install">Install</button>` : ""}<button class="link" data-act="no-install">Not now</button></span></div>`
     : hasD && S.active.some(m => ciDates(m).length > 1) && (!parseD(dev.backup) || daysBetween(dev.backup, t) >= 7) && dev.later !== t ? `<div class="banner"><span>${parseD(dev.backup) ? "Last backup: " + esc(fmtD(dev.backup)) : "Your notebook only lives on this phone."}</span><span class="b-act"><button class="btn fill pillbtn" data-act="backup">Back up</button><button class="link" data-act="backup-later">Later</button></span></div>` : "";
-  const loose = Object.keys(S.recs).filter(id => waiting(id) && findM(id));
+  const loose = Object.keys(S.recs).filter(id => waiting(id) && S.recs[id].state !== "thinking" && findM(id));
   const head = `<div class="mp-head"><div class="h-k">${esc(today)}</div><h1 class="mp-h1">Districts</h1></div>${loose.length ? `<div class="banner"><span><b>${esc(fullTag(findM(loose[0])))}</b>'s check-in isn't saved yet.</span><button class="btn fill pillbtn" data-act="open-m" data-id="${loose[0]}">Open</button></div>` : ""}${tip}`;
   if (!S.districts.length) return nav + `<div class="content">${head}
     <div class="group"><div class="empty">
@@ -1043,8 +1065,8 @@ function districtView(){
         ${shown.map(([m,x]) => `<button class="row" data-act="open-m" data-id="${m.id}">
           <span class="avwrap">${photoHtml(m,"av")}${x.strug ? `<i class="badge" title="Struggling"></i>` : x.help ? `<i class="badge orange" title="Extra help"></i>` : ""}</span>
           <span class="r-main"><span class="r-title">${esc(fullTag(m))}</span>
-          <span class="r-sub">${absentOn(m, day) ? "Didn't come" : day !== t ? esc(obj(ciOf(m)[day]).sum || (loggedOn(m, day) ? "Checked in" : "—")) : x.g ? esc(x.g) : "No goal yet"}</span>${day === t && !settled(m) ? (() => { const ls = ciDates(m).filter(k => k < t && loggedOn(m, k)).pop(); return ls && daysBetween(ls, t) >= 3 ? `<span class="r-sub" style="color:var(--orange-ink)">Last seen ${esc(fmtD(ls))}</span>` : ""; })() : ""}</span>
-          <span class="r-acc">${waiting(m.id) && day === t ? `<span class="pill tint">Not saved</span>` : x.due && day === t ? `<span class="pill ${x.di.cls}">${x.di.cls === "red" ? "Overdue" : "Due today"}</span>` : ""}<span class="seen ${loggedOn(m, day) ? "on" : absentOn(m, day) ? "away" : ""}" title="${loggedOn(m, day) ? "Checked in" : absentOn(m, day) ? "Didn't come" : "Not checked in"}">${absentOn(m, day) ? I.dash : I.check}</span></span>
+          <span class="r-sub">${absentOn(m, day) ? "Didn't come" : day !== t ? esc(oneLine(obj(ciOf(m)[day]).sum) || (loggedOn(m, day) ? "Checked in" : "—")) : x.g ? esc(x.g) : "No goal yet"}</span>${day === t && x.g && x.di && !x.due && !absentOn(m, day) ? `<span class="r-sub">${esc(x.di.label)}</span>` : ""}${day === t && !settled(m) ? (() => { const ls = ciDates(m).filter(k => k < t && loggedOn(m, k)).pop(); return ls && daysBetween(ls, t) >= 3 ? `<span class="r-sub" style="color:var(--orange-ink)">Last seen ${esc(fmtD(ls))}</span>` : ""; })() : ""}</span>
+          <span class="r-acc">${waiting(m.id) && day === t ? `<span class="pill tint">${recOf(m.id).state === "thinking" ? "Writing…" : "Not saved"}</span>` : x.due && day === t ? `<span class="pill ${x.di.cls}">${x.di.cls === "red" ? "Overdue" : "Due today"}</span>` : ""}<span class="seen ${loggedOn(m, day) ? "on" : absentOn(m, day) ? "away" : ""}" title="${loggedOn(m, day) ? "Checked in" : absentOn(m, day) ? "Didn't come" : "Not checked in"}">${absentOn(m, day) ? I.dash : I.check}</span></span>
         </button>`).join("")}
         ${S.canWrite && !active ? `<button class="row action" data-act="add-m" data-id="${d.id}" >${I.plusC}<span>Add Missionary</span></button>` : ""}
       </div>
@@ -1054,108 +1076,61 @@ function districtView(){
 }
 
 /* ---------- missionary: today's check-in ---------- */
-const GSTAT = [[1,"Behind","orange"],[2,"On track","tint"]];
 const goalStatOn = (m, d) => { const v = obj(ciOf(m)[d]).g; return v === 1 || v === 2 ? v : 0; };
-function lastCiBefore(m, t){ const ds = ciDates(m).filter(d => d < t && (moodOn(m, d) || goalStatOn(m, d))); return ds.length ? ds[ds.length-1] : null; }
 function planHtml(m){
   const r = rateArr(m), S3 = stds(), isRated = rated(m), doc = "missionaries/" + m.id;
   return `<div class="plan">
     <div class="line"><span class="lbl">Grade the plan</span><span class="spacer"></span>
-      <button class="chip sm no ${m.hasPlan === false ? "on" : ""}" data-act="no-plan" data-id="${m.id}" aria-pressed="${m.hasPlan === false}"${ro()}>No plan</button>
-      ${isRated ? `<button class="link" data-act="row" data-k="plan">Done</button>` : ""}</div>
+      <button class="chip sm no ${m.hasPlan === false ? "on" : ""}" data-act="no-plan" data-id="${m.id}" aria-pressed="${m.hasPlan === false}"${ro()}>No plan</button></div>
     ${m.hasPlan === false ? "" : `<textarea class="steps-ta auto" rows="2" ${fieldAttrs(doc,"planText")} placeholder="Plan steps, one per line (optional)" aria-label="Plan steps"${ro()}>${esc(val(doc,"planText",m.planText))}</textarea>`}
     ${m.hasPlan === false ? "" : S3.map((s,i) => `<div class="std"><span class="std-l" title="${esc(s.hint)}">${esc(s.label)}?</span>
       <span class="seg sm" role="group" aria-label="${esc(s.label)}">${GRADE.map(([v,l]) => `<button class="${r[i] === v ? `on c-${["","red","orange","green"][v]}` : ""}" data-act="rate" data-id="${m.id}" data-i="${i}" data-v="${v}" aria-pressed="${r[i] === v}"${ro()}>${l}</button>`).join("")}</span></div>`).join("")}
   </div>`;
 }
-/* ---------- missionary page: today's checklist ---------- */
+/* ---------- missionary page: record, then cards ---------- */
 const orbHtml = (m, cls) => photoHtml(m, cls, "span");
-function tlRow(key, o){
-  const open = S.openKey === key, fk = S.route.id + ":" + key;
-  const anim = open && S.prevOpen !== key, pop = o.done && S.prevRoute === S.route.id && !S.prevDone.has(fk);
-  if (o.done) S.curDone.add(fk);
-  if (anim || pop) S.animated = true;
-  return `<div class="tl${open ? " open" : ""}${anim ? " anim" : ""}" data-k="${esc(key)}">
-    <button class="tl-row" data-act="row" data-k="${esc(key)}" aria-expanded="${open}">
-      <span class="tl-c${o.done ? " on" : ""}${pop ? " pop" : ""}" aria-hidden="true">${o.done ? I.check : ""}</span>
-      <span class="tl-m"><span class="tl-t${o.ph ? " tph" : ""}">${o.title}</span>${o.sub ? `<span class="tl-s">${o.sub}</span>` : ""}</span>
-      <span class="tl-r">${o.right || ""}</span>
-    </button>
-    ${open ? `<div class="tl-b">${o.body}</div>` : ""}
-  </div>`;
+const editing = (m, k) => S.edit === m.id + ":" + k;
+const doneBtn = `<button class="link cd-ok" data-act="edit-done">Done</button>`;
+const card = (label, body, right = "", cls = "") => `<section class="cd ${cls}"><div class="cd-h"><span>${label}</span>${right}</div>${body}</section>`;
+/* one card for the goal, the plan to reach it and when it is due */
+function goalCard(m, doc, t){
+  const goal = val(doc, "goal", m.goal), has = !!goal.trim(), dueV = val(doc, "due", m.due), di = has ? dueInfo(dueV) : null, fresh = m.goalStart === t, gs = goalStatOn(m, t);
+  const typing = editing(m, "goal"), planning = editing(m, "plan"), dueNow = di && !fresh && !gs && (di.cls === "red" || di.cls === "orange");
+  const endT = (Array.isArray(m.history) ? m.history : []).filter(h => h.end === t && (h.outcome === "done" || h.outcome === "missed")).pop();
+  const ended = endT ? `<div class="cd-done ${endT.outcome}"><span>${endT.outcome === "done" ? I.check : I.dash}</span><p>${endT.outcome === "done" ? "Completed" : "Didn't finish"}: ${esc(endT.text)}</p>${!has && S.canWrite ? `<button class="link" data-act="reopen-goal" data-id="${m.id}" data-h="${esc(endT.id)}">Undo</button>` : ""}</div>` : "";
+  if (!has && !typing) return !endT ? "" : card("Goal", ended + `<div class="cd-empty">Ready for the next goal. Say it while you record.</div>${S.canWrite ? `<button class="chip sm t" data-act="edit" data-k="goal" data-id="${m.id}">Type it</button>` : ""}`);
+  const n = parseD(dueV) ? daysBetween(t, dueV) : null, pick = has && S.canWrite && (fresh || typing || !di || S.dueOpen === m.id);
+  const due = pick ? `<div class="due-b"><div class="seg pick4" role="group" aria-label="Due in">${[["Tomorrow",1],["2 days",2],["3 days",3],["1 week",7]].map(([l,k]) => `<button class="${n === k ? "on" : ""}" data-act="due" data-id="${m.id}" data-n="${k}" aria-pressed="${n === k}">${l}</button>`).join("")}</div>
+      <div class="line"><span class="lbl">Or pick a day</span><span class="spacer"></span>${dateBox(`${fieldAttrs(doc,"due")} aria-label="Due date"`, dueV)}</div></div>` : "";
+  const ask = dueNow && !typing && S.canWrite ? `<div class="cd-ask"><b>Did they do it?</b><button class="btn green" data-act="finish" data-id="${m.id}" data-o="done">${I.check} Completed</button><div class="duo"><button class="btn gray" data-act="more-time" data-id="${m.id}">2 more days</button><button class="btn gray" data-act="finish" data-id="${m.id}" data-o="missed">Didn't finish</button></div></div>` : "";
+  const steps = String(m.planText || "").trim();
+  const plan = !has ? "" : planning ? `<div class="cd-part"><div class="cd-h"><span>Plan</span>${doneBtn}</div>${planHtml(m)}</div>`
+    : `<button class="cd-part cd-tap" data-act="edit" data-k="plan" data-id="${m.id}"${ro()}><span class="cd-l">Plan</span>${steps ? bullets(steps) : `<span class="cd-none">${m.hasPlan === false ? "No plan yet" : "Add how they'll do it"}</span>`}${m.planTip ? `<span class="cd-tip">${I.spark}<span>${esc(m.planTip)}</span></span>` : ""}</button>`;
+  return card("Goal", (has && fresh ? ended : "") + (typing ? `<textarea class="goal-ta auto" rows="1" ${fieldAttrs(doc,"goal")} placeholder="What's their goal?" aria-label="Goal"${ro()}>${esc(goal)}</textarea>`
+      : `<button class="cd-goal cd-tap" data-act="edit" data-k="goal" data-id="${m.id}"${ro()}>${esc(goal)}</button>`) + due + ask + plan
+      + (has && !fresh && !dueNow && !typing && S.canWrite ? `<button class="chip sm cd-fin" data-act="finish" data-id="${m.id}" data-o="done">${I.check} Mark completed</button>` : ""),
+    typing ? doneBtn : di ? `<button class="pill pbtn ${di.cls || "tint"}" data-act="due-open" data-id="${m.id}" aria-expanded="${!!pick}"${ro()}>${esc(di.label)}</button>` : "");
 }
-function todayRows(m, doc, t){
-  const rows = [];
-  const mood = moodOn(m, t);
-  const careV = val(doc, "care." + t, careOf(m)[t]), lc = lastCare(m, t), felt = !!mood || !!careV.trim();
-  rows.push({key:"feel", done:felt, title: felt ? "How they're doing" : `How is ${esc(fullTag(m))} doing?`, ph:!felt,
-    right: "",
-    body:`${lc ? `<div class="care-l"><span>They told you · ${esc(fmtDay(lc.d))}</span><b>${esc(lc.text)}</b></div>` : ""}
-      <div class="care-q"><p>“${esc(askFor(m, t))}”</p><button class="link" data-act="ask-more">Another</button></div>
-      <textarea class="note-ta auto" rows="1" ${fieldAttrs(doc,"care." + t)} placeholder="Something to ask about next time" aria-label="Something they shared, to ask about next time"${ro()}>${esc(careV)}</textarea>
-      <div class="tl-q">How do they seem to you?</div>
-      <div class="seg big" role="group" aria-label="How they seem">${MOODS.map(([v,l,c]) => `<button class="${mood === v ? "on c-" + c : ""}" data-act="mood" data-id="${m.id}" data-v="${v}" aria-pressed="${mood === v}"${ro()}>${l}</button>`).join("")}</div>
-      ${mood === 1 && !m.needsHelp && S.canWrite ? `<button class="chip sm t" data-act="help" data-id="${m.id}" style="justify-self:start">${I.plusS} Add to extra tutoring</button>` : ""}`});
-
-  const goalTxt = val(doc, "goal", m.goal), hasGoal = goalTxt.trim().length > 0, dueV = val(doc, "due", m.due), di = dueInfo(dueV), gs = goalStatOn(m, t);
-  const dueN = parseD(dueV) ? daysBetween(t, dueV) : null;
-  const dueLine = `<div class="due-b"><div class="line"><span class="lbl">Due</span><span class="spacer"></span>${dateBox(`${fieldAttrs(doc,"due")} aria-label="Due date"${ro()}`, dueV)}</div>
-    <div class="seg pick4" role="group" aria-label="Due in">${[["Tomorrow",1],["2 days",2],["3 days",3],["1 week",7]].map(([l,n]) => `<button class="${dueN === n ? "on" : ""}" data-act="due" data-id="${m.id}" data-n="${n}" aria-pressed="${dueN === n}"${ro()}>${l}</button>`).join("")}</div></div>`;
-  rows.push({key:"goal", done: hasGoal && (!!gs || m.goalStart === t),
-    title: hasGoal ? esc(goalTxt) : (m.history || []).length ? "Set their next goal" : "Set their goal", ph:!hasGoal,
-    sub: hasGoal ? esc([di ? di.label : "No due date", m.goalStart ? "set " + fmtD(m.goalStart) : ""].filter(Boolean).join(" · ")) : "",
-    right: gs ? `<span class="tl-v ${gs === 1 ? "c2" : "ct"}">${gs === 1 ? "Behind" : "On track"}</span>` : di && di.cls === "red" ? `<span class="tl-v c1">Overdue</span>` : di && di.cls === "orange" ? `<span class="tl-v c2">Due today</span>` : "",
-    body: (() => {
-      const fresh = m.goalStart === t, editing = !hasGoal || fresh || S.editGoal === m.id || S.openKey === "goal" && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.field === "goal";
-      const box = (editing ? `<textarea class="goal-ta auto" rows="1" ${fieldAttrs(doc,"goal")} placeholder="What's their goal?" aria-label="Goal"${ro()}>${esc(goalTxt)}</textarea>` : "") + (editing || !dueV ? dueLine : "");
-      const endT = (Array.isArray(m.history) ? m.history : []).filter(h => h.end === t && (h.outcome === "done" || h.outcome === "missed")).pop();
-      const reopen = !hasGoal && endT && S.canWrite ? `<div class="reopen"><span>${endT.outcome === "done" ? "Completed" : "Marked not finished"} today: “${esc(endT.text)}”</span><button class="link" data-act="reopen-goal" data-id="${m.id}" data-h="${esc(endT.id)}">Undo</button></div>` : "";
-      if (!hasGoal || !S.canWrite) return reopen + box;
-      const due = di && (di.cls === "red" || di.cls === "orange");
-      if (fresh) return box + `<button class="link quiet" style="justify-self:start" data-act="finish" data-id="${m.id}" data-o="done">Already completed</button>`;
-      const edit = editing ? "" : `<button class="link quiet" style="justify-self:start" data-act="edit-goal" data-id="${m.id}">Edit goal or due date</button>`;
-      if (due) return box + `<div class="tl-q">${esc(di.label)}. Did they do it?</div><button class="btn green" data-act="finish" data-id="${m.id}" data-o="done">${I.check} Completed</button><div class="duo"><button class="btn gray" data-act="more-time" data-id="${m.id}">2 more days</button><button class="btn gray" data-act="finish" data-id="${m.id}" data-o="missed">Didn't finish</button></div>` + edit;
-      return box + `<div class="tl-q">How is it going?</div><div class="seg big" role="group" aria-label="How is the goal going">${GSTAT.map(([v,l,c]) => `<button class="${gs === v ? "on c-" + c : ""}" data-act="gstat" data-id="${m.id}" data-v="${v}" aria-pressed="${gs === v}">${l}</button>`).join("")}</div><div class="tl-q">Finished early?</div><button class="btn green" data-act="finish" data-id="${m.id}" data-o="done">${I.check} Completed</button>` + edit;
-    })()});
-
-  if (!hasGoal) rows.push({key:"plan", done:false, title:"Plan", ph:true, sub:"Set the goal first", body:`<div class="hint">Once the goal is set, grade the plan here in three taps.</div>`});
-  if (hasGoal){
-    const steps = String(m.planText || "").split("\n").map(x => x.trim()).filter(Boolean), isR = rated(m);
-    rows.push({key:"plan", done:isR, title:"Plan",
-      sub: m.hasPlan === false ? "No plan yet" : steps.length ? esc(steps.join(" · ")) : isR ? "" : "Grade it in three taps",
-      right: isR ? (m.hasPlan === false ? `<span class="tl-v c1">None</span>` : `<span class="tl-v c${tier(scoreOf(m))}">${scoreOf(m)}/${MAX}</span>`) : "",
-      body: (m.planTip ? `<div class="tip">${I.spark}<span>${esc(m.planTip)}</span></div>` : "") + planHtml(m)});
-  }
-  focusActive(m, t).forEach(f => {
-    const s = fStatOn(m, t, f.id), h = fHistory(m, f.id, t);
-    rows.push({key:"f:" + f.id, extra:true, fresh:f.added === t, done:!!s, title:esc(f.label),
-      sub: (h.length ? dots(h, true) + " " : "") + (f.added === t ? "Added today" : "Working on since " + esc(fmtD(f.added))),
-      right: s ? `<span class="tl-v ${["","c2","ct","c3"][s]}">${FSTAT[s-1][1]}</span>` : "",
-      body:`<div class="seg big" role="group" aria-label="${esc(f.label)}">${FSTAT.map(([v,l,c]) => `<button class="${s === v ? "on c-" + c : ""}" data-act="fstat" data-id="${m.id}" data-f="${f.id}" data-v="${v}" aria-pressed="${s === v}"${ro()}>${l}</button>`).join("")}</div>
-        <button class="link quiet w" style="justify-self:start" data-act="focus-del" data-id="${m.id}" data-f="${f.id}">Remove this focus area</button>`});
-  });
-  const noteV = val(doc, "log." + t, logOf(m)[t]);
-  rows.push({key:"note", done:!!noteV.trim(), title: noteV.trim() ? esc(noteV.trim().split("\n")[0]) : "Next time", sub: noteV.trim() ? "Note for next time" : "What to follow up on", ph:!noteV.trim(),
-    body:`<textarea class="note-ta auto" rows="2" ${fieldAttrs(doc,"log." + t)} placeholder="Something to remember at the next check-in…" aria-label="Note for next time"${ro()}>${esc(noteV)}</textarea>`});
-  return rows;
+/* tap any card to fix what AI wrote */
+function textCard(m, doc, k, label, field, text, ph){
+  if (editing(m, k)) return card(label, `<textarea class="goal-ta plain auto" rows="2" ${fieldAttrs(doc, field)} placeholder="${ph}" aria-label="${label}"${ro()}>${esc(val(doc, field, text))}</textarea>`, doneBtn);
+  return text ? `<button class="cd cd-tap" data-act="edit" data-k="${k}" data-id="${m.id}"${ro()}><span class="cd-l">${label}</span>${bullets(text)}</button>` : "";
 }
-function lastTime(m, t){
-  const ld = lastCiBefore(m, t), rem = reminder(m, t), d = rem && (!ld || rem.d > ld) ? rem.d : ld;
-  if (!d) return "";
-  const c = obj(ciOf(m)[d]), mood = moodOn(m, d), cx = Array.isArray(c.cx) ? c.cx : [], bits = [];
-  if (rem) bits.push(esc(rem.text)); else if (c.sum) bits.push(esc(c.sum));
-  if (cx.length) bits.push(`<span class="lt-cx">Review: ${cx.map(x => esc(x.better)).join("; ")}</span>`);
-  if (!bits.length && goalStatOn(m, d)) bits.push(goalStatOn(m, d) === 1 ? "Behind on their goal." : "Goal on track.");
-  return `<button class="lastc" data-act="day" data-d="${d}"><span class="lt-m"><span class="h-k">Last time · ${esc(fmtDay(d))}</span>${bits.map(b => `<span class="lt-b">${b}</span>`).join("")}</span><span class="chev">${I.chev}</span></button>`;
+function pracCard(m, doc, t){
+  const fs = focusActive(m, t).map(f => [f, fStatOn(m, t, f.id)]), text = pracOn(m, t);
+  if (!text && !fs.length && !editing(m, "prac")) return "";
+  const chips = fs.length ? `<div class="cd-f">${fs.map(([f, s]) => `<span class="cd-fi"><span>${esc(f.label)}</span>${s ? `<i class="tl-v ${["","c2","ct","c3"][s]}">${FSTAT[s-1][1]}</i>` : `<i>Working on it</i>`}</span>`).join("")}</div>` : "";
+  if (editing(m, "prac")) return textCard(m, doc, "prac", "Practice", "prac." + t, text, "How they're practicing") ;
+  return text ? `<button class="cd cd-tap" data-act="edit" data-k="prac" data-id="${m.id}"${ro()}><span class="cd-l">Practice</span>${bullets(text)}${chips}</button>` : card("Working on", chips);
 }
-function notesCards(m, t){
-  const rows = [], ct = obj(ciOf(m)[t]), key = m.id + "_" + t, open = S.conv[key] !== undefined;
-  if (ct.sum || ct.rec) rows.push(open ? `<div class="row"><span class="r-main"><span class="r-title">Today's conversation</span>${ct.sum ? `<span class="r-sub wrap">${esc(ct.sum)}</span>` : ""}${cxList(ct.cx, "Corrections")}<span class="conv-t">${esc(S.conv[key] || "Not saved.")}</span>${S.canWrite ? `<button class="link quiet" style="justify-self:start;padding:6px 0" data-act="conv-del" data-id="${m.id}">Delete this conversation</button>` : ""}</span></div>`
-    : `<button class="row" data-act="conv" data-id="${m.id}" data-d="${t}"><span class="r-main"><span class="r-title">Today's conversation</span><span class="r-sub">${esc(ct.sum || "Saved as text")}</span></span><span class="chev">${I.chev}</span></button>`);
-  const hist = Array.isArray(m.history) ? m.history : [], pts = hist.filter(rated).map(scoreOf).concat(rated(m) && (m.goal || "").trim() ? [scoreOf(m)] : []), tr = trendOf(pts);
-  const bits = [hist.length ? `${hist.filter(h => h.outcome === "done").length} of ${hist.length} goals done` : "", tr.text ? "Planning " + tr.text.toLowerCase() : ""].filter(Boolean).join(" · ");
-  rows.push(`<button class="row" data-act="mtab" data-t="progress"><span class="r-main"><span class="r-title">Progress and notes</span><span class="r-sub">${esc(bits || "Past goals, memorized, background")}</span></span><span class="chev">${I.chev}</span></button>`);
-  return `<div class="group mlist">${rows.join("")}</div>`;
+/* before the talk: something to open with, and what to follow up on */
+function prepCard(m, t){
+  const L = reminder(m, t), lc = lastCare(m, t), past = ciDates(m).filter(d => d < t && loggedOn(m, d)).pop(), cx = past ? obj(ciOf(m)[past]).cx : null;
+  const row = (l, x) => `<div class="pr-r"><span>${l}</span><p>${x}</p></div>`;
+  return `<section class="cd"><div class="cd-h"><span>To start</span><button class="link" data-act="ask-more">Another</button></div>
+    <p class="pr-q">“${esc(askFor(m, t))}”</p>
+    ${lc || L || (cx || []).length ? `<div class="pr">${lc ? row("Ask about", esc(oneLine(lc.text))) : ""}${L ? row("Follow up", esc(oneLine(L.text))) : ""}${(cx || []).length ? row("Review", cx.map(x => esc(x.better)).join("; ")) : ""}</div>` : ""}
+    ${past ? `<button class="cd-more" data-act="day" data-d="${past}"><span>Last time, ${esc(fmtDay(past))}</span>${I.fwd}</button>` : ""}</section>`;
 }
 /* a real question to open with. It changes by person and day, and what they shared last time comes back */
 const ASK = ["What's been the best part of your week?","What's been on your mind lately?","What surprised you this week?","What are you grateful for today?","What's been harder than you expected?","When did you feel the Spirit this week?","What's something you're proud of this week?","What are you looking forward to?"];
@@ -1168,16 +1143,30 @@ function askFor(m, t){
 }
 const awayHtml = (m, d) => `<section class="hero away"><span class="h-orb" aria-hidden="true">${I.dash}</span><div class="h-txt"><b>Didn't come${d === todayISO() ? " today" : ""}</b><span class="h-s">${d === todayISO() ? "Their goal stays the same" : esc(fmtDay(d))}</span></div>${S.canWrite ? `<button class="link" data-act="absent" data-id="${m.id}">Undo</button>` : ""}</section>`;
 function checkinHtml(m, doc, t){
-  const rows = todayRows(m, doc, t), core = rows.filter(r => !r.extra), extra = rows.filter(r => r.extra);
-  if (S.openKey === "auto"){ const r = core.find(x => !x.done) || extra.find(x => !x.done && !x.fresh); S.openKey = r ? r.key : null; }
-  const st = recOf(m.id);
-  if (st.state === "review" && st.result && !st.error) return recorderHtml(m);   // only the summary until it is saved
-  return recorderHtml(m) + lastTime(m, t) + `<div class="sh2">Today</div>
-    <div class="tlist">${core.map(r => tlRow(r.key, r)).join("")}</div>
-    <div class="sh2">Working on</div>
-    <div class="tlist">${extra.map(r => tlRow(r.key, r)).join("")}
-      ${S.canWrite ? `<button class="tl-add" data-act="focus-add" data-id="${m.id}">${I.plus}<span>${extra.length ? "Add a focus area" : "Add something they're working on"}</span></button>` : ""}
-    </div>` + notesCards(m, t);
+  const st = recOf(m.id), ct = obj(ciOf(m)[t]), rec = !!ct.rec, key = m.id + "_" + t, busy = st.state === "listening";
+  if (st.state === "review") return recorderHtml(m);
+  const care = String(careOf(m)[t] || "").trim(), note = String(logOf(m)[t] || "").trim(), cx = Array.isArray(ct.cx) ? ct.cx : [], mood = moodOn(m, t), said = S.conv[key];
+  const prep = !rec && st.state !== "thinking" ? prepCard(m, t) : "";
+  const more = rec ? `<details class="fold" data-fold="more"${S.folds.more ? " open" : ""}><summary><span>Details</span>${I.fwd}</summary><div class="fold-b">
+      <div class="tl-q">How they seemed (only you see this)</div><div class="seg" role="group" aria-label="How they seemed">${MOODS.map(([v,l,c]) => `<button class="${mood === v ? "on c-" + c : ""}" data-act="mood" data-id="${m.id}" data-v="${v}" aria-pressed="${mood === v}"${ro()}>${l}</button>`).join("")}</div>
+      ${said === undefined ? `<button class="link quiet" data-act="conv" data-id="${m.id}" data-d="${t}">Show what was said</button>` : `<div class="conv-t">${esc(said || "Not saved.")}</div>`}
+      ${S.canWrite ? `<button class="link quiet" data-act="conv-del" data-id="${m.id}">Delete this conversation</button>` : ""}</div></details>` : "";
+  const goal = goalCard(m, doc, t), any = m.goal || note || care || pracOn(m, t);
+  return recorderHtml(m) + (busy ? prep + goal : `
+    ${rec && ct.sum ? card("Summary", bullets(ct.sum, "big")) : ""}
+    ${rec ? goal : prep + goal}
+    ${pracCard(m, doc, t)}
+    ${editing(m, "note") || editing(m, "care") || !(note && care) ? textCard(m, doc, "note", "Next time", "log." + t, note, "What to follow up on") + textCard(m, doc, "care", "Ask about", "care." + t, care, "Something they shared")
+      : card("Next time", `<button class="cd-tap cd-sub" data-act="edit" data-k="note" data-id="${m.id}"${ro()}>${bullets(note)}</button><button class="cd-tap cd-part" data-act="edit" data-k="care" data-id="${m.id}"${ro()}><span class="cd-l">Ask about</span>${bullets(care)}</button>`)}
+    ${cx.length ? `<details class="fold" data-fold="tcx"${S.folds.tcx ? " open" : ""}><summary><span>Corrections</span><i>${cx.length}</i>${I.fwd}</summary><div class="fold-b">${cxList(cx)}</div></details>` : ""}
+    ${more}
+    ${S.canWrite && (!m.goal || !note) && !S.edit ? `<div class="byhand">${m.goal ? "" : `<button class="link quiet" data-act="edit" data-k="goal" data-id="${m.id}">Type a goal</button>`}${note ? "" : `<button class="link quiet" data-act="edit" data-k="note" data-id="${m.id}">Type a note</button>`}</div>` : ""}
+    ${progRow(m)}`);
+}
+function progRow(m){
+  const hist = Array.isArray(m.history) ? m.history : [], pts = hist.filter(rated).map(scoreOf).concat(rated(m) && (m.goal || "").trim() ? [scoreOf(m)] : []), tr = trendOf(pts);
+  const bits = [hist.length ? `${hist.filter(h => h.outcome === "done").length} of ${hist.length} goals done` : "", tr.text ? "Planning " + tr.text.toLowerCase() : ""].filter(Boolean).join(" · ");
+  return `<div class="group mlist"><button class="row" data-act="mtab" data-t="progress"><span class="r-main"><span class="r-title">Progress</span><span class="r-sub">${esc(bits || "Past goals, memorized, notes")}</span></span><span class="chev">${I.chev}</span></button></div>`;
 }
 
 /* ---------- missionary: progress ---------- */
@@ -1224,13 +1213,13 @@ function progressHtml(m, doc, t){
     </div>` : ""}
     ${(() => { const all = ciDates(m).slice().reverse().flatMap(d => (obj(ciOf(m)[d]).cx || []).map(x => Object.assign({d}, x))).slice(0, 30);
       return all.length ? `<div class="section"><div class="sh"><span>Corrections</span><span class="r">${all.length}</span></div><div class="group"><div class="cellwrap" style="padding:12px 16px">${cxList(all)}</div></div></div>` : ""; })()}
-    ${fa.length ? `<div class="section">
-      <div class="sh"><span>Focus areas</span></div>
+    ${fa.length || S.canWrite ? `<div class="section">
+      <div class="sh"><span>Working on</span></div>
       <div class="group">${fa.map(f => { const h = ciDates(m).map(d => fStatOn(m, d, f.id)).filter(Boolean).slice(-8); return `<div class="row">
         <span class="r-main"><span class="r-title wrap" style="font-size:16px">${esc(f.label)}</span><span class="r-sub">${f.resolved ? "Got it " + esc(fmtD(f.resolved)) : "Since " + esc(fmtD(f.added))}</span></span>
         ${dots(h, true)}
         <button class="mini w" data-act="focus-del" data-id="${m.id}" data-f="${f.id}" aria-label="Delete ${esc(f.label)}">${I.x}</button>
-      </div>`; }).join("")}</div>
+      </div>`; }).join("")}${S.canWrite ? `<button class="row action" data-act="focus-add" data-id="${m.id}">${I.plusC}<span>Add</span></button>` : ""}</div>
     </div>` : ""}
     <div class="section">
       <div class="sh"><span>Memorized</span><span class="r">${goals().filter(g => isDone(m,g.id)).length} of ${goals().length}</span></div>
@@ -1270,9 +1259,6 @@ function missionaryView(){
   const doc = "missionaries/" + m.id, prog = S.mtab === "progress";
   if (prog) return navbar({left:`<button class="nbtn" data-act="mtab" data-t="checkin">${I.back}<span>Check-in</span></button>`, title:"Progress", always:true, right:`<button class="nbtn w" data-act="edit-m" data-id="${m.id}">Edit</button>`})
     + `<div class="content"><div class="mp-head"><h1 class="mp-h1">${esc(fullTag(m))}</h1><div class="mp-sub">${esc([m.name, m.mission].filter(Boolean).join(" · "))}</div></div>${progressHtml(m, doc, t)}</div>`;
-  let rowsDone = 0, rowsN = 0;
-  if (day === t){ const rs = todayRows(m, doc, t).filter(r => !r.extra); rowsN = rs.length; rowsDone = rs.filter(r => r.done).length; }
-  S.segsNow = day === t ? {id:m.id, n:rowsDone} : null;
   const dayLbl = day === t ? "Today" : parseD(day).toLocaleDateString("en-US",{weekday:"long", month:"short", day:"numeric"});
   return navbar({left:`<button class="nbtn icon" data-act="open-d" data-id="${d ? d.id : ""}" aria-label="Back to ${esc(d ? d.name : "district")}">${I.back}</button>`, title:d ? d.name : "", always:true,
       right:`<button class="nbtn icon" data-act="mtab" data-t="progress" aria-label="Progress" title="Progress">${I.chart}</button>`})
@@ -1282,14 +1268,12 @@ function missionaryView(){
       <div class="mp-tr"><h1 class="mp-h1">${esc(fullTag(m))}</h1>${focus ? "" : `<button class="cal${S.weekOpen || day !== t ? " on" : ""}" data-act="week-toggle" aria-label="Pick a day" aria-expanded="${!!(S.weekOpen || day !== t)}">${I.cal}</button>`}</div>
       ${focus ? "" : `<button class="mp-sub ed" data-act="edit-m" data-id="${m.id}" aria-label="Edit ${esc(fullTag(m))}">${esc([m.name, m.mission].filter(Boolean).join(" · ") || "Add details")} ${I.pencil}</button>`}
       ${m.needsHelp && !focus ? (() => { const hl = helpLog(m), on = hl.includes(t); return `<div class="act-chips"><span class="pill orange">Extra tutoring · ${count(hl.length, "session")}</span>${S.canWrite ? `<button class="chip sm ${on ? "on" : "t"}" data-act="help-log" data-id="${m.id}">${on ? I.check + " Logged today" : I.plusS + " Log today"}</button>` : ""}${m.helpNote ? `<span class="act-n">${esc(m.helpNote)}</span>` : ""}</div>`; })() : ""}
-      ${focus || (away && day === t) ? "" : day === t ? `<div class="segs" aria-hidden="true">${Array.from({length:rowsN}, (_,i) => `<i class="${i < rowsDone ? "on" : ""}${i < rowsDone && S.segs && S.segs.id === m.id && i >= S.segs.n ? " new" : ""}"></i>`).join("")}</div>
-      <div class="mp-prog two"><span>${rowsDone} of ${rowsN} done · ${esc(dayLbl)}</span>${canMark ? `<button class="chip sm nocome" data-act="absent" data-id="${m.id}">Didn't come</button>` : ""}</div>` : `<div class="mp-prog">Viewing ${esc(dayLbl)} · <button class="link" style="padding:0;font-size:15px" data-act="day" data-d="${t}">Back to today</button></div>`}
+      ${focus || (away && day === t) ? "" : day === t ? `<div class="mp-prog two"><span>${touched(m, t) ? `<span class="in">${I.check}</span>Checked in today` : "Not checked in yet"}</span>${canMark ? `<button class="chip sm nocome" data-act="absent" data-id="${m.id}">Didn't come</button>` : ""}</div>` : `<div class="mp-prog">Viewing ${esc(dayLbl)} · <button class="link" style="padding:0;font-size:15px" data-act="day" data-d="${t}">Back to today</button></div>`}
     </div>
     ${S.weekOpen || day !== t ? weekStrip(x => loggedOn(m, x), true) : ""}
-    ${away ? awayHtml(m, day) + (day === t ? lastTime(m, t) + notesCards(m, t) : "") : day === t ? checkinHtml(m, doc, t) : dayLogHtml(m, day) + (canMark ? `<button class="link nolog" data-act="absent" data-id="${m.id}">Mark as didn't come</button>` : "")}
+    ${away ? awayHtml(m, day) + (day === t ? goalCard(m, doc, t) + progRow(m) : "") : day === t ? checkinHtml(m, doc, t) : dayLogHtml(m, day) + (canMark ? `<button class="link nolog" data-act="absent" data-id="${m.id}">Mark as didn't come</button>` : "")}
   </div>
   <div class="mp-bar">${rst === "listening" && !recOf(m.id).ready ? "" : rst === "listening" && day === t ? `<button class="mp-next rec" data-act="to-rec"><i class="rdot"></i><b>Recording</b><span class="num" data-rectime>${fmtTime(Date.now() - recOf(m.id).startedAt)}</span></button>`
-    : rst === "thinking" && day === t ? `<div class="mp-next wait" role="status"><i class="spin"></i><b>Writing the summary</b></div>`
     : rst === "review" && day === t ? `<button class="mp-next save" data-act="rec-apply" data-id="${m.id}">${I.check}<b>Save check-in</b></button>`
     : `${back ? `<button class="mp-prev" data-act="prev" aria-label="Back to ${esc(fullTag(back))}" title="Back to ${esc(fullTag(back))}">${I.back}${orbHtml(back, "av-xs")}</button>` : ""}<button class="mp-next" data-act="next" data-id="${m.id}">${next ? `<span>Next</span>${orbHtml(next, "av-xs")}<b>${esc(fullTag(next))}</b>` : `<b>${day === t ? "Finish check-in" : "Back to district"}</b>`}${I.fwd}</button>`}</div>`;
 }
@@ -1299,7 +1283,7 @@ const viewDay = () => { const t = todayISO(); return S.day && S.day <= t ? S.day
 const isToday = () => viewDay() === todayISO();
 function loggedOn(m, d){
   const c = obj(ciOf(m)[d]);
-  return d === todayISO() ? touched(m, d) : Object.keys(c).some(k => k !== "no" && c[k] != null) || !!String(logOf(m)[d] || "").trim() || !!String(careOf(m)[d] || "").trim();
+  return d === todayISO() ? touched(m, d) : Object.keys(c).some(k => k !== "no" && c[k] != null) || !!String(logOf(m)[d] || "").trim() || !!String(careOf(m)[d] || "").trim() || !!pracOn(m, d);
 }
 function weekStrip(has, compact){
   const t = todayISO(), sel = viewDay(), sd = parseD(sel), mon = new Date(sd);
@@ -1327,12 +1311,13 @@ function dayLogHtml(m, d){
   const fs = Object.entries(obj(c.f)).filter(([,v]) => v).map(([id,v]) => [obj(obj(m.focus)[id]).label, v]).filter(x => x[0]);
   if (!loggedOn(m, d) && !ended.length && !started.length) return `<div class="card"><div class="day-empty">No check-in logged on this day.</div></div>`;
   const conv = S.conv[m.id + "_" + d];
-  if (!c.sum && !(c.cx || []).length && !mood && !g && !ended.length && !started.length && !fs.length && !note && !care && !c.rec) return `<div class="card"><div class="day-empty">Checked in. Nothing else was noted.</div></div>`;
+  if (!c.sum && !(c.cx || []).length && !mood && !g && !ended.length && !started.length && !fs.length && !note && !care && !pracOn(m, d) && !c.rec) return `<div class="card"><div class="day-empty">Checked in. Nothing else was noted.</div></div>`;
   const one = (l, x, cls) => `<div class="rv-row ro one"><span class="rv-m"><span class="rv-v">${l}</span></span><span class="rv-r tl-v ${cls}">${x}</span></div>`;
   const line = (l, b, right = "") => `<div class="rv-row ro"><span class="rv-m"><span class="rv-l">${l}</span>${b}</span>${right ? `<span class="rv-r">${right}</span>` : ""}</div>`, v = (x, cls = "") => `<span class="rv-v ${cls}">${esc(x)}</span>`;
   const rows = [
     mood ? one("Feeling", MOODS[mood-1][1], "c" + mood) : "",
-    care ? line("They told you", v(care)) : "",
+    care ? line("They told you", v(oneLine(care))) : "",
+    pracOn(m, d) ? line("Practice", bullets(pracOn(m, d))) : "",
     ...ended.map(h => line(S_OUT[h.outcome] || "Ended", v(h.text))),
     ...started.map(h => line("New goal", v(h.goal || h.text))),
     g ? one("Goal", g === 1 ? "Behind" : "On track", g === 1 ? "c2" : "ct") : "",
@@ -1340,7 +1325,7 @@ function dayLogHtml(m, d){
     note ? line("Next time", v(note)) : ""].filter(Boolean).join("");
   const cx = Array.isArray(c.cx) ? c.cx : [];
   return `<section class="rv">
-    ${c.sum ? `<p class="rv-sum">${esc(c.sum)}</p>` : ""}
+    ${c.sum ? card("Summary", bullets(c.sum, "big")) : ""}
     ${rows ? `<div class="rv-list">${rows}</div>` : ""}
     ${cx.length ? `<details class="fold" data-fold="dcx"${S.folds.dcx ? " open" : ""}><summary><span>Corrections</span><i>${cx.length}</i>${I.fwd}</summary><div class="fold-b">${cxList(cx)}</div></details>` : ""}
     ${c.rec ? (conv === undefined ? `<button class="fold-btn" data-act="conv" data-id="${m.id}" data-d="${d}"><span>What was said</span>${I.fwd}</button>` : `<details class="fold" open><summary><span>What was said</span>${I.fwd}</summary><div class="fold-b"><div class="conv-t">${esc(conv || "Not saved.")}</div></div></details>`) : ""}
@@ -1356,15 +1341,13 @@ function recorderHtml(m){
   const r = recOf(m.id);
   if (!S.canWrite) return "";
   const wk = parseD(todayISO()).toLocaleDateString("en-US",{weekday:"long"});
-  if (r.state === "idle") return `<section class="hero">
-    <button class="h-orb" data-act="rec-start" data-id="${m.id}" aria-label="Record the check-in">${I.mic}</button>
-    <div class="h-txt"><span class="h-k">${esc(wk)} check-in</span><b>${obj(ciOf(m)[todayISO()]).rec ? "Record more" : "Record conversation"}</b><span class="h-s">${DN.ai.key() && DN.recorder ? "Any language. AI takes notes." : S.dict ? "Your words become text" : "Use the mic on your keyboard"}</span></div>
-  </section>${DN.ai.key() ? "" : `<button class="ai-tip" data-act="ai-setup">${I.spark}<span>Turn on AI to fill in the goal, plan and next time</span>${I.fwd}</button>`}`;
-  if (r.state === "listening") return `<section class="hero live" aria-live="polite">
-    <div class="h-row"><button class="h-orb rec" data-act="rec-stop" data-id="${m.id}" aria-label="Stop recording">${I.stop}</button>
-      <div class="h-txt">${r.ready ? `<span class="h-k">Recording</span><b>${r.live ? "Listening in " + esc(recLangOf(findD(m.districtId)).name) : "Listening"}</b><span class="h-s num" id="rec-time">${fmtTime(Date.now() - r.startedAt)}</span>` : `<span class="h-k">One moment</span><b>Allow the microphone</b><span class="h-s">If your phone asks</span>`}</div></div>
-    ${!r.ready ? "" : r.live ? `<div class="rec-live" id="rec-live">${esc(r.text)}<span class="partial">${esc(r.partial ? " " + r.partial : (!r.text ? "Start talking…" : ""))}</span></div>` : `<div class="bars" id="rec-bars" aria-hidden="true">${"<i></i>".repeat(32)}</div>`}
-    ${r.ready ? `<div class="h-hint">Tap the button when you're done.</div>` : ""}
+  const ai = DN.ai.key() && DN.recorder, again = obj(ciOf(m)[todayISO()]).rec;
+  if (r.state === "idle" && !ai) return `<section class="rec-big"><button class="r-orb" data-act="ai-setup" aria-label="Turn on AI">${I.spark}</button><b>Turn on AI to start</b><p>Set it up once, for free. Then you just talk, and the goal, plan and due date fill in by themselves.</p><button class="link" data-act="rec-start" data-id="${m.id}">Record without AI</button></section>`;
+  if (r.state === "idle" && again) return `<button class="rec-again" data-act="rec-start" data-id="${m.id}"><span>${I.mic}</span>Record more</button>`;
+  if (r.state === "idle") return `<section class="rec-big"><button class="r-orb" data-act="rec-start" data-id="${m.id}" aria-label="Record the conversation">${I.mic}</button><b>Record</b><p>Just talk. AI writes it down.</p></section>`;
+  if (r.state === "listening") return `<section class="rec-big live" aria-live="polite">
+    <button class="r-orb rec" data-act="rec-stop" data-id="${m.id}" aria-label="Stop recording">${I.stop}</button>
+    ${r.ready ? `<b class="num" id="rec-time">${fmtTime(Date.now() - r.startedAt)}</b>${r.live ? `<div class="rec-live" id="rec-live">${esc(r.text)}<span class="partial">${esc(r.partial ? " " + r.partial : (!r.text ? "Start talking…" : ""))}</span></div>` : `<div class="bars" id="rec-bars" aria-hidden="true">${"<i></i>".repeat(32)}</div>`}<p>Put the phone down and talk. Tap to finish.</p>` : `<b>Allow the microphone</b><p>If your phone asks</p>`}
   </section>`;
   if (r.state === "typing") return `<section class="hero live">
     <div class="h-row"><span class="h-orb small" aria-hidden="true">${I.mic}</span><div class="h-txt"><b>Conversation</b><span class="h-s">Tap the mic on your keyboard and talk</span></div><button class="link" data-act="rec-cancel" data-id="${m.id}">Cancel</button></div>
@@ -1376,11 +1359,11 @@ function recorderHtml(m){
     <div class="note" style="margin:0">${esc(r.error)}</div>
     <div class="duo"><button class="btn gray" data-act="rec-cancel" data-id="${m.id}">Discard</button><button class="btn fill" data-act="rec-retry" data-id="${m.id}">Try again</button></div>
   </section>`;
-  if (r.state === "thinking") return `<section class="hero"><span class="h-orb think" aria-hidden="true">${I.spark}</span><div class="h-txt"><span class="h-k">One moment</span><b>${r.step === "hear" ? "Writing down what was said" : "Picking out what matters"}</b><span class="h-s">${r.step === "hear" ? "In the languages you spoke" : "Goal, plan and next steps"}</span></div><button class="link" data-act="rec-wait" data-id="${m.id}">Cancel</button></section>`;
+  if (r.state === "thinking") return `<section class="rec-big think"><span class="r-orb think" aria-hidden="true">${I.spark}</span><b>${r.step === "hear" ? "Listening back" : "Writing the notes"}</b><p>It saves by itself. You can go to the next missionary.</p><button class="link quiet" data-act="rec-wait" data-id="${m.id}">Stop</button></section>`;
   const groups = [...new Set([m.id].concat(r.changes.map(c => c.mid || m.id)))];
   return `<section class="rv">
     <div class="rv-h"><span class="h-k">${r.noAI || r.error ? "Conversation" : "Check-in summary"}</span><button class="link" data-act="rec-cancel" data-id="${m.id}">Discard</button></div>
-    ${r.result && str(r.result.summary) ? `<p class="rv-sum">${esc(str(r.result.summary))}</p>` : ""}
+    ${r.result && sumOf(r.result) ? bullets(sumOf(r.result), "big") : ""}
     ${r.error ? `<div class="note" style="margin:0">${esc(r.error)}</div>` : ""}
     ${r.noAI ? `<div class="hint">Want the goal, plan and corrections filled in for you? <button class="link" style="padding:0;font-size:inherit" data-act="ai-setup">Set up the free AI</button></div>` : ""}
     ${groups.map(gid => { const gm = findM(gid), mine = r.changes.map((c,i) => ({c,i})).filter(x => (x.c.mid || m.id) === gid);
@@ -1396,7 +1379,9 @@ function reviewRows(owner, gid, mine){
   const of = k => mine.filter(x => x.c.k === k), one = k => of(k)[0], rows = [];
   const row = (xs, label, body, right = "") => { const on = xs.some(x => x.c.on); rows.push(`<button class="rv-row${on ? " on" : ""}${label ? "" : " one"}" data-act="rec-tog" data-id="${owner}" data-i="${xs.map(x => x.i).join(",")}" aria-pressed="${on}"><span class="rv-c">${I.check}</span><span class="rv-m">${label ? `<span class="rv-l">${label}</span>` : ""}${body}</span>${right ? `<span class="rv-r">${right}</span>` : ""}</button>`); };
   const v = t => `<span class="rv-v">${esc(t)}</span>`, s2 = t => `<span class="rv-s">${esc(t)}</span>`;
-  if (one("sum")) row([one("sum")], "Summary", v(one("sum").c.data));
+  if (one("sum")) row([one("sum")], "Summary", bullets(one("sum").c.data));
+  if (one("prac")) row([one("prac")], "Practice", bullets(one("prac").c.data));
+  if (one("care")) row([one("care")], "Ask about", v(one("care").c.data));
   const short = (x, label, val, cls) => row([x], "", `<span class="rv-v">${label}</span>`, `<span class="tl-v ${cls}">${val}</span>`);
   if (one("finish")) short(one("finish"), "Last goal", one("finish").c.data === "done" ? "Completed" : "Not finished", one("finish").c.data === "done" ? "c3" : "c2");
   const g = one("goal"), du = one("due"), gs = one("gstat");
@@ -1437,7 +1422,7 @@ function startRec(m){
   if (recOn()) return;
   const api = S.recApi = recApi();
   if (!api){ r.state = "typing"; render(); setTimeout(() => { const el = $("#rec-ta"); if (el) el.focus(); }, 50); return; }
-  S.recMid = m.id; S.levels = []; r.state = "listening"; r.ready = false; r.live = api !== DN.recorder; r.startedAt = Date.now(); r.partial = "";
+  S.recMid = m.id; S.levels = []; r.state = "listening"; r.ready = false; r.live = api !== DN.recorder; r.early = []; r.startedAt = Date.now(); r.partial = "";
   const lang = recLangOf(findD(m.districtId)).code;
   const p = api.start({language:lang || undefined, id:m.id});   // must run straight from the tap
   p.catch(err => {
@@ -1474,26 +1459,38 @@ function recEnded(reason){
   else { r.state = "idle"; if (lost) toast("Nothing was heard. Try again."); render(); }
 }
 
+/* long talks are read part by part while they are still going, so the notes come soon after Stop */
+function hearPart(mid, i, blob){
+  const r = recOf(mid), d = findD((findM(mid) || {}).districtId); if (!r.early || !DN.ai.key()) return;
+  r.early[i] = DN.ai.hear(blob, d && d.language).then(text => ({text}), err => ({err}));
+}
 async function hearIt(mid){
   const r = recOf(mid), m = findM(mid); if (!m || !r.audio) return;
   r.state = "thinking"; r.step = "hear"; r.error = ""; render();
-  const d = findD(m.districtId), job = r.job = {}, mine = () => S.recs[mid] === r && r.job === job && r.state === "thinking";
+  const d = findD(m.districtId), job = r.job = {}, mine = () => S.recs[mid] === r && r.job === job && r.state === "thinking", early = r.early || (r.early = []), out = [];
   try {
-    const text = await DN.ai.hear(r.audio, d && d.language);
-    if (!mine()) return;
-    r.audio = null; DN.kept.clear(mid);
+    for (let i = 0; i < r.audio.length; i++){
+      let x = await early[i]; if (!mine()) return;
+      if (!x || x.err){ x = await DN.ai.hear(r.audio[i], d && d.language).then(text => ({text}), err => ({err})); if (!mine()) return; early[i] = x.err ? null : x; }
+      if (x.err){ if (x.err.code === "bad_audio" && r.audio.length > 1) continue; throw x.err; }
+      if (x.text) out.push(x.text);
+    }
+    const text = out.join("\n");
+    r.audio = null; r.early = null; DN.kept.clear(mid);
     if (!text){ r.state = "idle"; toast("Nobody was heard. Try again, closer to the phone."); render(); return; }
     r.text = (r.text ? r.text + "\n" : "") + text; summarize(mid);
   } catch(e){
     if (!mine()) return;
     r.state = "retry"; r.error = e && e.code === "bad_key" ? "Google didn't accept your AI key. Check it in Settings, then try again."
-      : e && e.code === "offline" ? "You're offline. Try again when you're connected."
+      : e && e.code === "offline" ? "You're offline. The notes will be written when you're connected again."
       : e && e.code === "rate_limited" ? "You've reached Google's free limit for now. Try again in a few minutes."
       : e && e.code === "bad_audio" ? "This recording couldn't be read. You may need to type a short note instead."
       : "Google didn't answer. Try again in a moment.";
-    render();
+    r.offline = !!(e && e.code === "offline"); render();
   }
 }
+addEventListener("online", () => Object.entries(S.recs).forEach(([id, r]) => { if (r.state === "retry" && r.offline && r.audio) hearIt(id); }));
+const sumOf = o => (Array.isArray(o && o.summary) ? o.summary.map(str) : linesOf(str(o && o.summary))).filter(Boolean).slice(0, 4).join("\n");
 async function summarize(mid){
   const r = recOf(mid), m = findM(mid); if (!m) return;
   const job = r.job = {}, mine = () => S.recs[mid] === r && r.job === job && r.state === "thinking";
@@ -1505,10 +1502,13 @@ async function summarize(mid){
   const ctx = {today: parseD(t).toLocaleDateString("en-US",{weekday:"long"}) + " " + t, languageBeingLearned: (d && d.language) || null,
     missionary: who(m), otherMissionariesInDistrict: mates.map(x => ({name: fullTag(x), fullName: x.name || ""})),
     suggestedFocusAreas: focusPresets().flatMap(g => g.items)};
-  const shape = `{"summary": "ONE plain English sentence, at most 18 words: the single most important thing from this check-in",
+  const shape = `{"summary": ["2 to 4 bullets in plain English, at most 12 words each: what matters most from this conversation"],
  "feeling": "struggling" | "okay" | "great" | null,
  "previousGoalOutcome": "completed" | "not_completed" | null,
  "goalStatus": "on_track" | "behind" | null,
+ "currentGoalNewDue": "YYYY-MM-DD" | null,
+ "practice": ["how they are practicing or what they did since last time, at most 10 words"],
+ "askAbout": "one everyday thing they shared about their life, worth asking about next time" | null,
  "newGoal": {"text": "the goal in a few words", "due": "YYYY-MM-DD" | null} | null,
  "plan": {"hasPlan": true | false | null, "steps": ["concrete action, at most 9 words"], "specific": 1 | 2 | 3 | null, "measurable": 1 | 2 | 3 | null, "scheduled": 1 | 2 | 3 | null, "tip": "the tutor's advice to improve the plan, in one short sentence" | null} | null,
  "focus": [{"label": "1-4 words", "status": "not_yet" | "better" | "got_it" | "new"}],
@@ -1519,7 +1519,7 @@ async function summarize(mid){
 Context: ${JSON.stringify(ctx)}
 
 Conversation:
-"""${r.text.slice(0, 40000)}"""
+"""${r.text.slice(0, 150000)}"""
 
 Reply with only JSON in this shape:
 {"main": ${shape},
@@ -1528,15 +1528,19 @@ Reply with only JSON in this shape:
 Rules:
 - "main" is about context.missionary. Add an entry to "others" only for another district missionary who clearly took part (usually the companion), with only what was said about them.
 - previousGoalOutcome: only when they clearly say whether they finished the CURRENT goal. Otherwise null.
+- currentGoalNewDue: only when they agreed to move the date of the current goal and keep the same goal.
+- summary: don't repeat the goal, plan or practice word for word; say what happened and what matters. Fewer bullets is better.
+- practice: only what they say they really did or do (how often, how, with whom). At most 3. Empty when not discussed.
+- askAbout: something ordinary and friendly, such as family news, a hobby or an upcoming event. Never health, worthiness, conflicts, or anything they would not want written down: use null.
 - goalStatus: progress on the current goal when it continues and was not finished.
-- newGoal: when a goal is set or changed, even casually ("let's work on...", "I want to..."). due: resolve relative dates and lengths of time ("sábado", "by Saturday", "this week", "for three days", "por duas semanas") from today's date. Always fill due when any date or length of time was said.
+- newGoal: null when it is the current goal in other words. If they made a plan without naming a goal and there is no currentGoal, write a short goal from the plan. Fill it when a goal is set or changed, even casually ("let's work on...", "I want to..."). due: resolve relative dates and lengths of time ("sábado", "by Saturday", "this week", "for three days", "por duas semanas") from today's date. Always fill due when any date or length of time was said.
 - plan: steps are the concrete actions mentioned (what, when, how often). Grades: 1 missing, 2 partly, 3 clearly there; null when there is no evidence. tip: only advice the tutor actually gave about the plan; don't repeat it as a step.
 - The tutor reads this in ten seconds between two missionaries. Keep only what changes what the tutor or missionary does next. Skip greetings, small talk and anything already obvious from another field.
 - plan.steps: at most 3, the ones that matter most.
 - corrections: language mistakes the tutor corrected, or clear mistakes the missionary made in ${(d && d.language) || "the language they are learning"}. Keep them short. At most 4: the ones that repeat or block understanding.
 - noteForNextTime: for accountability. Name what the missionary committed to do so the tutor can ask about it, and add whether to encourage or push if it was clear. One sentence, at most 16 words.
 - focus: at most 2 skills they clearly struggle with or practice. Reuse a label from focusAreas or suggestedFocusAreas when it fits.
-- The missionary may see this screen: never mention in summary, plan or noteForNextTime that they are struggling, sad or doing badly. Use "feeling" for that.
+- The missionary may see this screen: never mention in summary, practice, askAbout, plan or noteForNextTime that they are struggling, sad or doing badly. Use "feeling" for that.
 - Leave out anything not discussed. Never invent details.`;
   try {
     const res = await sample.json(prompt, {people:[m].concat(mates)});
@@ -1544,12 +1548,12 @@ Rules:
     const main = res && typeof res === "object" ? (res.main && typeof res.main === "object" ? res.main : res) : {};
     r.result = main;
     r.changes = proposeChanges(m, main);
-    (Array.isArray(res && res.others) ? res.others : []).slice(0, 3).forEach(o => {
+    (Array.isArray(res && res.others) ? res.others : []).forEach(o => {
       const nm = str(o && o.name).toLowerCase(); if (!nm) return;
       const x = mates.find(y => fullTag(y).toLowerCase() === nm || str(y.name).toLowerCase() === nm || (tagOf(y) && nm.includes(tagOf(y).toLowerCase())));
       if (!x) return;
       const ch = proposeChanges(x, o);
-      if (str(o.summary)) ch.unshift({k:"sum", label:"Summary", val:str(o.summary), data:str(o.summary), on:true, mid:x.id});
+      if (sumOf(o)) ch.unshift({k:"sum", label:"Summary", val:sumOf(o), data:sumOf(o), on:true, mid:x.id});
       r.changes.push(...ch);
     });
   } catch(e){
@@ -1559,7 +1563,9 @@ Rules:
       : e && e.code === "rate_limited" ? "You've reached Google's free limit for now. Save the conversation, or tap “Read it again” later."
       : "AI couldn't read this conversation. You can save it and fill things in by hand, or tap “Read it again”.";
   }
-  r.state = "review"; if (S.route.id === mid) S.wantY = 0; render();
+  r.state = "review";
+  if (r.result && !r.error){ applyRec(mid); return; }   // no extra step: it saves itself, and every card can be fixed with a tap
+  if (S.route.id === mid) S.wantY = 0; render();
 }
 const str = v => typeof v === "string" ? v.trim() : "";
 function proposeChanges(m, res){
@@ -1572,6 +1578,8 @@ function proposeChanges(m, res){
   const ng = res.newGoal && typeof res.newGoal === "object" ? res.newGoal : null, ngText = str(ng && ng.text);
   if (ngText && ngText.toLowerCase() !== str(m.goal).toLowerCase()) add("goal", m.goal ? "New goal" : "Goal", ngText, ngText);
   const nd = ng && parseD(str(ng.due)) && str(ng.due) >= t ? str(ng.due) : out.some(c => c.k === "goal") ? addDays(t, 2) : "";   // no date said: two days
+  const moved = !nd && m.goal && str(res.currentGoalNewDue);
+  if (moved && parseD(moved) && moved >= t && !out.some(c => c.k === "finish")) add("due", "Due", dueInfo(moved).label.replace(/^Due /, ""), moved);
   if (nd) add("due", "Due", dueInfo(nd).label.replace(/^Due /, ""), nd);
   const gs = {on_track:2, behind:1}[str(res.goalStatus)];
   if (gs && !ngText && !out.some(c => c.k === "finish")) add("gstat", "Goal", gs === 2 ? "On track" : "Behind", gs);
@@ -1593,6 +1601,9 @@ function proposeChanges(m, res){
     const st = FS[str(f.status)] ?? 0, hit = active.find(a => a.label.toLowerCase() === label.toLowerCase());
     add("focus", "Working on", hit ? `${hit.label} · ${st ? FSTAT[st-1][1] : "Still working"}` : `${label} · new`, {label: hit ? hit.label : label, id: hit && hit.id, st});
   });
+  const prac = (Array.isArray(res.practice) ? res.practice.map(str) : linesOf(str(res.practice))).filter(Boolean).slice(0, 3).join("\n"), care = str(res.askAbout).slice(0, 160);
+  if (prac) add("prac", "Practice", prac, prac);
+  if (care) add("care", "Ask about", care, care);
   const note = str(res.noteForNextTime);
   if (note) add("note", "Next time", note, note);
   return out;
@@ -1608,10 +1619,10 @@ function applyOne(mid, changes, summary, text){
   if (one("goal")){ if (goal) archive("changed"); goal = one("goal").data; goalStart = t; }
   if (one("due")) due = one("due").data;
   const pc = one("plan");
-  if (pc){ const P = pc.data; if (P.noplan) hasPlan = false; if (P.steps){ planText = P.steps; hasPlan = true; } if (P.rate){ rate = P.rate; hasPlan = true; } if (P.tip) planTip = P.tip; }
+  if (pc){ const P = pc.data; if (P.noplan) hasPlan = false; if (P.steps){ planText = P.steps; hasPlan = true; } if (P.rate){ rate = P.rate; hasPlan = true; } if (P.tip) planTip = P.tip; if (!goal && P.steps){ goal = P.steps.split("\n")[0]; goalStart = t; due = due >= t ? due : addDays(t, 2); } }   // a plan always has something to be due
   const old = obj(ciOf(m)[t]), ciT = {v:1, rec:1}, focus = {};
   const sum = one("sum") ? one("sum").data : summary;
-  if (sum) ciT.sum = (old.sum && old.rec ? old.sum + " " : "") + sum.slice(0, 600);
+  if (sum) ciT.sum = (old.sum && old.rec ? old.sum + "\n" : "") + sum.slice(0, 600);
   if (one("mood")) ciT.mood = one("mood").data;
   if (one("gstat")) ciT.g = one("gstat").data;
   const cx = on("cx").map(c => c.data);
@@ -1625,7 +1636,8 @@ function applyOne(mid, changes, summary, text){
   if (one("help")) patch.needsHelp = true;
   if (Object.keys(focus).length) patch.focus = focus;
   if (one("note")){ const prev = String(logOf(m)[t] || "").trim(); patch.log = {[t]: prev ? prev + "\n" + one("note").data : one("note").data}; }
-  ["goal","due","planText","log." + t].forEach(f => { const k = "missionaries/" + mid + "|" + f; clearTimeout(timers[k]); delete timers[k]; delete drafts[k]; });
+  [["prac", "prac"], ["care", "care"]].forEach(([k, f]) => { const c = one(k); if (c){ const prev = String(obj(m[f])[t] || "").trim(); patch[f] = {[t]: prev ? prev + "\n" + c.data : c.data}; } });
+  ["goal","due","planText","log." + t,"prac." + t,"care." + t].forEach(f => { const k = "missionaries/" + mid + "|" + f; clearTimeout(timers[k]); delete timers[k]; delete drafts[k]; });
   upd("missionaries", mid, patch);
   const cid = mid + "_" + t; let was = null, asked = false;
   Store.get("checkins", cid).then(o => { was = o ? clone(o) : null; asked = true; return put("checkins", cid, {missionaryId:mid, districtId:m.districtId, date:t,
@@ -1636,10 +1648,10 @@ function applyOne(mid, changes, summary, text){
 async function applyRec(mid){
   const r = recOf(mid); if (!findM(mid)) return;
   const mids = [mid].concat([...new Set(r.changes.map(c => c.mid).filter(x => x && x !== mid))]);
-  const undo = mids.map(x => applyOne(x, r.changes.filter(c => (c.mid || mid) === x), x === mid && r.result ? str(r.result.summary) : "", r.text)).filter(Boolean);
+  const undo = mids.map(x => applyOne(x, r.changes.filter(c => (c.mid || mid) === x), x === mid && r.result ? sumOf(r.result) : "", r.text)).filter(Boolean);
   S.recs[mid] = {state:"idle", text:"", partial:"", changes:[], result:null, error:""};
-  S.undo = {many:undo, recId:mid, rec:r}; if (S.route.id === mid) S.wantY = 0; S.planOpen = null; S.openKey = "auto"; S.editGoal = null;
-  toast(undo.length > 1 ? `Saved for ${undo.length} missionaries` : "Check-in saved", true);
+  S.undo = {many:undo, recId:mid, rec:r}; if (S.route.id === mid){ S.wantY = 0; S.edit = null; } S.dueOpen = null;
+  toast(undo.length > 1 ? `Saved for ${undo.length} missionaries` : S.route.id === mid ? "Saved" : fullTag(findM(mid)) + " is saved", true);
 }
 
 /* ---------- sheets ---------- */
@@ -1762,7 +1774,7 @@ function modalHtml(){
       </div></div></div>`).join("")}
       <div class="section"><div class="group"><button class="row action" data-act="s-reset" data-p="focus"><span>Restore Defaults</span></button></div></div>`);
     if (P === "ai"){ const has = !!DN.ai.key(); return sheet("", {title:"AI Assistant", left:back, right:done}, `
-      <div class="sf" style="padding:0 4px 14px;font-size:15px">Optional. AI listens to a check-in in any mix of languages, then fills in the goal, plan, corrections and next steps. It uses your own free key from Google.</div>
+      <div class="sf" style="padding:0 4px 14px;font-size:15px">This is what fills in your check-ins. You talk in any mix of languages, and AI writes the summary, goal, plan and due date. It uses your own free key from Google.</div>
       ${has ? `<div class="section"><div class="group"><div class="row"><span class="r-main"><span class="r-title">AI is on</span><span class="r-sub">Your key is saved only on this phone</span></span><span class="dot-s ok"></span></div>
         <button class="row action danger" data-act="ai-off"><span>Turn Off and Remove Key</span></button></div></div>`
       : `<div class="section"><div class="group">
@@ -1777,11 +1789,11 @@ function modalHtml(){
         <p><b>With AI off,</b> your phone or browser turns speech into text, one language at a time.</p>
       </div></div></div>`); }
     if (P === "help") return sheet("", {title:"How Check-ins Work", left:back, right:done}, `<div class="help">
-      <p><b>1. Open a district and tap Start.</b> It begins with whoever has waited longest. Next skips anyone already checked in today. If someone isn't there, tap <b>Didn't come</b> on their page.</p>
-      <p><b>2. Record the conversation</b> (or tap the steps). With AI turned on in Settings, you can mix languages and it suggests the feeling, goal, plan, corrections and a note for next time. Tap a line to leave it out, then Save.</p>
-      <p><b>3. The four steps</b> are the same for everyone: how they're doing, Goal, Plan and Next time. Ask the question and listen first. What you write there comes back next class, so you can ask about it. The first unfinished step opens on its own. Tap any step to change it.</p>
-      <p><b>4. What carries over:</b> a new goal is due in two days unless you change it. It stays until you mark it Completed or Didn't finish, and then the row empties for the next goal. Focus areas stay until Got it. Your note and corrections appear on the "Last time" card next class.</p>
-      <p><b>5. Companionships:</b> record them together on one missionary's page. AI fills in both.</p>
+      <p><b>1. Open a district and tap Start.</b> It begins with whoever has waited longest. If someone isn't there, tap <b>Didn't come</b>.</p>
+      <p><b>2. Tap the big button and talk.</b> Mix languages if you like. Put the phone down and enjoy the conversation. Tap again when you're done.</p>
+      <p><b>3. AI writes the cards</b> and saves them: a short summary, the goal, the plan, when it's due, how they're practicing and what to ask next time. You can move on while it writes. Tap any card to fix it.</p>
+      <p><b>4. Due dates:</b> say "in three days" and it's set. If no date was said, it's two days. Tap the date to change it. When it's due, the card asks if they did it, then makes room for the next goal.</p>
+      <p><b>5. Companionships:</b> record them together on one missionary's page. Say their names now and then, and AI fills in both.</p>
       <p><b>6. Extra tutoring</b> and overdue goals show in To do on the home screen.</p>
       <p><b>7. After six weeks,</b> move the district to Past. Everything stays saved.</p>
       <p><b>8. Your data stays on this phone.</b> Back it up in Settings. To work with another teacher, tap the share icon on a district and send them the file.</p></div>`);
@@ -1827,7 +1839,7 @@ function render(){
   if (pressing){ heldRender = true; return; }
   const wait = (S.holdUntil || 0) - Date.now();
   if (wait > 0){ if (!holdT) holdT = setTimeout(() => { holdT = null; render(); }, wait + 10); return; }
-  if (pending) return; pending = true; queueMicrotask(() => { pending = false; try { doRender(); S.broke = 0; } catch(e){ console.error(e); S.holdUntil = 0; if (!S.broke){ S.broke = 1; S.modal = null; S.openKey = null; render(); } else if (S.broke === 1){ S.broke = 2; S.route = {view:"home"}; render(); } } });
+  if (pending) return; pending = true; queueMicrotask(() => { pending = false; try { doRender(); S.broke = 0; } catch(e){ console.error(e); S.holdUntil = 0; if (!S.broke){ S.broke = 1; S.modal = null; render(); } else if (S.broke === 1){ S.broke = 2; S.route = {view:"home"}; render(); } } });
 }
 document.addEventListener("pointerdown", () => { pressing = true; }, true);
 const releaseNow = () => { pressing = false; if (heldRender){ heldRender = false; render(); } };
@@ -1838,7 +1850,7 @@ document.addEventListener("pointercancel", release, true);
 /* where each block of the page sits, so blocks can glide to their new place */
 function blocks(){
   const out = new Map(), n = {};
-  app.querySelectorAll(".content > :not(.tlist), .tlist > *").forEach(el => { const c = el.classList[0] || el.tagName, k = el.dataset.k ? "k" + el.dataset.k : el.classList.contains("sh2") ? "h" + el.textContent : c + (n[c] = (n[c] || 0) + 1); out.set(k, {el, y:el.getBoundingClientRect().top}); });
+  app.querySelectorAll(".content > *").forEach(el => { const c = el.classList[0] || el.tagName, k = c === "sh2" ? "h" + el.textContent : c === "cd" ? "c" + (el.querySelector("span") || el).textContent : c + (n[c] = (n[c] || 0) + 1); out.set(k, {el, y:el.getBoundingClientRect().top}); });
   return out;
 }
 function dropSheet(calm){
@@ -1894,14 +1906,12 @@ function doRender(){
   const viewKey = S.route.view + S.route.id + S.mtab, stayed = S.viewKey === viewKey && !S.navDir && !calm && Date.now() - (S.tapAt || 0) < 1500, before = stayed ? blocks() : null;
   const recNow = S.route.view === "m" ? S.route.id + recOf(S.route.id).state : "";
   if (!S.modal && overlay.firstChild) dropSheet(calm);
-  S.prevDone = S.doneSet || new Set(); S.curDone = new Set(); S.animated = false;
   const slide = !calm && (S.navDir === "next" || S.navDir === "prev") && S.viewKey ? (S.navDir === "next" ? 1 : -1) : 0, oldC = slide && app.querySelector(".content"), oldTop = oldC ? oldC.getBoundingClientRect() : null;
   const orbsWas = slide ? new Map([...app.querySelectorAll(".orb")].map(o => [o.dataset.id, o.getBoundingClientRect()])) : null;
   if (S.mode === "loading") app.innerHTML = `<div class="loading"><div class="spin"></div>Opening your notebook…</div>`;
   else app.innerHTML = S.route.view === "district" ? districtView() : S.route.view === "m" ? missionaryView() : homeView();
   overlay.innerHTML = modalHtml();
   S.enter = false;
-  S.doneSet = S.curDone; S.prevRoute = S.route.id; S.prevOpen = S.openKey;
   if (S.wantY != null){ window.scrollTo(0, S.wantY); S.wantY = null; }
   if (S.navDir && !calm){
     const x = {fwd:28, back:-28, next:18, prev:-18}[S.navDir] || 0, ease = EASE;
@@ -1916,22 +1926,23 @@ function doRender(){
     if (c) c.animate([{opacity:0, transform:`translateX(${x}px)`}, {opacity:1, transform:"none"}], {duration:320, easing:ease});
     if (o && (S.navDir === "fwd" || S.navDir === "back")) o.animate([{opacity:0}, {opacity:1}], {duration:280, easing:ease});
     S.holdUntil = Date.now() + (slide ? 450 : 330);
-  } else if (S.animated && !calm) S.holdUntil = Date.now() + 300;
+  }
   if (before){
-    const openEl = S.animated && app.querySelector(".tl.anim"), r = openEl && openEl.getBoundingClientRect(), limit = innerHeight - 96;
-    if (r && r.bottom > limit) window.scrollBy(0, Math.max(0, Math.min(r.bottom - limit, r.top - 64)));   // keep an opened row clear of the Next button; the glide below covers the jump
     let moved = false;
     blocks().forEach((b, k) => { const o = before.get(k); if (!o) return; const dy = o.y - b.y;
       if (Math.abs(dy) > 1 && Math.abs(dy) < 1400){ moved = true; b.el.animate([{transform:`translateY(${dy}px)`}, {transform:"none"}], {duration:300, easing:EASE}); } });
     if (moved) S.holdUntil = Date.now() + 300;
-    if (recNow !== S.recKey){ const h = app.querySelector(".hero"); if (h) h.animate([{opacity:0}, {opacity:1}], {duration:260, easing:"ease"}); }
   }
+  if (recNow !== S.recKey && S.viewKey === viewKey && !calm){   // recording, writing, and then the cards arriving one after another
+    const h = app.querySelector(".rec-big,.rec-again"); if (h) h.animate([{opacity:0, transform:"scale(.97)"}, {opacity:1, transform:"none"}], {duration:300, easing:EASE});
+    if (/idle$/.test(recNow)) app.querySelectorAll(".content > .cd, .content > .fold").forEach((el, i) => el.animate([{opacity:0, transform:"translateY(14px)"}, {opacity:1, transform:"none"}], {duration:420, delay:i * 70, easing:EASE, fill:"backwards"}));
+    S.holdUntil = Date.now() + 300; }
   const pane = S.modal ? S.modal.type + (S.modal.pane || "") + (S.modal.step || "") : "";
   if (pane && S.pane && pane !== S.pane && !calm){ const b = overlay.querySelector(".sheet-b"), x = S.modal.pane === "main" ? -24 : 24; if (b) b.animate([{opacity:0, transform:`translateX(${x}px)`}, {opacity:1, transform:"none"}], {duration:260, easing:EASE}); }
   const rg = app.querySelector(".ring[data-ring]");
   if (rg){ const f = +rg.dataset.f, was = S.rings[rg.dataset.ring] || 0, c = +rg.dataset.c, arc = rg.lastElementChild; S.rings[rg.dataset.ring] = f;
     if (!calm && f > was) arc.animate([{strokeDasharray:`${c * was} ${c}`}, {strokeDasharray:`${c * f} ${c}`}], {duration:700, easing:EASE, delay:120, fill:"backwards"}); }
-  S.pane = pane; S.viewKey = viewKey; S.recKey = recNow; S.segs = S.route.view === "m" ? S.segsNow : null;
+  S.pane = pane; S.viewKey = viewKey; S.recKey = recNow;
   S.navDir = null; syncHist();
   document.documentElement.style.overflow = S.modal ? "hidden" : "";
   for (const [k,l,t] of scrolls){ const el = document.querySelector(`[data-scroll="${k}"]`); if (el){ el.scrollLeft = l; el.scrollTop = t; } }
@@ -1971,7 +1982,7 @@ function go(route){
   else if (S.route.view === "m" && S.route.id !== route.id && !S.returning) S.trail = (S.trail || []).concat(S.route.id).slice(-30);
   S.returning = false;
   flushAll();
-  if (route.view !== "m" || route.id !== S.route.id){ S.mtab = "checkin"; S.planOpen = null; S.dueOpen = null; S.openKey = "auto"; S.askN = 0; S.centerOrbs = true; S.editGoal = null; if (!S.day) S.weekOpen = false; }
+  if (route.view !== "m" || route.id !== S.route.id){ S.mtab = "checkin"; S.dueOpen = null; S.edit = null; S.askN = 0; S.centerOrbs = true; if (!S.day) S.weekOpen = false; }
   if (route.view === "district" && route.id !== S.lastD){ S.dfilter = null; S.lastD = route.id; }
   const depth = r => r.view === "m" ? 2 : r.view === "district" ? 1 : 0, a = depth(S.route), b = depth(route);
   if (b !== a) S.navDir = b > a ? "fwd" : "back";
@@ -2221,7 +2232,6 @@ function onClick(e){
     case "open-m": if (id) go({view:"m", id}); break;
     case "mtab": setTab(t.dataset.t); break;
     case "dfilter": S.dfilter = S.dfilter === t.dataset.k ? null : t.dataset.k; render(); break;
-    case "gstat": { S.openKey = "auto"; const m = findM(id); if (!m) break; const v = Number(t.dataset.v); upd("missionaries", id, {ci:{[today]:{g: goalStatOn(m, today) === v ? null : v}}, seen:today}); break; }
     case "close": closeTop(); break;
     case "toggle-archived": S.showArchived = !S.showArchived; render(); break;
     case "new-district": S.modal = {type:"import", step:"pick"}; S.enter = true; render(); break;
@@ -2260,47 +2270,44 @@ function onClick(e){
     case "rec-tog": { const r = recOf(id), cs = t.dataset.i.split(",").map(i => r.changes[Number(i)]).filter(Boolean), on = cs.some(c => c.on); cs.forEach(c => { c.on = !on; }); render(); break; }
     case "rec-apply": applyRec(id); break;
     case "conv": { const cid = id + "_" + t.dataset.d; Store.get("checkins", cid).then(d => { S.conv[cid] = d && d.transcript || ""; render(); }, () => { S.conv[cid] = ""; render(); }); break; }
-    case "conv-del": { const m = findM(id), cid = id + "_" + today; if (!m) break; const c = obj(ciOf(m)[today]), prev = {ci:{[today]:{rec:c.rec ?? null, sum:c.sum ?? null, cx:c.cx ?? null}}};
+    case "conv-del": { S.folds.more = false; const m = findM(id), cid = id + "_" + today; if (!m) break; const c = obj(ciOf(m)[today]), prev = {ci:{[today]:{rec:c.rec ?? null, sum:c.sum ?? null, cx:c.cx ?? null}}};
       Store.get("checkins", cid).then(o => { if (o) delete o.id; S.undo = {many:[], id, prev, talk:o ? () => put("checkins", cid, o) : null}; delete S.conv[cid]; del("checkins", cid); upd("missionaries", id, {ci:{[today]:{rec:null, sum:null, cx:null}}}); toast("Conversation deleted", true); }); break; }
-    case "edit-goal": S.editGoal = id; render(); setTimeout(() => { const el = document.querySelector('.tl .goal-ta'); if (el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 60); break;
+    case "edit": { S.edit = id + ":" + t.dataset.k; S.dueOpen = null; render(); const el = document.querySelector(".cd textarea"); if (el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); } break; }
+    case "edit-done": flushAll(); S.edit = null; render(); break;
+    case "due-open": S.dueOpen = S.dueOpen === id ? null : id; render(); break;
     case "rec-lang": upd("districts", id, {recLang: t.dataset.c === "en-US" ? "" : t.dataset.c}); break;
     case "archive-now": { const d = findD(id); if (!d) break; misOf(d).forEach(m => upd("missionaries", m.id, {active:false})); upd("districts", d.id, {archived:true}); if (S.route.view !== "home") go({view:"home"}); toast(`${d.name} moved to past districts`); break; }
     case "reopen-goal": { const m = findM(id); if (!m) break; const h = (m.history || []).find(x => x.id === t.dataset.h); if (!h) break;
       ["goal","due","planText"].forEach(f => { const k = "missionaries/" + id + "|" + f; clearTimeout(timers[k]); delete timers[k]; delete drafts[k]; });
       upd("missionaries", id, {goal:h.text, due:h.due || "", goalStart:h.start || "", hasPlan:h.hasPlan ?? null, rate:Array.isArray(h.rate) ? h.rate : [0,0,0], planText:h.planText || "", history:(m.history || []).filter(x => x.id !== h.id)});
-      S.openKey = "goal"; toast("Goal reopened"); break; }
-    case "row": { const k = t.dataset.k; if (S.mtab === "progress") S.mtab = "checkin"; S.openKey = S.openKey === k ? null : k; render(); break; }
+      S.edit = null; toast("Goal reopened"); break; }
     case "week-toggle": if (recBusy()){ stayPut(); break; } S.weekOpen = !(S.weekOpen || viewDay() !== today); if (!S.weekOpen) S.day = null; render(); break;
     case "ask-more": S.askN = (S.askN || 0) + 1; render(); break;
-    case "absent": { const m = findM(id), d = viewDay(); if (!m || recBusy()) break; upd("missionaries", id, {ci:{[d]:{no: absentOn(m, d) ? null : true}}}); S.openKey = "auto"; S.wantY = 0; render(); break; }
-    case "mood": { S.openKey = "auto"; const m = findM(id); if (!m) break; const v = Number(t.dataset.v); upd("missionaries", id, {ci:{[today]:{mood: moodOn(m, today) === v ? null : v}}, seen:today}); break; }
-    case "fstat": { S.openKey = "auto"; const m = findM(id); if (!m) break; const f = t.dataset.f, v = Number(t.dataset.v), cur = fStatOn(m, today, f), nv = cur === v ? null : v;
-      const fo = obj(m.focus)[f]; if (!fo) break;
-      upd("missionaries", id, {ci:{[today]:{f:{[f]: nv}}}, focus:{[f]:{resolved: nv === 3 ? today : null}}, seen:today}); break; }
+    case "absent": { const m = findM(id), d = viewDay(); if (!m || recBusy()) break; upd("missionaries", id, {ci:{[d]:{no: absentOn(m, d) ? null : true}}}); S.wantY = 0; render(); break; }
+    case "mood": { const m = findM(id); if (!m) break; const v = Number(t.dataset.v); upd("missionaries", id, {ci:{[today]:{mood: moodOn(m, today) === v ? null : v}}, seen:today}); break; }
     case "focus-add": S.modal = {type:"focus", id, custom:""}; S.enter = true; render(); break;
     case "focus-pick": { const m = findM(id); if (m) addFocus(m, t.dataset.l); break; }
     case "focus-custom": { const m = findM(id), v = (S.modal && S.modal.custom || "").trim(); if (m && v){ addFocus(m, v); S.modal.custom = ""; render(); } break; }
     case "focus-del": { const m = findM(id), f = t.dataset.f, was = m && clone(obj(m.focus)[f]); if (was){ S.undo = {id, prev:{focus:{[f]: was}}}; upd("missionaries", id, {focus:{[f]: null}}); toast("Focus area removed", true); } break; }
-    case "more-time": { const m = findM(id); if (!m) break; const doc = "missionaries/" + id, due = addDays(today, 2), k = doc + "|due"; S.openKey = "auto"; S.editGoal = null;
+    case "more-time": { const m = findM(id); if (!m) break; const doc = "missionaries/" + id, due = addDays(today, 2), k = doc + "|due"; S.edit = null;
       S.undo = {id, prev:{due:m.due || "", ci:{[today]:{g: obj(ciOf(m)[today]).g ?? null}}}};
       clearTimeout(timers[k]); delete timers[k]; delete drafts[k]; upd("missionaries", id, {due, ci:{[today]:{g:1}}, seen:today}); toast(dueInfo(due).label, true); break; }
-    case "due-other": S.dueOpen = id; render(); setTimeout(() => { const el = document.querySelector('input.date[data-field="due"]'); if (el){ el.focus(); try { el.showPicker(); } catch(err){} } }, 60); break;
     case "due": { S.dueOpen = null; const doc = "missionaries/" + id; delete drafts[doc + "|due"]; upd("missionaries", id, {due:addDays(today, Number(t.dataset.n)), seen:today}); break; }
-    case "no-plan": { const m = findM(id); if (!m) break; if (m.hasPlan !== false) S.openKey = "auto"; upd("missionaries", id, {hasPlan: m.hasPlan === false ? null : false, seen:today, ci:{[today]:{p: m.hasPlan === false ? null : 1}}}); break; }
-    case "rate": { const m = findM(id); if (!m) break; const r = rateArr(m), i = Number(t.dataset.i), v = Number(t.dataset.v); r[i] = r[i] === v ? 0 : v; if (r.every(x => x > 0)) S.openKey = "auto";
+    case "no-plan": { const m = findM(id); if (!m) break; upd("missionaries", id, {hasPlan: m.hasPlan === false ? null : false, seen:today, ci:{[today]:{p: m.hasPlan === false ? null : 1}}}); break; }
+    case "rate": { const m = findM(id); if (!m) break; const r = rateArr(m), i = Number(t.dataset.i), v = Number(t.dataset.v); r[i] = r[i] === v ? 0 : v;
       const any = r.some(Boolean) || !!String(val("missionaries/" + id, "planText", m.planText)).trim(); upd("missionaries", id, {rate:r, hasPlan: any ? true : null, seen:today, ci:{[today]:{p: r.some(Boolean) ? 1 : null}}}); break; }
-    case "finish": { const m = findM(id); if (!m) break; S.openKey = "goal"; S.editGoal = null; const doc = "missionaries/" + id;
+    case "finish": { const m = findM(id); if (!m) break; S.edit = null; S.dueOpen = null; const doc = "missionaries/" + id;
       const text = val(doc, "goal", m.goal).trim(); if (!text) break;
       const due = val(doc, "due", m.due);
       ["goal","due"].forEach(f => { clearTimeout(timers[doc + "|" + f]); delete timers[doc + "|" + f]; delete drafts[doc + "|" + f]; });
       const prevHist = Array.isArray(m.history) ? clone(m.history) : [];
       const entry = {id:newId().slice(0,10), text, start:m.goalStart || "", due, end:today, outcome:t.dataset.o, hasPlan: m.hasPlan === true || m.hasPlan === false ? m.hasPlan : null, rate:rateArr(m), planText:m.planText || ""};
       S.undo = {id, prev:{goal:text, due, goalStart:m.goalStart || "", hasPlan:entry.hasPlan, rate:entry.rate, planText:m.planText || "", history:prevHist}};
-      S.planOpen = null;
+     
       upd("missionaries", id, {history:prevHist.concat(entry), goal:"", due:"", goalStart:"", hasPlan:null, rate:[0,0,0], planText:"", seen:today, ci:{[today]:{v:1}}});
       toast(t.dataset.o === "done" ? "Goal completed" : "Goal saved as not completed", true);
       break; }
-    case "undo": { const u = S.undo; if (u){ if (u.rec) S.recs[u.recId] = u.rec; if (u.many) u.many.forEach(x => x.talk && x.talk()); if (u.talk) u.talk(); if (u.many && u.many.length) u.many.forEach(x => put("missionaries", x.id, x.full)); else if (u.full) put("missionaries", u.id, u.full); else if (u.id) upd("missionaries", u.id, u.prev); S.undo = null; S.openKey = "auto"; render(); } const tt = $(".toast"); if (tt) tt.remove(); break; }
+    case "undo": { const u = S.undo; if (u){ if (u.rec) S.recs[u.recId] = u.rec; if (u.many) u.many.forEach(x => x.talk && x.talk()); if (u.talk) u.talk(); if (u.many && u.many.length) u.many.forEach(x => put("missionaries", x.id, x.full)); else if (u.full) put("missionaries", u.id, u.full); else if (u.id) upd("missionaries", u.id, u.prev); S.undo = null; render(); } const tt = $(".toast"); if (tt) tt.remove(); break; }
     case "help": { const m = findM(id); if (!m) break; upd("missionaries", id, {needsHelp:!m.needsHelp}); break; }
     case "help-log": { const m = findM(id); if (!m) break; const log = helpLog(m);
       upd("missionaries", id, {helpLog: log.includes(today) ? log.filter(x => x !== today) : log.concat(today).sort()}); break; }
@@ -2384,7 +2391,6 @@ document.addEventListener("input", e => {
   if (ds.m === "departure" && S.modal){ S.modal.departure = el.value; S.modal.weeks = null; return; }
   if (ds.m && S.modal){ S.modal[ds.m] = el.value; if (el.classList.contains("auto")) grow(el); return; }
 });
-document.addEventListener("focusin", e => { if (!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; const tl = e.target.closest(".tl[data-k]"); if (tl) S.openKey = tl.dataset.k; });
 document.addEventListener("click", e => { if (e.target.type === "date" && !DN.phone && e.target.showPicker) try { e.target.showPicker(); } catch(x){} });
 document.addEventListener("focusout", e => { const ds = e.target.dataset || {}; if (S.modal && (ds.m === "arrival" || ds.m === "departure")) render();
   if (S.modal && S.modal.people && ds.rf === "name"){ const x = S.modal.people[Number(ds.r)]; if (x && !x.title){ x.title = guessTitle(x.name); if (x.title) render(); } } if (ds.doc && ds.field) flush(ds.doc + "|" + ds.field, ds.doc, ds.field); });
@@ -2448,10 +2454,12 @@ document.addEventListener("touchend", dropEnd, {passive:true}); document.addEven
   { const D = clone(Store.data), arr = c => Object.entries(D[c]).map(([id, v]) => ({...v, id}));   // everything is here before the first paint
     S.districts = arr("districts"); S.active = arr("missionaries").filter(m => m.active === true); S.device = D.config.device || null; }
   try { Object.entries(JSON.parse(localStorage.getItem(PENDING) || "{}")).forEach(([id, r]) => { if (findM(id)) S.recs[id] = Object.assign({partial:""}, r, {state:"review", error: r.result ? r.error : r.error || (r.noAI ? "" : "The app closed before this was read. Tap “Read it again with AI”, or save it as it is.")}); }); } catch(e){}
-  (await DN.kept.all()).forEach(({id, blob}) => { if (findM(id) && !(S.recs[id] && S.recs[id].text)) S.recs[id] = {state:"retry", text:"", partial:"", changes:[], result:null, audio:blob, error:"The app closed during this recording. Everything until then is kept."}; else if (!findM(id)) DN.kept.clear(id); });
+  (await DN.kept.all()).forEach(({id, parts}) => { if (findM(id) && !(S.recs[id] && S.recs[id].text)) S.recs[id] = {state:"retry", text:"", partial:"", changes:[], result:null, audio:parts, error:"The app closed during this recording. Everything until then is kept."}; else if (!findM(id)) DN.kept.clear(id); });
+  if (DN.ai.key()) setTimeout(() => Object.entries(S.recs).forEach(([id, r]) => { if (r.state === "retry" && r.audio) hearIt(id); else if (r.state === "review" && r.text && !r.result && !r.noAI) summarize(id); }), 800);   // finish what was interrupted
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   S.mode = "ready"; history.replaceState({n:0}, "");
   addEventListener("dn-install", render);
+  if (DN.recorder) DN.recorder.onPart(({id, i, blob}) => { if (S.recMid === id) hearPart(id, i, blob); });
   if (DN.recorder) DN.recorder.onState(({state, reason}) => { if (S.recApi !== DN.recorder) return; if (state === "listening") recReady(); if (state === "idle") recEnded(reason); });
   { const d = DN.dictation;
     if (d){
