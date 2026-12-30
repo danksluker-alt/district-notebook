@@ -1,4 +1,4 @@
-const V = "dn-5";
+const V = "dn-6";
 const FILES = ["./", "index.html", "platform.js", "manifest.webmanifest", "vendor/pdf.min.js", "vendor/pdf.worker.min.js", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("dn-") && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));

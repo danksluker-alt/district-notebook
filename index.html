@@ -481,6 +481,20 @@ a.row{text-decoration:none}
 #ai-key{font-size:16px}
 
 /* polish */
+.care-q{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.care-q p{margin:0;font-size:19px;line-height:1.35;font-weight:500;text-wrap:balance}
+.care-q .link{flex:none}
+.care-l{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--tint-soft)}
+.care-l span{font-size:13px;color:var(--label-2)}
+.care-l b{font-size:16px;font-weight:500;line-height:1.35}
+.due-b{display:grid;gap:8px}
+.mp-prog.two{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px}
+.nocome{position:relative;flex:none}
+.nocome::after{content:"";position:absolute;inset:-7px -4px}
+.hero.away .h-orb{background:var(--fill);color:var(--label-2)}
+.seen.away{background:var(--fill);color:var(--label-2);border-color:transparent}
+.orb.away .orb-i{opacity:.4}
+.nolog{display:block;margin:4px auto 0;padding:12px}
 .mp-next,.mp-prev{transition:transform .15s ease}
 .mp-prev{flex:none;display:flex;align-items:center;gap:9px;height:54px;padding:0 13px 0 15px;border-radius:27px;background:var(--cell);color:var(--tint);border:1px solid var(--sep2);box-shadow:0 14px 30px -10px rgba(0,0,0,.3)}
 .mp-prev > svg{width:10px;height:17px}
@@ -775,7 +789,7 @@ function readPack(text){
 function mergeM(a, b){
   if (!a) return clone(b); if (!b) return clone(a);
   const newer = (b.uat || 0) > (a.uat || 0) ? b : a, older = newer === a ? b : a, out = {...clone(older), ...clone(newer)};
-  ["done","focus","log"].forEach(k => { out[k] = {...obj(clone(older[k])), ...obj(clone(newer[k]))}; });
+  ["done","focus","log","care"].forEach(k => { out[k] = {...obj(clone(older[k])), ...obj(clone(newer[k]))}; });
   const ci = obj(clone(older.ci)); Object.entries(obj(clone(newer.ci))).forEach(([d, v]) => { const o = obj(ci[d]); ci[d] = {...o, ...obj(v), ...(o.f || obj(v).f ? {f:{...obj(o.f), ...obj(obj(v).f)}} : {})}; }); out.ci = ci;
   const arr = x => Array.isArray(x) ? x : [], seen = new Set(); 
   out.history = arr(older.history).concat(arr(newer.history)).filter(h => h && !seen.has(h.id) && seen.add(h.id)).sort((x, y) => String(x.end).localeCompare(String(y.end)));
@@ -821,7 +835,7 @@ function flush(key, doc, field){
   const patch = dot > 0 ? {[field.slice(0,dot)]: {[field.slice(dot+1)]: v}} : {[field]: v};
   if (col === "missionaries" && /^(goal|due|log\.)/.test(field)){
     const m = findM(id);
-    if (field === "goal" && v.trim() && m && !m.goalStart) patch.goalStart = todayISO();
+    if (field === "goal" && v.trim() && m && !m.goalStart) { patch.goalStart = todayISO(); const due = val(doc, "due", m.due); if (!parseD(due) || due < todayISO()) patch.due = addDays(todayISO(), 2); }   // every goal gets a date
     if (field === "goal" && !v.trim()) patch.goalStart = "";
   }
   if (col === "missionaries" && field === "planText"){ const m = findM(id); if (m && v !== (m.planText || "")) patch.ci = {[todayISO()]:{p: v.trim() || rateArr(m).some(Boolean) ? 1 : null}}; }
@@ -885,10 +899,13 @@ function dueInfo(s){
 }
 const count = (n, one, many) => `${n} ${n === 1 ? one : many || one + "s"}`, nMis = n => count(n, "missionary", "missionaries");
 const seenToday = m => touched(m, todayISO());
+/* "didn't come" only counts while nothing was filled in that day */
+const absentOn = (m, d) => obj(ciOf(m)[d]).no === true && !loggedOn(m, d);
+const settled = m => seenToday(m) || absentOn(m, todayISO());
 /* a check-in exists only while something is filled in. Undo everything and it is not a check-in */
 function touched(m, d){
   const c = obj(ciOf(m)[d]), h = Array.isArray(m.history) ? m.history : [];
-  return !!(c.mood || c.g || c.p || c.rec || c.sum || Object.values(obj(c.f)).some(Boolean) || (Array.isArray(c.cx) && c.cx.length) || String(logOf(m)[d] || "").trim()
+  return !!(c.mood || c.g || c.p || c.rec || c.sum || Object.values(obj(c.f)).some(Boolean) || (Array.isArray(c.cx) && c.cx.length) || String(logOf(m)[d] || "").trim() || String(careOf(m)[d] || "").trim()
     || (m.goalStart === d && String(m.goal || "").trim()) || h.some(x => x.end === d || x.start === d) || focusAll(m).some(f => f.added === d));
 }
 const helpLog = m => Array.isArray(m.helpLog) ? m.helpLog.filter(parseD) : [];
@@ -973,12 +990,12 @@ function homeView(){
     ${done.map(d => `<div class="banner"><span><b>${esc(d.name)}</b> finished on ${esc(fmtD(d.departure))}.</span>${S.canWrite ? `<button class="btn fill pillbtn" data-act="archive-now" data-id="${d.id}">Move to past</button>` : ""}</div>`).join("")}
     <div class="sh2">Current</div>
     ${list.length ? `<div class="dcards">${list.map(d => {
-      const ms = misOf(d), st = stay(d), seen = ms.filter(seenToday).length;
+      const ms = misOf(d), st = stay(d), seen = ms.filter(seenToday).length, came = ms.filter(m => !absentOn(m, t)).length;
       return `<button class="dc" data-act="open-d" data-id="${d.id}">
         <span class="dc-top"><span class="dc-t"><span class="dc-name">${esc(d.name || "Untitled district")}</span><span class="dc-sub">${esc([d.language, st ? st.short : ""].filter(Boolean).join(" · ") || nMis(ms.length))}</span></span><span class="chev">${I.chev}</span></span>
         ${weekSegs(d)}
         <span class="dc-bot"><span class="faces">${ms.slice(0, 6).map(m => photoHtml(m, "av-xs")).join("")}${ms.length > 6 ? `<span class="more">+${ms.length - 6}</span>` : ""}</span>
-          <span class="dc-ci">${!ms.length ? "No missionaries yet" : finished(d) ? nMis(ms.length) : `<b class="num">${seen}</b> of ${ms.length} today`}</span></span>
+          <span class="dc-ci">${!ms.length ? "No missionaries yet" : finished(d) ? nMis(ms.length) : came ? `<b class="num">${seen}</b> of ${came} today` : "Nobody came today"}</span></span>
       </button>`; }).join("")}</div>`
       : `<div class="group"><div class="row"><span class="r-sub">No current districts. Tap + to add one.</span></div></div>`}
     ${syncTxt ? `<div class="sf">${esc(syncTxt)}</div>` : ""}
@@ -999,7 +1016,7 @@ function flagsOf(m, t){
 function districtView(){
   const d = findD(S.route.id);
   if (!d) return navbar({left:backBtn("Districts","home")}) + `<div class="content"><p class="r-sub" style="padding:20px 4px">${S.districts.length ? "This district was removed." : "Loading…"}</p></div>`;
-  const ms = misOf(d), st = stay(d), t = todayISO(), day = viewDay(), seen = ms.filter(m => loggedOn(m, day)).length;
+  const ms = misOf(d), st = stay(d), t = todayISO(), day = viewDay(), seen = ms.filter(m => loggedOn(m, day)).length, away = ms.filter(m => absentOn(m, day)).length, came = ms.length - away;
   const rows = ms.map(m => [m, flagsOf(m, t)]);
   const counts = DFILTERS.map(([k,l,fn]) => [k, l, rows.filter(([,x]) => fn(x)).length]);
   const active = S.dfilter && counts.find(c => c[0] === S.dfilter && c[2]) ? S.dfilter : null;
@@ -1016,9 +1033,9 @@ function districtView(){
     ${showWeek ? weekStrip(x => ms.some(m => loggedOn(m, x)), true) : ""}
     ${finished(d) && S.canWrite ? `<div class="banner"><span>This district finished on ${esc(fmtD(d.departure))}.</span><button class="btn fill pillbtn" data-act="archive-now" data-id="${d.id}">Move to past</button></div>` : ""}
     ${ms.length && !d.archived ? `<section class="hero dist">
-      ${ring(seen / ms.length, 60, 6, d.id + day)}
-      <div class="h-txt"><span class="h-k">${day === t ? "Checked in" : "Checked in that day"}</span><b class="num">${seen} of ${ms.length}</b>${day === t ? `<span class="h-s">~${Math.max(2, Math.round(classMin() / ms.length))} min each</span>` : ""}</div>
-      ${S.canWrite && day === t ? `<button class="btn fill pillbtn" data-act="start" data-id="${d.id}">${seen === 0 ? "Start" : seen < ms.length ? "Continue" : "Review"}</button>` : ""}
+      ${ring(came ? seen / came : 0, 60, 6, d.id + day)}
+      <div class="h-txt"><span class="h-k">${day === t ? "Checked in" : "Checked in that day"}</span><b class="num">${came ? `${seen} of ${came}` : "Nobody came"}</b>${away || day === t ? `<span class="h-s">${away ? away + " didn't come" : `~${Math.max(2, Math.round(classMin() / came))} min each`}</span>` : ""}</div>
+      ${S.canWrite && day === t && came ? `<button class="btn fill pillbtn" data-act="start" data-id="${d.id}">${seen + away === 0 ? "Start" : seen < came ? "Continue" : "Review"}</button>` : ""}
     </section>` : ""}
     ${chips ? `<div class="chips filters" data-scroll="filters" role="group" aria-label="Show only">${chips}</div>` : ""}
     <div class="section">
@@ -1026,8 +1043,8 @@ function districtView(){
         ${shown.map(([m,x]) => `<button class="row" data-act="open-m" data-id="${m.id}">
           <span class="avwrap">${photoHtml(m,"av")}${x.strug ? `<i class="badge" title="Struggling"></i>` : x.help ? `<i class="badge orange" title="Extra help"></i>` : ""}</span>
           <span class="r-main"><span class="r-title">${esc(fullTag(m))}</span>
-          <span class="r-sub">${day !== t ? esc(obj(ciOf(m)[day]).sum || (loggedOn(m, day) ? "Checked in" : "—")) : x.g ? esc(x.g) : "No goal yet"}</span>${day === t && !seenToday(m) ? (() => { const ls = ciDates(m).filter(k => k < t && loggedOn(m, k)).pop(); return ls && daysBetween(ls, t) >= 3 ? `<span class="r-sub" style="color:var(--orange-ink)">Last seen ${esc(fmtD(ls))}</span>` : ""; })() : ""}</span>
-          <span class="r-acc">${waiting(m.id) && day === t ? `<span class="pill tint">Not saved</span>` : x.due && day === t ? `<span class="pill ${x.di.cls}">${x.di.cls === "red" ? "Overdue" : "Due today"}</span>` : ""}<span class="seen ${loggedOn(m, day) ? "on" : ""}" title="${loggedOn(m, day) ? "Checked in" : "Not checked in"}">${I.check}</span></span>
+          <span class="r-sub">${absentOn(m, day) ? "Didn't come" : day !== t ? esc(obj(ciOf(m)[day]).sum || (loggedOn(m, day) ? "Checked in" : "—")) : x.g ? esc(x.g) : "No goal yet"}</span>${day === t && !settled(m) ? (() => { const ls = ciDates(m).filter(k => k < t && loggedOn(m, k)).pop(); return ls && daysBetween(ls, t) >= 3 ? `<span class="r-sub" style="color:var(--orange-ink)">Last seen ${esc(fmtD(ls))}</span>` : ""; })() : ""}</span>
+          <span class="r-acc">${waiting(m.id) && day === t ? `<span class="pill tint">Not saved</span>` : x.due && day === t ? `<span class="pill ${x.di.cls}">${x.di.cls === "red" ? "Overdue" : "Due today"}</span>` : ""}<span class="seen ${loggedOn(m, day) ? "on" : absentOn(m, day) ? "away" : ""}" title="${loggedOn(m, day) ? "Checked in" : absentOn(m, day) ? "Didn't come" : "Not checked in"}">${absentOn(m, day) ? I.dash : I.check}</span></span>
         </button>`).join("")}
         ${S.canWrite && !active ? `<button class="row action" data-act="add-m" data-id="${d.id}" >${I.plusC}<span>Add Missionary</span></button>` : ""}
       </div>
@@ -1070,30 +1087,35 @@ function tlRow(key, o){
 function todayRows(m, doc, t){
   const rows = [];
   const mood = moodOn(m, t);
-  rows.push({key:"feel", done:!!mood, title: mood ? "Feeling" : "How are they feeling?", ph:!mood,
+  const careV = val(doc, "care." + t, careOf(m)[t]), lc = lastCare(m, t), felt = !!mood || !!careV.trim();
+  rows.push({key:"feel", done:felt, title: felt ? "How they're doing" : `How is ${esc(fullTag(m))} doing?`, ph:!felt,
     right: "",
-    body:`<div class="seg big" role="group" aria-label="How they're feeling">${MOODS.map(([v,l,c]) => `<button class="${mood === v ? "on c-" + c : ""}" data-act="mood" data-id="${m.id}" data-v="${v}" aria-pressed="${mood === v}"${ro()}>${l}</button>`).join("")}</div>
+    body:`${lc ? `<div class="care-l"><span>They told you · ${esc(fmtDay(lc.d))}</span><b>${esc(lc.text)}</b></div>` : ""}
+      <div class="care-q"><p>“${esc(askFor(m, t))}”</p><button class="link" data-act="ask-more">Another</button></div>
+      <textarea class="note-ta auto" rows="1" ${fieldAttrs(doc,"care." + t)} placeholder="Something to ask about next time" aria-label="Something they shared, to ask about next time"${ro()}>${esc(careV)}</textarea>
+      <div class="tl-q">How do they seem to you?</div>
+      <div class="seg big" role="group" aria-label="How they seem">${MOODS.map(([v,l,c]) => `<button class="${mood === v ? "on c-" + c : ""}" data-act="mood" data-id="${m.id}" data-v="${v}" aria-pressed="${mood === v}"${ro()}>${l}</button>`).join("")}</div>
       ${mood === 1 && !m.needsHelp && S.canWrite ? `<button class="chip sm t" data-act="help" data-id="${m.id}" style="justify-self:start">${I.plusS} Add to extra tutoring</button>` : ""}`});
 
   const goalTxt = val(doc, "goal", m.goal), hasGoal = goalTxt.trim().length > 0, dueV = val(doc, "due", m.due), di = dueInfo(dueV), gs = goalStatOn(m, t);
-  const dueChips = `${[["Tomorrow",1],["3 days",3],["1 week",7]].map(([l,n]) => `<button class="chip sm t" data-act="due" data-id="${m.id}" data-n="${n}">${l}</button>`).join("")}<button class="chip sm t" data-act="due-other" data-id="${m.id}">Date…</button>`;
-  const dueLine = S.dueOpen === m.id || !dueV
-    ? `<div class="line"><span class="lbl">Due</span>${S.dueOpen === m.id ? dateBox(`${fieldAttrs(doc,"due")} aria-label="Due date"${ro()}`, dueV) : ""}${dueChips}</div>`
-    : `<div class="line"><span class="lbl">Due</span><button class="pill pbtn ${di && di.cls ? di.cls : ""}" data-act="due-other" data-id="${m.id}">${esc(di ? di.label.replace(/^Due (.)/, (x, c) => c.toUpperCase()) : "")}</button></div>`;
+  const dueN = parseD(dueV) ? daysBetween(t, dueV) : null;
+  const dueLine = `<div class="due-b"><div class="line"><span class="lbl">Due</span><span class="spacer"></span>${dateBox(`${fieldAttrs(doc,"due")} aria-label="Due date"${ro()}`, dueV)}</div>
+    <div class="seg pick4" role="group" aria-label="Due in">${[["Tomorrow",1],["2 days",2],["3 days",3],["1 week",7]].map(([l,n]) => `<button class="${dueN === n ? "on" : ""}" data-act="due" data-id="${m.id}" data-n="${n}" aria-pressed="${dueN === n}"${ro()}>${l}</button>`).join("")}</div></div>`;
   rows.push({key:"goal", done: hasGoal && (!!gs || m.goalStart === t),
-    title: hasGoal ? esc(goalTxt) : "Set their goal", ph:!hasGoal,
+    title: hasGoal ? esc(goalTxt) : (m.history || []).length ? "Set their next goal" : "Set their goal", ph:!hasGoal,
     sub: hasGoal ? esc([di ? di.label : "No due date", m.goalStart ? "set " + fmtD(m.goalStart) : ""].filter(Boolean).join(" · ")) : "",
     right: gs ? `<span class="tl-v ${gs === 1 ? "c2" : "ct"}">${gs === 1 ? "Behind" : "On track"}</span>` : di && di.cls === "red" ? `<span class="tl-v c1">Overdue</span>` : di && di.cls === "orange" ? `<span class="tl-v c2">Due today</span>` : "",
     body: (() => {
-      const editing = !hasGoal || S.editGoal === m.id || S.openKey === "goal" && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.field === "goal";
+      const fresh = m.goalStart === t, editing = !hasGoal || fresh || S.editGoal === m.id || S.openKey === "goal" && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.field === "goal";
       const box = (editing ? `<textarea class="goal-ta auto" rows="1" ${fieldAttrs(doc,"goal")} placeholder="What's their goal?" aria-label="Goal"${ro()}>${esc(goalTxt)}</textarea>` : "") + (editing || !dueV ? dueLine : "");
       const endT = (Array.isArray(m.history) ? m.history : []).filter(h => h.end === t && (h.outcome === "done" || h.outcome === "missed")).pop();
       const reopen = !hasGoal && endT && S.canWrite ? `<div class="reopen"><span>${endT.outcome === "done" ? "Completed" : "Marked not finished"} today: “${esc(endT.text)}”</span><button class="link" data-act="reopen-goal" data-id="${m.id}" data-h="${esc(endT.id)}">Undo</button></div>` : "";
       if (!hasGoal || !S.canWrite) return reopen + box;
       const due = di && (di.cls === "red" || di.cls === "orange");
-      const fin = `<div class="tl-q">${due ? "It's due. Did they finish?" : "Finished early?"}</div><div class="duo"><button class="btn green" data-act="finish" data-id="${m.id}" data-o="done">${I.check} Completed</button><button class="btn gray" data-act="finish" data-id="${m.id}" data-o="missed">Didn't finish</button></div>`;
-      const how = `<div class="tl-q">How is it going?</div><div class="seg big" role="group" aria-label="How is the goal going">${GSTAT.map(([v,l,c]) => `<button class="${gs === v ? "on c-" + c : ""}" data-act="gstat" data-id="${m.id}" data-v="${v}" aria-pressed="${gs === v}">${l}</button>`).join("")}</div>`;
-      return box + (due ? fin + how : how + fin) + (editing ? "" : `<button class="link quiet" style="justify-self:start" data-act="edit-goal" data-id="${m.id}">Edit goal or due date</button>`);
+      if (fresh) return box + `<button class="link quiet" style="justify-self:start" data-act="finish" data-id="${m.id}" data-o="done">Already completed</button>`;
+      const edit = editing ? "" : `<button class="link quiet" style="justify-self:start" data-act="edit-goal" data-id="${m.id}">Edit goal or due date</button>`;
+      if (due) return box + `<div class="tl-q">${esc(di.label)}. Did they do it?</div><button class="btn green" data-act="finish" data-id="${m.id}" data-o="done">${I.check} Completed</button><div class="duo"><button class="btn gray" data-act="more-time" data-id="${m.id}">2 more days</button><button class="btn gray" data-act="finish" data-id="${m.id}" data-o="missed">Didn't finish</button></div>` + edit;
+      return box + `<div class="tl-q">How is it going?</div><div class="seg big" role="group" aria-label="How is the goal going">${GSTAT.map(([v,l,c]) => `<button class="${gs === v ? "on c-" + c : ""}" data-act="gstat" data-id="${m.id}" data-v="${v}" aria-pressed="${gs === v}">${l}</button>`).join("")}</div><div class="tl-q">Finished early?</div><button class="btn green" data-act="finish" data-id="${m.id}" data-o="done">${I.check} Completed</button>` + edit;
     })()});
 
   if (!hasGoal) rows.push({key:"plan", done:false, title:"Plan", ph:true, sub:"Set the goal first", body:`<div class="hint">Once the goal is set, grade the plan here in three taps.</div>`});
@@ -1135,6 +1157,16 @@ function notesCards(m, t){
   rows.push(`<button class="row" data-act="mtab" data-t="progress"><span class="r-main"><span class="r-title">Progress and notes</span><span class="r-sub">${esc(bits || "Past goals, memorized, background")}</span></span><span class="chev">${I.chev}</span></button>`);
   return `<div class="group mlist">${rows.join("")}</div>`;
 }
+/* a real question to open with. It changes by person and day, and what they shared last time comes back */
+const ASK = ["What's been the best part of your week?","What's been on your mind lately?","What surprised you this week?","What are you grateful for today?","What's been harder than you expected?","When did you feel the Spirit this week?","What's something you're proud of this week?","What are you looking forward to?"];
+const ASK_SOFT = ["How have things been since we last talked?","What would help you most right now?","What's one thing that went well today?","Who has been there for you this week?"];
+const careOf = m => obj(m.care);
+function lastCare(m, t){ const c = careOf(m), d = Object.keys(c).filter(x => parseD(x) && x < t && String(c[x] || "").trim()).sort().pop(); return d ? {d, text:String(c[d]).trim()} : null; }
+function askFor(m, t){
+  const list = (lastMoodBefore(m, t) || {}).v === 1 ? ASK_SOFT : ASK, day = Math.round(parseD(t).getTime() / 864e5), h = [...m.id].reduce((a, c) => a + c.charCodeAt(0), 0);
+  return list[(h + day + (S.askN || 0)) % list.length];
+}
+const awayHtml = (m, d) => `<section class="hero away"><span class="h-orb" aria-hidden="true">${I.dash}</span><div class="h-txt"><b>Didn't come${d === todayISO() ? " today" : ""}</b><span class="h-s">${d === todayISO() ? "Their goal stays the same" : esc(fmtDay(d))}</span></div>${S.canWrite ? `<button class="link" data-act="absent" data-id="${m.id}">Undo</button>` : ""}</section>`;
 function checkinHtml(m, doc, t){
   const rows = todayRows(m, doc, t), core = rows.filter(r => !r.extra), extra = rows.filter(r => r.extra);
   if (S.openKey === "auto"){ const r = core.find(x => !x.done) || extra.find(x => !x.done && !x.fresh); S.openKey = r ? r.key : null; }
@@ -1212,6 +1244,7 @@ function progressHtml(m, doc, t){
       </div>
       <div class="sf">${m.needsHelp ? "Shows on your home screen so you can plan extra time." : "Turn on to list them on your home screen for extra time."}</div>
     </div>
+    ${(() => { const no = ciDates(m).filter(d => absentOn(m, d)).reverse(); return no.length ? `<div class="section"><div class="sh"><span>Didn't come</span><span class="r">${count(no.length, "class", "classes")}</span></div><div class="group"><div class="row"><span class="r-title wrap" style="font-size:16px">${esc(no.map(fmtD).join(", "))}</span></div></div></div>` : ""; })()}
     ${notes.length ? `<div class="section">
       <div class="sh"><span>Notes</span></div>
       <div class="group">${notes.map(d => `<div class="row" style="align-items:flex-start"><span class="r-main"><span class="r-sub">${esc(fmtDay(d))}</span><span class="r-title wrap" style="font-size:16px">${esc(L[d])}</span></span></div>`).join("")}</div>
@@ -1225,7 +1258,7 @@ function progressHtml(m, doc, t){
 function nextTarget(m, skip = []){
   const ms = misOf(findD(m.districtId)), i = ms.findIndex(x => x.id === m.id);
   if (!isToday()) return ms[i+1] || null;
-  const open = x => x.id !== m.id && !skip.includes(x.id) && !seenToday(x);
+  const open = x => x.id !== m.id && !skip.includes(x.id) && !settled(x);
   return ms.slice(i+1).find(open) || ms.slice(0, i).find(x => open(x) && !(S.trail || []).includes(x.id)) || null;
 }
 const waiting = id => ["review","retry","thinking"].includes((S.recs[id] || {}).state);
@@ -1233,6 +1266,7 @@ function missionaryView(){
   const m = findM(S.route.id);
   if (!m) return navbar({left:backBtn("Districts","home")}) + `<div class="content"><p class="r-sub" style="padding:20px 4px">${S.districts.length ? "This missionary was removed." : "Loading…"}</p></div>`;
   const t = todayISO(), day = viewDay(), d = findD(m.districtId), ms = misOf(d), idx = ms.findIndex(x => x.id === m.id), rst = recOf(m.id).state, next = nextTarget(m), focus = rst === "review" && day === t && !!recOf(m.id).result && !recOf(m.id).error, back = findM((S.trail || [])[(S.trail || []).length - 1]);
+  const away = absentOn(m, day) && (day !== t || rst === "idle"), canMark = S.canWrite && !loggedOn(m, day) && (day !== t || rst === "idle");
   const doc = "missionaries/" + m.id, prog = S.mtab === "progress";
   if (prog) return navbar({left:`<button class="nbtn" data-act="mtab" data-t="checkin">${I.back}<span>Check-in</span></button>`, title:"Progress", always:true, right:`<button class="nbtn w" data-act="edit-m" data-id="${m.id}">Edit</button>`})
     + `<div class="content"><div class="mp-head"><h1 class="mp-h1">${esc(fullTag(m))}</h1><div class="mp-sub">${esc([m.name, m.mission].filter(Boolean).join(" · "))}</div></div>${progressHtml(m, doc, t)}</div>`;
@@ -1242,17 +1276,17 @@ function missionaryView(){
   const dayLbl = day === t ? "Today" : parseD(day).toLocaleDateString("en-US",{weekday:"long", month:"short", day:"numeric"});
   return navbar({left:`<button class="nbtn icon" data-act="open-d" data-id="${d ? d.id : ""}" aria-label="Back to ${esc(d ? d.name : "district")}">${I.back}</button>`, title:d ? d.name : "", always:true,
       right:`<button class="nbtn icon" data-act="mtab" data-t="progress" aria-label="Progress" title="Progress">${I.chart}</button>`})
-  + `<div class="orbs${rst === "listening" ? " locked" : ""}" data-scroll="orbs" role="list">${ms.map(x => `<button class="orb${x.id === m.id ? " sel" : ""}" role="listitem" data-act="open-m" data-id="${x.id}" aria-label="${esc(fullTag(x))}"${x.id === m.id ? ' aria-current="true"' : ""}>${orbHtml(x, "orb-i")}${waiting(x.id) && x.id !== m.id ? `<i class="orb-dot wait" title="Summary not saved yet"></i>` : loggedOn(x, day) ? `<i class="orb-dot"></i>` : ""}</button>`).join("")}</div>
+  + `<div class="orbs${rst === "listening" ? " locked" : ""}" data-scroll="orbs" role="list">${ms.map(x => `<button class="orb${x.id === m.id ? " sel" : ""}${absentOn(x, day) ? " away" : ""}" role="listitem" data-act="open-m" data-id="${x.id}" aria-label="${esc(fullTag(x))}"${x.id === m.id ? ' aria-current="true"' : ""}>${orbHtml(x, "orb-i")}${waiting(x.id) && x.id !== m.id ? `<i class="orb-dot wait" title="Summary not saved yet"></i>` : loggedOn(x, day) ? `<i class="orb-dot"></i>` : ""}</button>`).join("")}</div>
   <div class="content" data-swipe="1">
     <div class="mp-head">
       <div class="mp-tr"><h1 class="mp-h1">${esc(fullTag(m))}</h1>${focus ? "" : `<button class="cal${S.weekOpen || day !== t ? " on" : ""}" data-act="week-toggle" aria-label="Pick a day" aria-expanded="${!!(S.weekOpen || day !== t)}">${I.cal}</button>`}</div>
       ${focus ? "" : `<button class="mp-sub ed" data-act="edit-m" data-id="${m.id}" aria-label="Edit ${esc(fullTag(m))}">${esc([m.name, m.mission].filter(Boolean).join(" · ") || "Add details")} ${I.pencil}</button>`}
       ${m.needsHelp && !focus ? (() => { const hl = helpLog(m), on = hl.includes(t); return `<div class="act-chips"><span class="pill orange">Extra tutoring · ${count(hl.length, "session")}</span>${S.canWrite ? `<button class="chip sm ${on ? "on" : "t"}" data-act="help-log" data-id="${m.id}">${on ? I.check + " Logged today" : I.plusS + " Log today"}</button>` : ""}${m.helpNote ? `<span class="act-n">${esc(m.helpNote)}</span>` : ""}</div>`; })() : ""}
-      ${focus ? "" : day === t ? `<div class="segs" aria-hidden="true">${Array.from({length:rowsN}, (_,i) => `<i class="${i < rowsDone ? "on" : ""}${i < rowsDone && S.segs && S.segs.id === m.id && i >= S.segs.n ? " new" : ""}"></i>`).join("")}</div>
-      <div class="mp-prog">${rowsDone} of ${rowsN} done · ${esc(dayLbl)}</div>` : `<div class="mp-prog">Viewing ${esc(dayLbl)} · <button class="link" style="padding:0;font-size:15px" data-act="day" data-d="${t}">Back to today</button></div>`}
+      ${focus || (away && day === t) ? "" : day === t ? `<div class="segs" aria-hidden="true">${Array.from({length:rowsN}, (_,i) => `<i class="${i < rowsDone ? "on" : ""}${i < rowsDone && S.segs && S.segs.id === m.id && i >= S.segs.n ? " new" : ""}"></i>`).join("")}</div>
+      <div class="mp-prog two"><span>${rowsDone} of ${rowsN} done · ${esc(dayLbl)}</span>${canMark ? `<button class="chip sm nocome" data-act="absent" data-id="${m.id}">Didn't come</button>` : ""}</div>` : `<div class="mp-prog">Viewing ${esc(dayLbl)} · <button class="link" style="padding:0;font-size:15px" data-act="day" data-d="${t}">Back to today</button></div>`}
     </div>
     ${S.weekOpen || day !== t ? weekStrip(x => loggedOn(m, x), true) : ""}
-    ${day === t ? checkinHtml(m, doc, t) : dayLogHtml(m, day)}
+    ${away ? awayHtml(m, day) + (day === t ? lastTime(m, t) + notesCards(m, t) : "") : day === t ? checkinHtml(m, doc, t) : dayLogHtml(m, day) + (canMark ? `<button class="link nolog" data-act="absent" data-id="${m.id}">Mark as didn't come</button>` : "")}
   </div>
   <div class="mp-bar">${rst === "listening" && !recOf(m.id).ready ? "" : rst === "listening" && day === t ? `<button class="mp-next rec" data-act="to-rec"><i class="rdot"></i><b>Recording</b><span class="num" data-rectime>${fmtTime(Date.now() - recOf(m.id).startedAt)}</span></button>`
     : rst === "thinking" && day === t ? `<div class="mp-next wait" role="status"><i class="spin"></i><b>Writing the summary</b></div>`
@@ -1265,7 +1299,7 @@ const viewDay = () => { const t = todayISO(); return S.day && S.day <= t ? S.day
 const isToday = () => viewDay() === todayISO();
 function loggedOn(m, d){
   const c = obj(ciOf(m)[d]);
-  return d === todayISO() ? touched(m, d) : Object.keys(c).some(k => c[k] != null) || !!String(logOf(m)[d] || "").trim();
+  return d === todayISO() ? touched(m, d) : Object.keys(c).some(k => k !== "no" && c[k] != null) || !!String(logOf(m)[d] || "").trim() || !!String(careOf(m)[d] || "").trim();
 }
 function weekStrip(has, compact){
   const t = todayISO(), sel = viewDay(), sd = parseD(sel), mon = new Date(sd);
@@ -1287,17 +1321,18 @@ function weekStrip(has, compact){
 const S_OUT = {done:"Completed", missed:"Not completed", changed:"Changed"};
 const cxList = (cx, title) => Array.isArray(cx) && cx.length ? `<div class="cx-box">${title ? `<div class="cx-h">${esc(title)}</div>` : ""}${cx.map(x => `<div class="cx-i"><b>${esc(x.better)}</b>${x.said ? `<span>Instead of “${esc(x.said)}”</span>` : ""}${x.tip ? `<span>${esc(x.tip)}</span>` : ""}</div>`).join("")}</div>` : "";
 function dayLogHtml(m, d){
-  const c = obj(ciOf(m)[d]), note = String(logOf(m)[d] || "").trim(), mood = moodOn(m, d), g = goalStatOn(m, d);
+  const c = obj(ciOf(m)[d]), note = String(logOf(m)[d] || "").trim(), care = String(careOf(m)[d] || "").trim(), mood = moodOn(m, d), g = goalStatOn(m, d);
   const ended = (Array.isArray(m.history) ? m.history : []).filter(h => h.end === d);
   const started = [m].concat(m.history || []).filter(h => (h.goalStart || h.start) === d && (h.goal || h.text));
   const fs = Object.entries(obj(c.f)).filter(([,v]) => v).map(([id,v]) => [obj(obj(m.focus)[id]).label, v]).filter(x => x[0]);
   if (!loggedOn(m, d) && !ended.length && !started.length) return `<div class="card"><div class="day-empty">No check-in logged on this day.</div></div>`;
   const conv = S.conv[m.id + "_" + d];
-  if (!c.sum && !(c.cx || []).length && !mood && !g && !ended.length && !started.length && !fs.length && !note && !c.rec) return `<div class="card"><div class="day-empty">Checked in. Nothing else was noted.</div></div>`;
+  if (!c.sum && !(c.cx || []).length && !mood && !g && !ended.length && !started.length && !fs.length && !note && !care && !c.rec) return `<div class="card"><div class="day-empty">Checked in. Nothing else was noted.</div></div>`;
   const one = (l, x, cls) => `<div class="rv-row ro one"><span class="rv-m"><span class="rv-v">${l}</span></span><span class="rv-r tl-v ${cls}">${x}</span></div>`;
   const line = (l, b, right = "") => `<div class="rv-row ro"><span class="rv-m"><span class="rv-l">${l}</span>${b}</span>${right ? `<span class="rv-r">${right}</span>` : ""}</div>`, v = (x, cls = "") => `<span class="rv-v ${cls}">${esc(x)}</span>`;
   const rows = [
     mood ? one("Feeling", MOODS[mood-1][1], "c" + mood) : "",
+    care ? line("They told you", v(care)) : "",
     ...ended.map(h => line(S_OUT[h.outcome] || "Ended", v(h.text))),
     ...started.map(h => line("New goal", v(h.goal || h.text))),
     g ? one("Goal", g === 1 ? "Behind" : "On track", g === 1 ? "c2" : "ct") : "",
@@ -1536,7 +1571,8 @@ function proposeChanges(m, res){
   if (m.goal && (prev === "completed" || prev === "not_completed")) add("finish", "Last goal", prev === "completed" ? "Completed" : "Not completed", prev === "completed" ? "done" : "missed");
   const ng = res.newGoal && typeof res.newGoal === "object" ? res.newGoal : null, ngText = str(ng && ng.text);
   if (ngText && ngText.toLowerCase() !== str(m.goal).toLowerCase()) add("goal", m.goal ? "New goal" : "Goal", ngText, ngText);
-  if (ng && parseD(str(ng.due)) && str(ng.due) >= t) add("due", "Due", dueInfo(ng.due).label.replace(/^Due /, ""), ng.due);
+  const nd = ng && parseD(str(ng.due)) && str(ng.due) >= t ? str(ng.due) : out.some(c => c.k === "goal") ? addDays(t, 2) : "";   // no date said: two days
+  if (nd) add("due", "Due", dueInfo(nd).label.replace(/^Due /, ""), nd);
   const gs = {on_track:2, behind:1}[str(res.goalStatus)];
   if (gs && !ngText && !out.some(c => c.k === "finish")) add("gstat", "Goal", gs === 2 ? "On track" : "Behind", gs);
   const pl = res.plan && typeof res.plan === "object" ? res.plan : null;
@@ -1741,10 +1777,10 @@ function modalHtml(){
         <p><b>With AI off,</b> your phone or browser turns speech into text, one language at a time.</p>
       </div></div></div>`); }
     if (P === "help") return sheet("", {title:"How Check-ins Work", left:back, right:done}, `<div class="help">
-      <p><b>1. Open a district and tap Start.</b> It begins with whoever has waited longest. Next skips anyone already checked in today.</p>
+      <p><b>1. Open a district and tap Start.</b> It begins with whoever has waited longest. Next skips anyone already checked in today. If someone isn't there, tap <b>Didn't come</b> on their page.</p>
       <p><b>2. Record the conversation</b> (or tap the steps). With AI turned on in Settings, you can mix languages and it suggests the feeling, goal, plan, corrections and a note for next time. Tap a line to leave it out, then Save.</p>
-      <p><b>3. The four steps</b> are the same for everyone: Feeling, Goal, Plan and Next time. The first unfinished step opens on its own. Tap any step to change it.</p>
-      <p><b>4. What carries over:</b> the goal and plan stay until you mark the goal Completed or Didn't finish. Focus areas stay until Got it. Your note and corrections appear on the "Last time" card next class.</p>
+      <p><b>3. The four steps</b> are the same for everyone: how they're doing, Goal, Plan and Next time. Ask the question and listen first. What you write there comes back next class, so you can ask about it. The first unfinished step opens on its own. Tap any step to change it.</p>
+      <p><b>4. What carries over:</b> a new goal is due in two days unless you change it. It stays until you mark it Completed or Didn't finish, and then the row empties for the next goal. Focus areas stay until Got it. Your note and corrections appear on the "Last time" card next class.</p>
       <p><b>5. Companionships:</b> record them together on one missionary's page. AI fills in both.</p>
       <p><b>6. Extra tutoring</b> and overdue goals show in To do on the home screen.</p>
       <p><b>7. After six weeks,</b> move the district to Past. Everything stays saved.</p>
@@ -1935,7 +1971,7 @@ function go(route){
   else if (S.route.view === "m" && S.route.id !== route.id && !S.returning) S.trail = (S.trail || []).concat(S.route.id).slice(-30);
   S.returning = false;
   flushAll();
-  if (route.view !== "m" || route.id !== S.route.id){ S.mtab = "checkin"; S.planOpen = null; S.dueOpen = null; S.openKey = "auto"; S.centerOrbs = true; S.editGoal = null; if (!S.day) S.weekOpen = false; }
+  if (route.view !== "m" || route.id !== S.route.id){ S.mtab = "checkin"; S.planOpen = null; S.dueOpen = null; S.openKey = "auto"; S.askN = 0; S.centerOrbs = true; S.editGoal = null; if (!S.day) S.weekOpen = false; }
   if (route.view === "district" && route.id !== S.lastD){ S.dfilter = null; S.lastD = route.id; }
   const depth = r => r.view === "m" ? 2 : r.view === "district" ? 1 : 0, a = depth(S.route), b = depth(route);
   if (b !== a) S.navDir = b > a ? "fwd" : "back";
@@ -2202,7 +2238,7 @@ function onClick(e){
     case "create": createDistrict(); break;
 
     case "start": { const d = findD(id), ms = misOf(d), last = x => { const ds = ciDates(x).filter(k => k < today && loggedOn(x, k)); return ds.length ? ds[ds.length-1] : ""; };
-      const todo = ms.filter(x => !seenToday(x)); const m = todo.length ? todo.reduce((a, b) => last(b) < last(a) ? b : a) : ms[0];
+      const todo = ms.filter(x => !settled(x)); const m = todo.length ? todo.reduce((a, b) => last(b) < last(a) ? b : a) : ms[0];
       if (m) go({view:"m", id:m.id}); break; }
     case "next": { const m = findM(id); if (!m) break;
       flushAll();
@@ -2235,6 +2271,8 @@ function onClick(e){
       S.openKey = "goal"; toast("Goal reopened"); break; }
     case "row": { const k = t.dataset.k; if (S.mtab === "progress") S.mtab = "checkin"; S.openKey = S.openKey === k ? null : k; render(); break; }
     case "week-toggle": if (recBusy()){ stayPut(); break; } S.weekOpen = !(S.weekOpen || viewDay() !== today); if (!S.weekOpen) S.day = null; render(); break;
+    case "ask-more": S.askN = (S.askN || 0) + 1; render(); break;
+    case "absent": { const m = findM(id), d = viewDay(); if (!m || recBusy()) break; upd("missionaries", id, {ci:{[d]:{no: absentOn(m, d) ? null : true}}}); S.openKey = "auto"; S.wantY = 0; render(); break; }
     case "mood": { S.openKey = "auto"; const m = findM(id); if (!m) break; const v = Number(t.dataset.v); upd("missionaries", id, {ci:{[today]:{mood: moodOn(m, today) === v ? null : v}}, seen:today}); break; }
     case "fstat": { S.openKey = "auto"; const m = findM(id); if (!m) break; const f = t.dataset.f, v = Number(t.dataset.v), cur = fStatOn(m, today, f), nv = cur === v ? null : v;
       const fo = obj(m.focus)[f]; if (!fo) break;
@@ -2243,6 +2281,9 @@ function onClick(e){
     case "focus-pick": { const m = findM(id); if (m) addFocus(m, t.dataset.l); break; }
     case "focus-custom": { const m = findM(id), v = (S.modal && S.modal.custom || "").trim(); if (m && v){ addFocus(m, v); S.modal.custom = ""; render(); } break; }
     case "focus-del": { const m = findM(id), f = t.dataset.f, was = m && clone(obj(m.focus)[f]); if (was){ S.undo = {id, prev:{focus:{[f]: was}}}; upd("missionaries", id, {focus:{[f]: null}}); toast("Focus area removed", true); } break; }
+    case "more-time": { const m = findM(id); if (!m) break; const doc = "missionaries/" + id, due = addDays(today, 2), k = doc + "|due"; S.openKey = "auto"; S.editGoal = null;
+      S.undo = {id, prev:{due:m.due || "", ci:{[today]:{g: obj(ciOf(m)[today]).g ?? null}}}};
+      clearTimeout(timers[k]); delete timers[k]; delete drafts[k]; upd("missionaries", id, {due, ci:{[today]:{g:1}}, seen:today}); toast(dueInfo(due).label, true); break; }
     case "due-other": S.dueOpen = id; render(); setTimeout(() => { const el = document.querySelector('input.date[data-field="due"]'); if (el){ el.focus(); try { el.showPicker(); } catch(err){} } }, 60); break;
     case "due": { S.dueOpen = null; const doc = "missionaries/" + id; delete drafts[doc + "|due"]; upd("missionaries", id, {due:addDays(today, Number(t.dataset.n)), seen:today}); break; }
     case "no-plan": { const m = findM(id); if (!m) break; if (m.hasPlan !== false) S.openKey = "auto"; upd("missionaries", id, {hasPlan: m.hasPlan === false ? null : false, seen:today, ci:{[today]:{p: m.hasPlan === false ? null : 1}}}); break; }
